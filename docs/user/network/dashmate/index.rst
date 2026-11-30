@@ -558,8 +558,57 @@ Continue with :ref:`dashmate-update-start`.
 Node package (npm)
 ^^^^^^^^^^^^^^^^^^
 
-If you installed the CLI with npm, stop the node with ``dashmate stop`` and install the
-new version with ``npm install -g dashmate``. Continue below after installation succeeds.
+In the shell you use to manage the running node, record the Node.js version, the path
+to the working CLI and the dashmate package version shown by npm::
+
+   node --version
+   command -v dashmate
+   npm prefix -g
+   npm ls -g --depth=0 dashmate
+   dashmate --version
+
+Check that the CLI is at ``$(npm prefix -g)/bin/dashmate`` and reports the release shown
+by npm. Keep this shell open for stopping the node and for recovery.
+
+Dashmate 5.1.1 requires Node.js 24 or later. If your current runtime meets the target
+release's requirements, use the current shell for installation. To move from an older
+runtime (such as Node.js 20 from an earlier guide), open a **second shell** as the same
+user and run ``nvm install 24`` there while the node is running. nvm selects the installed
+runtime and its global npm directory in that shell. Use the second shell for installation
+and keep the original shell on its working runtime.
+
+In the **installation shell**, confirm the runtime and check the release and its Node.js
+requirement before stopping the node. Run the commands one at a time and stop on error::
+
+   node --version
+   DASHMATE_TARGET=$(npm view dashmate@latest version)
+   npm view "dashmate@$DASHMATE_TARGET" version engines.node
+
+Once the runtime meets that requirement, run ``dashmate stop`` in the **original shell**.
+If stopping fails, use the working CLI in that shell to restore the node with
+``dashmate start`` and investigate. After a successful stop, install the selected release
+in the **installation shell**::
+
+   npm install -g "dashmate@$DASHMATE_TARGET"
+   command -v dashmate
+   npm prefix -g
+   dashmate --version
+
+Check that the selected executable is ``bin/dashmate`` under that npm prefix and reports
+``$DASHMATE_TARGET``. Continue with :ref:`dashmate-update-start` in this shell. When
+the node is running on the new release, use the same runtime in future shells. On a
+dedicated node upgraded with nvm, run ``nvm alias default "$(nvm current)"`` in the
+installation shell to make that exact version the default for the user. If other tools
+need the old default, run ``nvm use`` with the exact installation runtime in each new
+shell before running dashmate.
+
+If installation or verification fails, return to the **original shell**. Check
+``node --version``, ``command -v dashmate`` and ``dashmate --version`` against the
+values you recorded. If the previous CLI still works and matches, run ``dashmate start``
+there to restore service before retrying. If it is missing, broken or reports a different
+release, fix the npm error and reinstall the recorded package version under the original
+runtime with ``npm install -g dashmate@VERSION`` (replace ``VERSION`` with the version
+from ``npm ls``). Verify the CLI path and version again before running ``dashmate start``.
 
 .. _dashmate-update-start:
 
