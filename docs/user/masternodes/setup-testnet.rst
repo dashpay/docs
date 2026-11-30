@@ -231,11 +231,18 @@ installing dashmate dependencies::
   curl -fsSL https://get.docker.com -o get-docker.sh && sh ./get-docker.sh
   sudo usermod -aG docker $USER
   newgrp docker
-  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
-  source ~/.bashrc
-  nvm install 16
 
-Install dashmate::
+On Debian and Ubuntu, install dashmate from the :ref:`Dash apt repository
+<dashmate-install-apt>`. If testnet requires a prerelease, :ref:`enable the testing suite
+<dashmate-install-testing>`.
+
+Alternatively, to use the npm package on testnet, install Node.js first::
+
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
+  source ~/.bashrc
+  nvm install 24
+
+Then install the npm package::
 
   npm install -g dashmate
 
@@ -281,30 +288,11 @@ to enable your masternode.
 Masternode Update
 -----------------
 
-You can use ``dashmate`` to update minor versions of the software on
-your masternode as follows::
+Follow the :ref:`dashmate node update procedure <dashmate-node-update>` for your installation.
 
-  dashmate stop
-  dashmate update
-  dashmate start
-
-Adding the following ``git`` and ``npm`` commands optionally also
-ensures you are using the latest stable version of dashmate::
-
-  dashmate stop
-  npm update -g dashmate
-  dashmate update
-  dashmate start
-
-Adding the following command will drop all data from Dash Platform
-(necessary if Platform has been wiped) and restart with the latest
-version::
-
-  dashmate stop
-  npm update -g dashmate
-  dashmate reset --platform-only
-  dashmate update
-  dashmate start
+If a testnet announcement calls for a Platform chain restart, use the release specified in
+the announcement and follow its update guide. See, for example, the `Platform chain restart
+instructions for v5.1.1 <https://github.com/dashpay/platform/blob/v5.1.1/packages/dashmate/docs/update.md#updates-after-a-platform-chain-restart>`__.
 
 .. _testnet-register-masternode:
 
