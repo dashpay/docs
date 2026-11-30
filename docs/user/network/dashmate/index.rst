@@ -202,6 +202,8 @@ After the download prints ``Downloaded``, install the verified file by path::
    ``_apt`` user cannot read the private directory. This notice alone does not indicate an
    installation failure.
 
+.. _dashmate-install-npm:
+
 Node package
 ^^^^^^^^^^^^
 
@@ -573,9 +575,11 @@ by npm. Keep this shell open for stopping the node and for recovery.
 Dashmate 5.1.1 requires Node.js 24 or later. If your current runtime meets the target
 release's requirements, use the current shell for installation. To move from an older
 runtime (such as Node.js 20 from an earlier guide), open a **second shell** as the same
-user and run ``nvm install 24`` there while the node is running. nvm selects the installed
-runtime and its global npm directory in that shell. Use the second shell for installation
-and keep the original shell on its working runtime.
+user while the node is running. In the second shell, run ``command -v nvm``. If it prints
+nothing, follow the :ref:`nvm installation and shell-loading steps <dashmate-install-npm>`
+in that shell. Once ``command -v nvm`` prints ``nvm``, run ``nvm install 24`` there. nvm
+selects the installed runtime and its global npm directory in that shell. Use the second
+shell for installation and keep the original shell on its working runtime.
 
 In the **installation shell**, confirm the runtime and check the release and its Node.js
 requirement before stopping the node. Run the commands one at a time and stop on error::
