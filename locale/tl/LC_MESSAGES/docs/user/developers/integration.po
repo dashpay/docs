@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:55+0000\n"
 "Language-Team: Tagalog (https://app.transifex.com/dash/teams/37570/tl/)\n"
 "MIME-Version: 1.0\n"
@@ -89,65 +89,92 @@ msgstr ""
 msgid ""
 "The majority of commands are unchanged from Bitcoin making integration into "
 "existing systems relatively straightforward. For a complete listing of RPC "
-"commands please refer to the :ref:`Dash Developer Guide <guide-index>`."
+"commands please refer to the :ref:`Dash Developer Guide <guide-index>`. "
+"Major Dash Core releases can change RPC arguments and results, so review the"
+" `release notes <https://github.com/dashpay/dash/releases>`__ before "
+"upgrading."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:46
+#: ../../docs/user/developers/integration.rst:48
 msgid ""
 "Note that the following commands have been modified to support InstantSend:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:48
-#: ../../docs/user/developers/integration.rst:194
+#: ../../docs/user/developers/integration.rst:50
+#: ../../docs/user/developers/integration.rst:230
 msgid ":ref:`getrawmempool <api-rpc-blockchain-getrawmempool>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:49
-#: ../../docs/user/developers/integration.rst:195
+#: ../../docs/user/developers/integration.rst:51
+#: ../../docs/user/developers/integration.rst:231
 msgid ":ref:`getmempoolancestors <api-rpc-blockchain-getmempoolancestors>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:50
-#: ../../docs/user/developers/integration.rst:196
+#: ../../docs/user/developers/integration.rst:52
+#: ../../docs/user/developers/integration.rst:232
 msgid ""
 ":ref:`getmempooldescendants <api-rpc-blockchain-getmempooldescendants>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:51
-#: ../../docs/user/developers/integration.rst:197
+#: ../../docs/user/developers/integration.rst:53
+#: ../../docs/user/developers/integration.rst:233
 msgid ":ref:`getmempoolentry <api-rpc-blockchain-getmempoolentry>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:52
-#: ../../docs/user/developers/integration.rst:198
-#: ../../docs/user/developers/integration.rst:320
+#: ../../docs/user/developers/integration.rst:54
+#: ../../docs/user/developers/integration.rst:234
+#: ../../docs/user/developers/integration.rst:365
 msgid ":ref:`getrawtransaction <api-rpc-raw-transactions-getrawtransaction>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:53
-#: ../../docs/user/developers/integration.rst:199
-#: ../../docs/user/developers/integration.rst:321
+#: ../../docs/user/developers/integration.rst:55
+#: ../../docs/user/developers/integration.rst:235
+#: ../../docs/user/developers/integration.rst:366
 msgid ":ref:`gettransaction <api-rpc-wallet-gettransaction>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:54
-#: ../../docs/user/developers/integration.rst:200
-#: ../../docs/user/developers/integration.rst:322
+#: ../../docs/user/developers/integration.rst:56
+#: ../../docs/user/developers/integration.rst:236
+#: ../../docs/user/developers/integration.rst:367
 msgid ":ref:`listtransactions <api-rpc-wallet-listtransactions>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:55
-#: ../../docs/user/developers/integration.rst:201
-#: ../../docs/user/developers/integration.rst:323
+#: ../../docs/user/developers/integration.rst:57
+#: ../../docs/user/developers/integration.rst:237
+#: ../../docs/user/developers/integration.rst:368
 msgid ":ref:`listsinceblock <api-rpc-wallet-listsinceblock>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:58
-#: ../../docs/user/developers/integration.rst:79
+#: ../../docs/user/developers/integration.rst:60
+msgid "Platform Addresses"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:62
+msgid ""
+"`DIP18 <https://github.com/dashpay/dips/blob/master/dip-0018.md>`__ Dash "
+"Platform addresses start with ``dash1`` (``tdash1`` on test networks). Funds"
+" sent to a Platform address are converted to Dash Platform credits instead "
+"of being paid to a regular Dash output. ``validateaddress`` reports a "
+"Platform address as valid and adds ``\"isplatform\": true`` to its result. "
+"Systems that check withdrawal addresses with ``validateaddress`` should "
+"check this field and reject Platform addresses unless they intend to support"
+" them."
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:71
+msgid ""
+"Paying a Platform address requires a version 2 :ref:`asset lock transaction "
+"<ref-txs-assetlocktx>`. Dash Core currently treats these transactions as "
+"non-standard and does not relay them, so paying a Platform address from Dash"
+" Core fails."
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:77
+#: ../../docs/user/developers/integration.rst:98
 msgid "Special Transactions"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:60
+#: ../../docs/user/developers/integration.rst:79
 msgid ""
 "Dash Core v0.13.0 introduced the concept of “Special Transactions” as "
 "specified in `DIP002 "
@@ -158,11 +185,11 @@ msgid ""
 " for more information."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:68
+#: ../../docs/user/developers/integration.rst:87
 msgid "Block Hashing Algorithm"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:70
+#: ../../docs/user/developers/integration.rst:89
 msgid ""
 "Dash uses the X11 algorithm in place of SHA256 used in Bitcoin. It’s "
 "important to note, however, that this only affects the hashing of the block "
@@ -171,14 +198,14 @@ msgid ""
 "ecosystem."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:81
+#: ../../docs/user/developers/integration.rst:100
 msgid ""
 "This documentation is also available as a `PDF "
 "<https://github.com/dashpay/docs/raw/master/binary/integration/Integration-"
 "Resources-Transaction-Types.pdf>`__."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:83
+#: ../../docs/user/developers/integration.rst:102
 msgid ""
 "Dash 0.13.0 and higher implement `DIP002 Special Transactions "
 "<https://github.com/dashpay/dips/blob/master/dip-0002.md>`__, which form a "
@@ -186,109 +213,172 @@ msgid ""
 "various consensus mechanisms. The following special transaction types exist:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:89
+#: ../../docs/user/developers/integration.rst:108
 msgid "Version"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:89
+#: ../../docs/user/developers/integration.rst:108
 msgid "Type"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:89
+#: ../../docs/user/developers/integration.rst:108
 msgid "Payload Size"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:89
+#: ../../docs/user/developers/integration.rst:108
 msgid "Transaction Purpose / Example"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:91
-#: ../../docs/user/developers/integration.rst:93
-#: ../../docs/user/developers/integration.rst:95
-#: ../../docs/user/developers/integration.rst:97
-#: ../../docs/user/developers/integration.rst:99
-#: ../../docs/user/developers/integration.rst:101
-#: ../../docs/user/developers/integration.rst:103
+#: ../../docs/user/developers/integration.rst:110
+#: ../../docs/user/developers/integration.rst:112
+#: ../../docs/user/developers/integration.rst:114
+#: ../../docs/user/developers/integration.rst:116
+#: ../../docs/user/developers/integration.rst:118
+#: ../../docs/user/developers/integration.rst:120
+#: ../../docs/user/developers/integration.rst:122
+#: ../../docs/user/developers/integration.rst:124
+#: ../../docs/user/developers/integration.rst:126
+#: ../../docs/user/developers/integration.rst:128
+#: ../../docs/user/developers/integration.rst:130
+#: ../../docs/user/developers/integration.rst:132
+#: ../../docs/user/developers/integration.rst:134
 msgid "3"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:91
+#: ../../docs/user/developers/integration.rst:110
 msgid "0"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:91
+#: ../../docs/user/developers/integration.rst:110
 msgid "n/a"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:91
+#: ../../docs/user/developers/integration.rst:110
 msgid "Standard Transaction"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:93
+#: ../../docs/user/developers/integration.rst:112
 msgid "1"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:93
-#: ../../docs/user/developers/integration.rst:95
-#: ../../docs/user/developers/integration.rst:97
-#: ../../docs/user/developers/integration.rst:99
-#: ../../docs/user/developers/integration.rst:101
-#: ../../docs/user/developers/integration.rst:103
+#: ../../docs/user/developers/integration.rst:112
+#: ../../docs/user/developers/integration.rst:114
+#: ../../docs/user/developers/integration.rst:116
+#: ../../docs/user/developers/integration.rst:118
+#: ../../docs/user/developers/integration.rst:120
+#: ../../docs/user/developers/integration.rst:122
+#: ../../docs/user/developers/integration.rst:126
+#: ../../docs/user/developers/integration.rst:128
+#: ../../docs/user/developers/integration.rst:130
+#: ../../docs/user/developers/integration.rst:132
+#: ../../docs/user/developers/integration.rst:134
 msgid "variable"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:93
+#: ../../docs/user/developers/integration.rst:112
 msgid ":ref:`Masternode Registration <ref-txs-proregtx>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:95
+#: ../../docs/user/developers/integration.rst:114
 msgid "2"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:95
+#: ../../docs/user/developers/integration.rst:114
 msgid ":ref:`Update Masternode Service <ref-txs-proupservtx>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:97
+#: ../../docs/user/developers/integration.rst:116
 msgid ":ref:`Update Masternode Operator <ref-txs-proupregtx>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:99
+#: ../../docs/user/developers/integration.rst:118
 msgid "4"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:99
+#: ../../docs/user/developers/integration.rst:118
 msgid ":ref:`Masternode Revocation <ref-txs-prouprevtx>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:101
+#: ../../docs/user/developers/integration.rst:120
 msgid "5"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:101
+#: ../../docs/user/developers/integration.rst:120
 msgid ":ref:`Masternode List Merkle Proof <ref-txs-cbtx>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:103
+#: ../../docs/user/developers/integration.rst:122
 msgid "6"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:103
+#: ../../docs/user/developers/integration.rst:122
 msgid ":ref:`Quorum Commitment <ref-txs-qctx>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:106
+#: ../../docs/user/developers/integration.rst:124
+msgid "7"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:124
+msgid "130 bytes"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:124
+msgid ":ref:`Masternode Hard Fork Signal <ref-txs-mnhftx>`"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:126
+msgid "8"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:126
+msgid ":ref:`Asset Lock <ref-txs-assetlocktx>`"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:128
+msgid "9"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:128
+msgid ":ref:`Asset Unlock <ref-txs-assetunlocktx>`"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:130
+msgid "10"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:130
+msgid ":ref:`Shared Masternode Dissolution <ref-txs-prodistx>`"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:132
+msgid "11"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:132
+msgid ":ref:`Update Shared Masternode Share Reward <ref-txs-proupsharetx>`"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:134
+msgid "12"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:134
+msgid ":ref:`Update Shared Masternode Registrar <ref-txs-proupsharedregtx>`"
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:137
 msgid "Integration notes:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:108
+#: ../../docs/user/developers/integration.rst:139
 msgid ""
 "`DIP002 Special Transactions "
 "<https://github.com/dashpay/dips/blob/master/dip-0002.md>`__ introduced a "
 "new Transaction Version and related “Payload” to the network."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:111
+#: ../../docs/user/developers/integration.rst:142
 msgid ""
 "Integrated Systems must be able to `serialize and deserialize "
 "<https://github.com/dashpay/dips/blob/master/dip-0002.md#serialization-"
@@ -296,7 +386,7 @@ msgid ""
 " decode Raw Transaction data."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:115
+#: ../../docs/user/developers/integration.rst:146
 msgid ""
 "From a `backwards compatibility "
 "<https://github.com/dashpay/dips/blob/master/dip-0002.md#compatibility>`__ "
@@ -305,21 +395,28 @@ msgid ""
 "consisting of 2 bytes)."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:120
+#: ../../docs/user/developers/integration.rst:151
 msgid ""
 "Refer to the :ref:`Special Transactions <ref-txs-special-txs>` section of "
 "the Dash developer reference for additional detail on these data types, e.g."
 " <variable int>."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:124
+#: ../../docs/user/developers/integration.rst:155
 msgid ""
 ":ref:`InstantSend <integration-instantsend>` status and Payload JSON (e.g. "
 "``proRegTx``) is included in the JSON-RPC response, please note that this "
 "data is not part of the calculated hash and is provided for convenience."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:129
+#: ../../docs/user/developers/integration.rst:160
+msgid ""
+"The txid of a version 2 :ref:`Asset Unlock <ref-txs-assetunlocktx>` is "
+"calculated with its quorum signing fields set to zero, so it doesn't match a"
+" hash of the raw transaction bytes."
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:164
 msgid ""
 "See the `transaction types integration documentation (PDF) "
 "<https://github.com/dashpay/docs/raw/master/binary/integration/Integration-"
@@ -327,28 +424,28 @@ msgid ""
 "type."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:136
+#: ../../docs/user/developers/integration.rst:171
 msgid "InstantSend"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:138
+#: ../../docs/user/developers/integration.rst:173
 msgid ""
 "This documentation is also available as a `PDF "
 "<https://github.com/dashpay/docs/raw/master/binary/integration/Dash_v0.14_LLMQ_InstantSend.pdf>`__."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:140
+#: ../../docs/user/developers/integration.rst:175
 msgid ""
 "InstantSend is a feature provided by the Dash network that allows for zero-"
 "confirmation transactions to be safely accepted and re-spent. The network "
 "attempts to lock the inputs of every valid transaction when it is broadcast "
-"to the network. Every secured transaction is included in a following block "
-"in accordance with standard blockchain principles. Transactions are "
-"typically locked by InstantSend within 3 seconds of being propagated to the "
-"network."
+"to the network, except for masternode provider transactions. Every secured "
+"transaction is included in a following block in accordance with standard "
+"blockchain principles. Transactions are typically locked by InstantSend "
+"within 3 seconds of being propagated to the network."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:148
+#: ../../docs/user/developers/integration.rst:184
 msgid ""
 "InstantSend is enabled by the Masternode Network which comprises several "
 "thousand masternode servers. These nodes are differentiated from standard "
@@ -362,7 +459,7 @@ msgid ""
 "transaction."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:158
+#: ../../docs/user/developers/integration.rst:194
 msgid ""
 "This concept works as an extension to Nakamoto Consensus to provide "
 "additional security. InstantSend enables transacted funds to be immediately "
@@ -370,11 +467,11 @@ msgid ""
 "included in a block."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:164
+#: ../../docs/user/developers/integration.rst:200
 msgid "Receiving InstantSend Transactions"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:168
+#: ../../docs/user/developers/integration.rst:204
 msgid ""
 "An \"InstantSend Transaction\" is simply a standard transaction that has "
 "been provided additional assurances by the masternode network. As a result, "
@@ -382,23 +479,23 @@ msgid ""
 "InstantSend status."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:173
+#: ../../docs/user/developers/integration.rst:209
 msgid "Receiving an InstantSend Transaction introduces two requirements:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:175
+#: ../../docs/user/developers/integration.rst:211
 msgid ""
 "The ability to determine the “InstantSend Status” of a given transaction."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:178
-#: ../../docs/user/developers/integration.rst:302
+#: ../../docs/user/developers/integration.rst:214
+#: ../../docs/user/developers/integration.rst:347
 msgid ""
 "The ability to adjust “Confirmation Status” independently of block "
 "confirmation."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:181
+#: ../../docs/user/developers/integration.rst:217
 msgid ""
 "InstantSend Status is provided by the dash daemon, typically through a "
 "direct connection (e.g. RPC), :ref:`ZMQ notification <examples-receiving-"
@@ -406,12 +503,12 @@ msgid ""
 " script."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:187
-#: ../../docs/user/developers/integration.rst:310
+#: ../../docs/user/developers/integration.rst:223
+#: ../../docs/user/developers/integration.rst:355
 msgid "Direct Connection"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:189
+#: ../../docs/user/developers/integration.rst:225
 msgid ""
 "InstantSend Status can be identified through direct connection with the Dash"
 " daemon using JSON-RPC protocol. The ``instantlock`` attribute of the JSON "
@@ -419,12 +516,12 @@ msgid ""
 "following commands:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:204
-#: ../../docs/user/developers/integration.rst:326
+#: ../../docs/user/developers/integration.rst:240
+#: ../../docs/user/developers/integration.rst:371
 msgid "ZMQ Notification"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:206
+#: ../../docs/user/developers/integration.rst:242
 msgid ""
 "Whenever a transaction enters the mempool and whenever a transaction is "
 "locked in the mempool, ZMQ notifications can be broadcast by the node. Refer"
@@ -433,41 +530,41 @@ msgid ""
 "details."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:212
+#: ../../docs/user/developers/integration.rst:248
 msgid ""
 "The following notifications are relevant for recognizing transactions and "
 "their corresponding instantlocks:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:215
+#: ../../docs/user/developers/integration.rst:251
 msgid "zmqpubhashtx"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:216
+#: ../../docs/user/developers/integration.rst:252
 msgid "zmqpubhashtxlock"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:217
+#: ../../docs/user/developers/integration.rst:253
 msgid "zmqpubrawtx"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:218
+#: ../../docs/user/developers/integration.rst:254
 msgid "zmqpubrawtxlock"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:221
-#: ../../docs/user/developers/integration.rst:369
+#: ../../docs/user/developers/integration.rst:257
+#: ../../docs/user/developers/integration.rst:414
 msgid "Wallet Notification"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:223
+#: ../../docs/user/developers/integration.rst:259
 msgid ""
 "The Dash Core Daemon can be configured to execute an external script "
 "whenever an InstantSend transaction relating to that wallet is observed. "
 "This is configured by adding the following line to the dash.conf file::"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:229
+#: ../../docs/user/developers/integration.rst:265
 msgid ""
 "This is typically used with a wallet that has been populated with `watch-"
 "only "
@@ -475,96 +572,107 @@ msgid ""
 "only-address>`__ addresses."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:236
+#: ../../docs/user/developers/integration.rst:269
+msgid ""
+"New wallets are descriptor wallets, which do not support the "
+"``importaddress`` RPC. To add watch-only addresses to a descriptor wallet, "
+"create the wallet with private keys disabled and use :ref:`importdescriptors"
+" <api-rpc-wallet-importdescriptors>` with an ``addr(<address>)`` descriptor "
+"(including the checksum returned by ``getdescriptorinfo``)."
+msgstr ""
+
+#: ../../docs/user/developers/integration.rst:279
 msgid "Broadcasting InstantSend Transactions"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:240
+#: ../../docs/user/developers/integration.rst:283
 msgid ""
-"Because all transactions on the Dash network are automatically InstantSend, "
-"no procedural changes are required to broadcast transactions as InstantSend."
+"Because transactions on the Dash network are automatically InstantSend, no "
+"procedural changes are required to broadcast transactions as InstantSend."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:243
+#: ../../docs/user/developers/integration.rst:286
 msgid ""
-"Since Dash v0.14.0 established LLMQs on the Dash network, quorums will now "
-"attempt to lock every valid transaction by default without any additional "
-"fee or action by the sending wallet or user. A transaction is eligible for "
-"InstantSend when each of its inputs is considered confirmed. This is the "
-"case when at least one of the following circumstances is true:"
+"Quorums attempt to lock every valid transaction by default without any "
+"additional fee or action by the sending wallet or user. Masternode provider "
+"transactions are the exception: they are never locked, so wait for a "
+"ChainLock or block confirmations before treating one as final (see "
+":ref:`InstantSend <guide-features-instantsend>`). A transaction is eligible "
+"for InstantSend when each of its inputs is considered confirmed. This is the"
+" case when at least one of the following circumstances is true:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:250
+#: ../../docs/user/developers/integration.rst:295
 msgid ""
 "the previous transaction referred to by the input is confirmed with 6 blocks"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:252
+#: ../../docs/user/developers/integration.rst:297
 msgid ""
 "the previous transaction is confirmed through an older InstantSend lock"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:254
+#: ../../docs/user/developers/integration.rst:299
 msgid ""
 "the block containing the previous transaction is `ChainLocked "
 "<https://github.com/dashpay/dips/blob/master/dip-0008.md>`__"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:256
+#: ../../docs/user/developers/integration.rst:301
 msgid ""
 "When checking the previous transaction for an InstantSend lock, it is "
 "important to do this on mempool (non-mined) transactions. This allows "
 "chained InstantSend locking."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:261
-#: ../../docs/user/developers/integration.rst:378
+#: ../../docs/user/developers/integration.rst:306
+#: ../../docs/user/developers/integration.rst:423
 msgid "Additional Resources"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:263
-#: ../../docs/user/developers/integration.rst:380
+#: ../../docs/user/developers/integration.rst:308
+#: ../../docs/user/developers/integration.rst:425
 msgid ""
 "The following resources provide additional information about InstantSend and"
 " are intended to help provide a more complete understanding of the "
 "underlying technologies."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:267
+#: ../../docs/user/developers/integration.rst:312
 msgid ""
 "`InstantSend Technical Information "
 "<https://github.com/dashpay/dash/blob/master/doc/instantsend.md#zmq>`__"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:268
+#: ../../docs/user/developers/integration.rst:313
 msgid ""
 ":ref:`InstantSend Developer Documentation <guide-features-instantsend>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:269
-#: ../../docs/user/developers/integration.rst:385
+#: ../../docs/user/developers/integration.rst:314
+#: ../../docs/user/developers/integration.rst:430
 msgid ""
 ":ref:`Receiving ZMQ notifications <examples-receiving-zmq-notifications>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:270
+#: ../../docs/user/developers/integration.rst:315
 msgid ""
 "`DIP0010: LLMQ InstantSend "
 "<https://github.com/dashpay/dips/blob/master/dip-0010.md>`__"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:271
-#: ../../docs/user/developers/integration.rst:387
+#: ../../docs/user/developers/integration.rst:316
+#: ../../docs/user/developers/integration.rst:432
 msgid ""
 "`Product Brief: Dash Core v0.14 Release <https://blog.dash.org/product-"
 "brief-dash-core-release-v0-14-0-now-on-testnet-8f5f4ad45c96>`__"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:276
+#: ../../docs/user/developers/integration.rst:321
 msgid "ChainLocks"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:278
+#: ../../docs/user/developers/integration.rst:323
 msgid ""
 "ChainLocks are a feature provided by the Dash Network which provides "
 "certainty when accepting payments. This technology, particularly when used "
@@ -573,7 +681,7 @@ msgid ""
 "“Blockchain Reorganization Events”."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:284
+#: ../../docs/user/developers/integration.rst:329
 msgid ""
 "The risk of blockchain reorganization is typically addressed by requiring "
 "multiple :term:`confirmations` before a transaction can be safely accepted "
@@ -581,34 +689,34 @@ msgid ""
 "time and user experience. ChainLocks are a solution for this problem."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:290
+#: ../../docs/user/developers/integration.rst:335
 msgid "Receiving ChainLocks"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:294
+#: ../../docs/user/developers/integration.rst:339
 msgid ""
 "Once a ChainLock is observed for a block, each transaction in that block and"
 " all previous blocks can be considered irreversibly and fully confirmed."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:297
+#: ../../docs/user/developers/integration.rst:342
 msgid "Receiving a ChainLock introduces two requirements:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:299
+#: ../../docs/user/developers/integration.rst:344
 msgid ""
 "The ability to determine the “ChainLock Status” of a given block or "
 "transaction."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:305
+#: ../../docs/user/developers/integration.rst:350
 msgid ""
 "ChainLock status is provided by the dash daemon, typically through a direct "
 "connection (e.g. RPC) or by a :ref:`ZMQ notification <examples-receiving-"
 "zmq-notifications>`."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:312
+#: ../../docs/user/developers/integration.rst:357
 msgid ""
 "ChainLock status can be identified through direct connection with the Dash "
 "daemon using JSON-RPC protocol. The boolean ``chainlock`` attribute of the "
@@ -616,19 +724,19 @@ msgid ""
 "is included in the following commands:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:317
+#: ../../docs/user/developers/integration.rst:362
 msgid ":ref:`getblock <api-rpc-blockchain-getblock>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:318
+#: ../../docs/user/developers/integration.rst:363
 msgid ":ref:`getblockheader <api-rpc-blockchain-getblockheader>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:319
+#: ../../docs/user/developers/integration.rst:364
 msgid ":ref:`getblockheaders <api-rpc-blockchain-getblockheaders>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:328
+#: ../../docs/user/developers/integration.rst:373
 msgid ""
 "ChainLock signatures are created shortly after the related block has been "
 "mined. As a result it is recommended that integrated clients use :ref:`ZMQ "
@@ -639,55 +747,55 @@ msgid ""
 "details."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:336
+#: ../../docs/user/developers/integration.rst:381
 msgid ""
 "The following notifications are relevant for recognizing blocks and their "
 "corresponding ChainLocks:"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:339
+#: ../../docs/user/developers/integration.rst:384
 msgid "zmqpubhashblock"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:340
+#: ../../docs/user/developers/integration.rst:385
 msgid "zmqpubhashchainlock"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:341
+#: ../../docs/user/developers/integration.rst:386
 msgid "zmqpubrawblock"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:342
+#: ../../docs/user/developers/integration.rst:387
 msgid "zmqpubrawchainlock"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:343
+#: ../../docs/user/developers/integration.rst:388
 msgid "zmqpubrawchainlocksig"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:345
+#: ../../docs/user/developers/integration.rst:390
 msgid ""
 "This sample code uses the `js-dashd-zmq library "
 "<https://github.com/dashpay/js-dashd-zmq>`__ to listen for ChainLock ZMQ "
 "notifications and return the hash of blocks that receive a ChainLock."
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:349
+#: ../../docs/user/developers/integration.rst:394
 msgid "Subscribe to ChainLock hash ZMQ notifications"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:371
+#: ../../docs/user/developers/integration.rst:416
 msgid ""
 "The Dash Core daemon can be configured to execute an external script "
 "whenever a ChainLock is received. This is configured by adding the following"
 " line to the dash.conf file::"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:384
+#: ../../docs/user/developers/integration.rst:429
 msgid ":ref:`ChainLock Developer Documentation <guide-features-chainlocks>`"
 msgstr ""
 
-#: ../../docs/user/developers/integration.rst:386
+#: ../../docs/user/developers/integration.rst:431
 msgid ""
 "`DIP0008: ChainLocks "
 "<https://github.com/dashpay/dips/blob/master/dip-0008.md>`__"

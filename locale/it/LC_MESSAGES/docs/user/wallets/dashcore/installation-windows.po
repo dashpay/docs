@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:57+0000\n"
 "Last-Translator: Dash Italia, 2024\n"
 "Language-Team: Italian (https://app.transifex.com/dash/teams/37570/it/)\n"
@@ -38,48 +38,37 @@ msgstr "Guida d'installazione su Windows"
 #: ../../docs/user/wallets/dashcore/installation-windows.rst:10
 msgid ""
 "This guide describes how to download, install and encrypt the Dash Core "
-"wallet for Windows. The guide is written for Windows 10, but the steps "
-"should be similar for other versions of Windows."
+"wallet for Windows. Dash Core requires Windows 10 or later. The guide is "
+"written for Windows 10, but the steps should be similar for later versions "
+"of Windows."
 msgstr ""
-"Questa guida descrive come scaricare, installare e crittografare il wallet "
-"Dash Core per Windows. La guida è scritta per Windows 10, ma i passaggi "
-"dovrebbero essere simili per le altre versioni di Windows."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:15
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:16
 msgid "Downloading the Dash Core wallet"
 msgstr "Scaricare il portafoglio Dash Core"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:17
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:18
 msgid ""
-"Visit https://www.dash.org/downloads/ to download the latest Dash Core "
+"Visit https://www.dash.org/download/ to download the latest Dash Core "
 "wallet. In most cases, the website will properly detect which version you "
 "need. Click **Download Installer** to download the installer directly."
 msgstr ""
-"Visita https://www.dash.org/downloads/ per scaricare l'ultimo wallet Dash "
-"Core. Nella maggior parte dei casi, il sito Web rileverà correttamente la "
-"versione necessaria. Fare clic su **Scarica programma di installazione** per"
-" scaricare direttamente il programma di installazione."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:25
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:26
 msgid "The website properly detects the wallet appropriate for your system"
 msgstr ""
 "Il sito Web rileva correttamente il portafoglio appropriato per il tuo "
 "sistema"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:27
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:28
 msgid ""
 "If detection does not work, you will need to manually choose your operating "
 "system. Once you know which version you need, download the Dash Core "
-"Installer to your computer from https://www.dash.org/downloads/ and save the"
-" file you downloaded to your Downloads folder."
+"Installer to your computer from https://www.dash.org/download/ and save the "
+"file you downloaded to your Downloads folder."
 msgstr ""
-"Se il rilevamento non funziona, dovrai scegliere manualmente il tuo sistema "
-"operativo. Una volta che sai quale versione ti serve, scarica il programma "
-"di installazione Dash Core sul tuo computer da "
-"https://www.dash.org/downloads/ e salva il file scaricato nella cartella "
-"Download."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:33
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:34
 msgid ""
 "Dash Core 0.17 was the last release to provide downloads for 32-bit Windows "
 "installations. As of Windows 11, Microsoft only provides 64-bit Windows."
@@ -88,7 +77,7 @@ msgstr ""
 "installazioni Windows a 32 bit. A partire da Windows 11, Microsoft fornisce "
 "solo Windows a 64 bit."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:36
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:37
 msgid ""
 "If you are unsure whether your version of Windows is 32-bit or 64-bit, you "
 "can check by following the instructions `here <https://www.lifewire.com/am-"
@@ -98,11 +87,11 @@ msgstr ""
 "verificare seguendo le istruzioni `qui <https://www.lifewire.com/am-i-"
 "running-a-32-bit-or-64-bit-version-of-windows-2624475>`__."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:41
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:42
 msgid "Verifying Dash Core"
 msgstr "Verifica Dash Core"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:43
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:44
 msgid ""
 "This step is optional, but recommended to verify the authenticity of the "
 "file you downloaded. This is done by checking its detached signature against"
@@ -117,7 +106,7 @@ msgstr ""
 "installazione** nella pagina di download del wallet e salvala nella stessa "
 "cartella del file binario scaricato."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:50
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:51
 msgid ""
 "All releases of Dash since 0.16.0 are signed using GPG with the following "
 "key:"
@@ -125,7 +114,7 @@ msgstr ""
 "Tutte le versioni di Dash a partire dalla 0.16.0 sono firmate utilizzando "
 "GPG con la seguente chiave:"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:52
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:53
 msgid ""
 "Pasta (pasta) with the key ``5252 7BED ABE8 7984``, `verifiable on Keybase "
 "<https://keybase.io/pasta>`__ (`download "
@@ -135,7 +124,7 @@ msgstr ""
 "Keybase <https://keybase.io/pasta>`__ (`download "
 "<https://keybase.io/pasta/pgp_keys.asc >`__)"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:55
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:56
 msgid ""
 "Download the key file above. Install `Gpg4win <https://gpg4win.org/>`__ if "
 "it is not already available on your computer. Once it is installed, open the"
@@ -148,34 +137,34 @@ msgstr ""
 "**File -> Importa**. Importa il file della chiave e verifica che l'ID chiave"
 " corrisponda all'ID riportato sopra."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:63
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:64
 msgid "Importing Pasta's GPG public key"
 msgstr "Importazione della chiave pubblica GPG di Pasta"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:65
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:66
 msgid ""
 "Skip any requests to certify the certificate with your own key. Next, click "
 "**Decrypt/Verify...** and select the detached signature file named "
-"``dashcore-23.1.0-win64-setup.exe.asc`` in the same folder as the downloaded"
+"``dashcore-24.0.3-win64-setup.exe.asc`` in the same folder as the downloaded"
 " installer."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:73
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:74
 msgid "Selecting the signature file for verification"
 msgstr "Selezione del file della firma per la verifica"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:75
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:76
 msgid ""
 "If you see the first line of the message reads ``Verified "
-"dashcore-23.1.0-win64-setup.exe with dashcore-23.1.0-win64-setup.exe.asc``, "
+"dashcore-24.0.3-win64-setup.exe with dashcore-24.0.3-win64-setup.exe.asc``, "
 "then you have an authentic copy of Dash Core for Windows."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:83
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:84
 msgid "Example of successful binary installer verification"
 msgstr "Esempio di verifica del programma di installazione binario riuscita"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:85
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:86
 msgid ""
 "The following video demonstrates the steps to install Gpg4win and then "
 "verify the Dash Core installation file signature."
@@ -183,19 +172,19 @@ msgstr ""
 "Il seguente video mostra i passaggi per installare Gpg4win e quindi "
 "verificare la firma del file di installazione di Dash Core."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:95
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:96
 msgid "Running the Dash Core installer"
 msgstr "Esecuzione del programma di installazione di Dash Core"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:97
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:98
 msgid "Double-click the file to start installing Dash Core."
 msgstr "Fai doppio clic sul file per avviare l'installazione di Dash Core."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:102
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:103
 msgid "The Dash Core installer in the Downloads folder"
 msgstr "Il programma di installazione di Dash Core nella cartella Download"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:104
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:105
 msgid ""
 "At this point, you may see a warning from Windows SmartScreen that the app "
 "is unrecognized. You can safely skip past this warning by clicking **More "
@@ -206,7 +195,7 @@ msgstr ""
 "avviso facendo clic su **Ulteriori informazioni**, quindi su **Esegui "
 "comunque**."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:114
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:115
 msgid ""
 "Bypassing Windows SmartScreen to run the app. This warning is known as a "
 "“false positive”."
@@ -214,17 +203,17 @@ msgstr ""
 "Bypassare Windows SmartScreen per eseguire l'app. Questo avviso è noto come "
 "“falso positivo”."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:117
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:118
 msgid "The installer will then guide you through the installation process."
 msgstr ""
 "Il programma di installazione ti guiderà quindi attraverso il processo di "
 "installazione."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:122
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:123
 msgid "The Dash Core installer welcome screen"
 msgstr "La schermata di benvenuto del programma di installazione di Dash Core"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:124
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:125
 msgid ""
 "Click through the following screens. All settings can be left at their "
 "default values unless you have a specific reason to change something."
@@ -233,27 +222,27 @@ msgstr ""
 "lasciate ai valori predefiniti a meno che tu non abbia un motivo specifico "
 "per modificare qualcosa."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:130
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:131
 msgid "Select the installation location"
 msgstr "Seleziona il percorso di installazione"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:135
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:136
 msgid "Select the Start menu folder"
 msgstr "Seleziona la cartella del menu Start"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:140
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:141
 msgid "Dash Core is being installed"
 msgstr "Dash Core è in fase di installazione"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:145
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:146
 msgid "Installation is complete"
 msgstr "L'installazione è completata"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:148
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:149
 msgid "Running Dash Core for the first time"
 msgstr "Esecuzione di Dash Core per la prima volta"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:150
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:151
 msgid ""
 "Once installation is complete, Dash Core will start up immediately. If it "
 "does not, click **Start > Dash Core > Dash Core** to start the application. "
@@ -270,11 +259,11 @@ msgstr ""
 " poiché la blockchain può raggiungere una dimensione di oltre 45 GB. Si "
 "consiglia di utilizzare, se possibile, la cartella dati predefinita."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:161
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:162
 msgid "Choosing the Dash Core data folder"
 msgstr "Scelta della cartella dati Dash Core"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:163
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:164
 msgid ""
 "Dash Core will then start up. This will take a little longer than usual the "
 "first time you run it, since Dash Core needs to generate cryptographic data "
@@ -284,15 +273,15 @@ msgstr ""
 "tempo del solito la prima volta che lo esegui, poiché Dash Core deve "
 "generare dati crittografici per proteggere il tuo portafoglio."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:170
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:171
 msgid "Starting Dash Core"
 msgstr "Avvio di Dash Core"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:173
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:174
 msgid "Synchronizing Dash Core to the Dash network"
 msgstr "Sincronizzazione di Dash Core con la rete Dash"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:175
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:176
 msgid ""
 "Once Dash Core is successfully installed and started, you will see the "
 "wallet overview screen. You will notice that the wallet is “out of sync”, "
@@ -304,11 +293,11 @@ msgstr ""
 " barra di stato nella parte inferiore della finestra mostrerà l'avanzamento "
 "della sincronizzazione."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:183
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:184
 msgid "Dash Core begins synchronizing with the Dash network"
 msgstr "Dash Core inizia la sincronizzazione con la rete Dash"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:185
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:186
 msgid ""
 "During this process, Dash Core will download a full copy of the Dash "
 "blockchain from other nodes to your device. Depending on your internet "
@@ -323,32 +312,28 @@ msgstr ""
 "connessione Internet. Una volta completata la sincronizzazione, vedrai un "
 "piccolo segno di spunta verde nell'angolo in basso a destra."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:195
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:196
 msgid "Dash Core synchronization is complete"
 msgstr "La sincronizzazione Dash Core è completa"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:197
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:198
 msgid "You can now create a wallet to send and receive funds."
 msgstr "Ora puoi creare un wallet per inviare e ricevere fondi."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:200
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:201
 msgid "Creating your Dash Wallet"
 msgstr "Creazione del tuo wallet Dash"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:204
-msgid "HD wallets are now created by default."
-msgstr ""
-
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:206
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:203
 msgid ""
 "If no wallet files are loaded, you will get this prompt in the Overview tab."
 " To create a wallet, click the **Create a new wallet** button or click "
-"**File** -> **Create Wallet**. HD wallets are created by default. See the "
-":hoverxref:`advanced topics section <dashcore-hd>` for information about HD "
-"wallets."
+"**File** -> **Create Wallet**. New wallets are HD descriptor wallets. See "
+"the :hoverxref:`advanced topics section <dashcore-hd>` for information about"
+" HD wallets."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:215
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:212
 msgid ""
 "You will be prompted to create a new wallet with a custom wallet name. By "
 "default, your wallet will be encrypted. You may choose to uncheck the box "
@@ -361,11 +346,20 @@ msgstr ""
 " wallet in un secondo momento. Abbiamo incluso le istruzioni su come "
 "crittografare il tuo wallet nella sezione seguente."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:224
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:217
+msgid ""
+"Click **Show Advanced Options** to see the wallet type. The **Descriptor "
+"Wallet** box is checked by default. Unchecking it creates a legacy wallet, "
+"which is only needed for commands that do not support descriptor wallets. "
+"Dash Core does not create automatic backups of descriptor wallets, so make "
+"your own :ref:`backup <dashcore-backup>` and keep your recovery phrase safe."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:231
 msgid "Setting your password"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:226
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:233
 msgid ""
 "If you do choose to encrypt now, you will be asked to enter and verify a "
 "password."
@@ -373,32 +367,32 @@ msgstr ""
 "Se scegli di crittografare ora, ti verrà chiesto di inserire e verificare "
 "una password."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:231
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:302
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:238
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:310
 msgid "Enter a password"
 msgstr "Inserisci una password"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:233
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:240
 msgid "Following that, you will get a standard warning."
 msgstr "Successivamente, riceverai un avviso standard."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:238
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:307
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:245
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:315
 msgid "Confirm you want to encrypt your wallet"
 msgstr "Conferma di voler crittografare il tuo portafoglio"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:241
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:248
 msgid "Backing up your mnemonic"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:243
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:250
 msgid ""
 "Dash Core will display your mnemonic phrase (also called a recovery phrase) "
 "for all wallets (encrypted or not). This phrase can be used to restore your "
 "wallet if you lose access to your device."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:249
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:256
 msgid ""
 "**CRITICAL**: If you lose your mnemonic seed phrase, you will permanently "
 "lose access to your wallet and all funds. Write it down on paper (not "
@@ -406,47 +400,47 @@ msgid ""
 "mnemonic with anyone."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:256
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:263
 msgid "Mnemonic phrase backup prompt"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:258
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:265
 msgid ""
 "Click the **Show** button to reveal your mnemonic phrase. Then, write down "
 "all the words in order and check the \"I have written down my mnemonic\" "
 "checkbox to continue."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:264
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:271
 msgid "Revealing the mnemonic phrase"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:266
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:273
 msgid ""
 "Dash Core will then ask you to verify that you correctly saved the phrase by"
 " entering specific words from your mnemonic. Enter the requested words to "
 "confirm you have properly saved your mnemonic phrase."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:270
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:277
 msgid ""
 "As you enter each word correctly, a green checkmark will appear beside it. "
 "Once you have successfully verified your mnemonic, click **Continue** to "
 "complete the wallet creation process."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:277
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:284
 msgid "Mnemonic verification"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:281
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:288
 msgid ""
-"For more information about HD wallets and how to view or restore your "
-"mnemonic phrase later, see the :hoverxref:`advanced topics section "
-"<dashcore-hd>`."
+"To view your mnemonic phrase later, click **Settings > Show Recovery "
+"Phrase…**. For more information about HD wallets and how to restore your "
+"mnemonic phrase, see the :hoverxref:`advanced topics section <dashcore-hd>`."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:284
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:292
 msgid ""
 "The following section will detail the steps you need to follow if you choose"
 " to encrypt your Dash wallet later."
@@ -454,25 +448,25 @@ msgstr ""
 "La sezione seguente descrive in dettaglio i passaggi che devi seguire se "
 "scegli di crittografare il tuo wallet Dash in un secondo momento."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:288
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:296
 msgid "Encrypting your Dash wallet"
 msgstr "Crittografia del tuo portafoglio Dash"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:290
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:298
 msgid "To encrypt your wallet, click **Settings > Encrypt Wallet**."
 msgstr ""
 "Per crittografare il tuo portafoglio, fai clic su **Impostazioni > "
 "Crittografa portafoglio**."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:295
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:303
 msgid "Encrypting the Dash wallet with a password"
 msgstr "Crittografia del wallet Dash con una password"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:297
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:305
 msgid "You will be asked to enter and verify a password."
 msgstr "Ti verrà chiesto di inserire e verificare una password."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:309
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:317
 msgid ""
 "When the encryption process is complete, you will see a warning that past "
 "backups of your wallet will no longer be usable, and be asked to shut down "
@@ -484,11 +478,11 @@ msgstr ""
 "e ti verrà chiesto di chiudere Dash Core. Quando riavvii Dash Core, vedrai "
 "un piccolo lucchetto verde nell'angolo in basso a destra."
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:317
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:325
 msgid "Fully encrypted and synchronized Dash Core wallet"
 msgstr "Wallet Dash Core completamente crittografato e sincronizzato"
 
-#: ../../docs/user/wallets/dashcore/installation-windows.rst:319
+#: ../../docs/user/wallets/dashcore/installation-windows.rst:327
 msgid "You can now begin to use your wallet to safely send and receive funds."
 msgstr ""
 "Ora puoi iniziare a utilizzare il tuo wallet per inviare e ricevere fondi in"

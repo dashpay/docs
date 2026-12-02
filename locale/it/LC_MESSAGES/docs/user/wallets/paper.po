@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:56+0000\n"
 "Last-Translator: Dash Italia, 2023\n"
 "Language-Team: Italian (https://app.transifex.com/dash/teams/37570/it/)\n"
@@ -469,23 +469,30 @@ msgid ""
 "into another Dash wallet that is connected to the internet. We will use the "
 "Dash Core Wallet in this example, although Dash Electrum and mobile wallets "
 "are also supported. Open Dash Core Wallet, click **Settings** and **Unlock "
-"Wallet**. Enter your wallet passphrase. Then click **Tools > Console**. The "
-"console appears. Enter the following command::"
+"Wallet**. Enter your wallet passphrase. Then click **Window > Console**. The"
+" console appears. Enter the following command to calculate the checksum of a"
+" descriptor containing the key::"
 msgstr ""
-"Quando sarai pronto a spendere il saldo sul wallet di carta, dovrai "
-"importare la chiave privata utilizzata per controllare l'indirizzo stampato "
-"sul wallet in un altro portafoglio Dash connesso a Internet. In questo "
-"esempio utilizzeremo il wallet Dash Core, sebbene siano supportati anche "
-"Dash Electrum e i wallet mobili. Apri Dash Core Wallet, fai clic su "
-"**Impostazioni** e **Sblocca Wallet**. Inserisci la passphrase del tuo "
-"wallet. Quindi fare clic su **Strumenti > Console**. Viene visualizzata la "
-"console. Immettere il seguente comando::"
 
-#: ../../docs/user/wallets/paper.rst:233
+#: ../../docs/user/wallets/paper.rst:231
+msgid ""
+"Copy the value of the ``checksum`` field from the result. Then enter the "
+"following command to import the key::"
+msgstr ""
+
+#: ../../docs/user/wallets/paper.rst:236
+msgid ""
+"The console keeps the commands you enter, including your private key, in its"
+" history until you close Dash Core, so restart Dash Core once the import "
+"finishes. If you are using a legacy wallet, enter ``importprivkey <your "
+"private key in WIF>`` instead."
+msgstr ""
+
+#: ../../docs/user/wallets/paper.rst:244
 msgid "Dash Core Wallet importing a private key"
 msgstr "Dash Core Wallet importa una chiave privata"
 
-#: ../../docs/user/wallets/paper.rst:235
+#: ../../docs/user/wallets/paper.rst:250
 msgid ""
 "This process requires rescanning the entire downloaded blockchain for "
 "transactions involving this address, and will therefore take some time. Be "
@@ -500,7 +507,7 @@ msgstr ""
 "nell'elenco delle transazioni. Se usi Coin Control, puoi anche abilitare o "
 "disabilitare l'indirizzo per effettuare acquisti lì."
 
-#: ../../docs/user/wallets/paper.rst:248
+#: ../../docs/user/wallets/paper.rst:263
 msgid ""
 "Paper wallet address successfully imported into Dash Core Wallet from WIF "
 "private key"
@@ -508,7 +515,7 @@ msgstr ""
 "Indirizzo del paper wallet importato correttamente nel wallet Dash Core "
 "dalla chiave privata WIF"
 
-#: ../../docs/user/wallets/paper.rst:251
+#: ../../docs/user/wallets/paper.rst:266
 msgid ""
 "Since the paper wallet public address still holds the funds, it can also be "
 "imported again into a second wallet if it is not destroyed. It is "
@@ -526,7 +533,7 @@ msgstr ""
 "l'accesso non autorizzato allo stesso indirizzo dal paper wallet prima di "
 "te. Potrai quindi spendere il tuo saldo come al solito."
 
-#: ../../docs/user/wallets/paper.rst:259
+#: ../../docs/user/wallets/paper.rst:274
 msgid ""
 "Once the paper wallet is empty and you are sure it will not be receiving any"
 " further deposits, you can destroy the paper."

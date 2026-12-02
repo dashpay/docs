@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:56+0000\n"
 "Last-Translator: Daf Daf, 2022\n"
 "Language-Team: French (https://app.transifex.com/dash/teams/37570/fr/)\n"
@@ -197,17 +197,13 @@ msgstr ""
 
 #: ../../docs/user/mining/pools.rst:92
 msgid ""
-"To help with the security of the network and decentralization we recommend "
-"using  P2Pool. To set up your own P2Pool server, follow the setup "
-"documentation available :ref:`here <p2pool>`. The code for p2pool-dash is "
-"`available on GitHub <https://github.com/dashpay/p2pool-dash>`__."
+"P2Pool has historically been recommended to help with the security of the "
+"network and decentralization, but the ``dashpay/p2pool-dash`` software is no"
+" longer maintained. See the :ref:`P2Pool documentation <p2pool>` for details"
+" and for community forks that continue the project."
 msgstr ""
-"Pour assurer la sécurité et la décentralisation du réseau, nous recommandons"
-" d'utiliser P2Pool. Pour installer votre propre serveur P2Pool, suivez la "
-"documentation disponible :ref:`ici <p2pool>`. Le code pour p2pool-dash est "
-"`disponible sur GitHub <https://github.com/dashpay/p2pool-dash>`__."
 
-#: ../../docs/user/mining/pools.rst:98
+#: ../../docs/user/mining/pools.rst:97
 msgid ""
 "If you do not want to set up your own pool, you can check out a list of "
 "pools `here <https://chainz.cryptoid.info/dash/#!extraction>`__. In this "
@@ -223,11 +219,11 @@ msgstr ""
 "qui fonctionne avec la méthode de paiement pay-per-share (PPS). D'autres "
 "équipes peuvent être trouvées `ici <https://miningpoolstats.stream/dash>`__."
 
-#: ../../docs/user/mining/pools.rst:106
+#: ../../docs/user/mining/pools.rst:105
 msgid "Completing Configuration"
 msgstr "Achever la configuration"
 
-#: ../../docs/user/mining/pools.rst:108
+#: ../../docs/user/mining/pools.rst:107
 msgid ""
 "Once you have created a `user account <https://medium.com/luxor/meet-user-"
 "accounts-a0d56235c0e6>`__ with the mining pool, you will have all the "
@@ -238,11 +234,11 @@ msgstr ""
 "de minage, vous disposerez de toutes les informations dont vous avez besoin "
 "pour achever la procédure d'installation."
 
-#: ../../docs/user/mining/pools.rst:113
+#: ../../docs/user/mining/pools.rst:112
 msgid "URL: ``stratum+tcp://dash.luxor.tech:700``"
 msgstr "URL : ``stratum+tcp://dash.luxor.tech:700``"
 
-#: ../../docs/user/mining/pools.rst:114
+#: ../../docs/user/mining/pools.rst:113
 msgid ""
 "Worker: ``[LuxorUsername].WorkerName`` Workername can be anything, but avoid"
 " using symbols or special characters as it may be invalid."
@@ -251,11 +247,11 @@ msgstr ""
 " ce que vous souhaitez, mais évitez d'utiliser des symboles ou des "
 "caractères spéciaux qui le rendraient invalide."
 
-#: ../../docs/user/mining/pools.rst:117
+#: ../../docs/user/mining/pools.rst:116
 msgid "Password: ``123``"
 msgstr "Mot de passe : ``123``"
 
-#: ../../docs/user/mining/pools.rst:119
+#: ../../docs/user/mining/pools.rst:118
 msgid ""
 "For the other nodes (Pool 2 and Pool 3), feel free to use any of the other "
 "region nodes or other pools, such as ``dash-eu.luxor.tech:5050``."
@@ -263,7 +259,7 @@ msgstr ""
 "Pour les autres nœuds (Équipe 2 et Équipe 3), utilisez librement tout autre "
 "nœud ou équipe, par exemple ``dash-eu.luxor.tech:5050``."
 
-#: ../../docs/user/mining/pools.rst:122
+#: ../../docs/user/mining/pools.rst:121
 msgid ""
 "Once you have filled out the details, click **Save & Apply**. Setup is now "
 "complete."
@@ -271,11 +267,11 @@ msgstr ""
 "Une fois les détails renseignés, cliquez sur **Enregistrer & Appliquer**. La"
 " mise en place est désormais terminée."
 
-#: ../../docs/user/mining/pools.rst:126
+#: ../../docs/user/mining/pools.rst:125
 msgid "Monitoring Results"
 msgstr "Surveiller les résultats"
 
-#: ../../docs/user/mining/pools.rst:128
+#: ../../docs/user/mining/pools.rst:127
 msgid ""
 "It will take about 5 minutes for your workers to appear on the stats page. "
 "To find your user, simply go to Luxor, login to your account and navigate to"
@@ -286,11 +282,11 @@ msgstr ""
 "Luxor, connectez-vous à votre compte et naviguez jusqu'à l'onglet "
 "Travailleurs. Vous devriez voir quelque chose comme ceci :"
 
-#: ../../docs/user/mining/pools.rst:135
+#: ../../docs/user/mining/pools.rst:134
 msgid "Monitoring mining results with Luxor pool"
 msgstr "Surveiller les résultats de minage avec l'équipe Luxor"
 
-#: ../../docs/user/mining/pools.rst:137
+#: ../../docs/user/mining/pools.rst:136
 msgid ""
 "Note: For P2Pool, there is no central point to check balance. To learn more "
 "about P2Pool, see the :ref:`P2Pool documentation <p2pool>`."
@@ -298,11 +294,11 @@ msgstr ""
 "Note : dans P2Pool, il n'y pas de lieu central pour vérifier le solde. Pour "
 "en savoir plus sur P2Pool, voir la :ref:`documentation P2Pool <p2pool>`."
 
-#: ../../docs/user/mining/pools.rst:141
+#: ../../docs/user/mining/pools.rst:140
 msgid "Setting up the Dash Wallet"
 msgstr "Configurer le portefeuille Dash"
 
-#: ../../docs/user/mining/pools.rst:143
+#: ../../docs/user/mining/pools.rst:142
 msgid ""
 "The last step is to set up your Dash address where you will receive your "
 "miner payouts. To do this in the Dash Core wallet, see :ref:`here <dashcore-"
@@ -312,7 +308,7 @@ msgstr ""
 "paiements de minage. Pour faire ceci dans le portefeuille Dash Core, voir "
 ":ref:`ici <dashcore-send-receive>`."
 
-#: ../../docs/user/mining/pools.rst:147
+#: ../../docs/user/mining/pools.rst:146
 msgid ""
 "Once you have your address, navigate to the Settings page in the top right-"
 "hand corner of the `Luxor <https://mining.luxor.tech/>`__ site after you "
@@ -324,6 +320,6 @@ msgstr ""
 "vous être connecté. Vous pouvez y saisir votre adresse et définir un seuil "
 "de paiement personnalisé."
 
-#: ../../docs/user/mining/pools.rst:155
+#: ../../docs/user/mining/pools.rst:154
 msgid "Setting the payout threshold with Luxor pool"
 msgstr "Définir le seuil de paiement dans l'équipe Luxor"
