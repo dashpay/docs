@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:57+0000\n"
 "Last-Translator: VONCAN, 2024\n"
 "Language-Team: Russian (https://app.transifex.com/dash/teams/37570/ru/)\n"
@@ -45,29 +45,17 @@ msgid ""
 "This documentation describes how to safely back up your wallet file for safe"
 " storage in case your computer or laptop is damaged or lost. Dash Core "
 "stores all data necessary to control your Dash addresses in a single file "
-"called *wallet.dat*. This wallet is in the Berkeley DB format and stores the"
-" pairs of private/public cryptographic keys used to manage your balances on "
-"the Dash blockchain. For HD wallets, the mnemonic, passphrase, and seed are "
-"also stored in *wallet.dat*. Dash Core makes most of these operations "
-"transparent and even generates automatic backups of your wallet file in case"
-" it is corrupted, but the user is responsible for ensuring that these "
-"backups are stored in a safe place. **If you lose access to your wallet "
-"file, you will permanently lose access to your Dash.**"
+"called *wallet.dat*. New wallets are descriptor wallets, which store this "
+"file in the SQLite format. Older legacy wallets use the Berkeley DB format. "
+"The file stores the pairs of private/public cryptographic keys used to "
+"manage your balances on the Dash blockchain. For HD wallets, the mnemonic, "
+"passphrase, and seed are also stored in *wallet.dat*. Dash Core makes most "
+"of these operations transparent, but the user is responsible for creating "
+"backups and ensuring that they are stored in a safe place. **If you lose "
+"access to your wallet file, you will permanently lose access to your Dash.**"
 msgstr ""
-"В этой документации описано, как безопасно создать резервную копию файла "
-"кошелька для надежного хранения в случае повреждения или потери компьютера "
-"или ноутбука. Dash Core хранит все данные, необходимые для управления вашими"
-" адресами Dash, в одном файле под названием *wallet.dat*. Этот кошелек имеет"
-" формат Berkeley DB и хранит пары приватных/публичных криптографических "
-"ключей, используемых для управления вашими балансами на блокчейне Dash. Для "
-"HD-кошельков мнемоника, pass фраза и seed также хранятся в *wallet.dat*. "
-"Dash Core делает большинство этих операций прозрачными и даже создает "
-"автоматические резервные копии файла кошелька на случай его повреждения, но "
-"пользователь несет ответственность за то, чтобы эти резервные копии "
-"хранились в безопасном месте. **Если вы потеряете доступ к файлу кошелька, "
-"вы навсегда потеряете доступ к своим Dash.**"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:26
+#: ../../docs/user/wallets/dashcore/backup.rst:27
 msgid ""
 "It is important to consider that if you have not encrypted your wallet using"
 " the **Settings > Encrypt Wallet** menu item, anyone with access to the "
@@ -83,11 +71,11 @@ msgstr ""
 " же месте, где находится файл wallet.dat, особенно если вы сохраняете "
 "резервную копию в облаке."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:34
+#: ../../docs/user/wallets/dashcore/backup.rst:35
 msgid "Backup from Dash Core"
 msgstr "Создание резервной копии с помощью кошелька Dash Core"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:36
+#: ../../docs/user/wallets/dashcore/backup.rst:37
 msgid ""
 "Firstly, never copy your wallet.dat file while Dash Core is open. Always use"
 " the **File > Backup Wallet** menu if the wallet is open. When you select "
@@ -105,15 +93,15 @@ msgstr ""
 "сохранение файла на USB-накопитель. Храните этот файл в физически отдельном "
 "от вашего компьютера месте."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:50
+#: ../../docs/user/wallets/dashcore/backup.rst:51
 msgid "Backing up the Dash Core wallet from the File menu"
 msgstr "Создание резервной копии кошелька Dash Core с помощью меню Файл."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:54
+#: ../../docs/user/wallets/dashcore/backup.rst:55
 msgid "Backup by copying wallet.dat"
 msgstr "Создание резервной копии с помощью копирования файла wallet.dat"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:56
+#: ../../docs/user/wallets/dashcore/backup.rst:57
 msgid ""
 "**If Dash Core is not running**, you can also backup your wallet by simply "
 "copying the *wallet.dat* file to another location. This file is located in "
@@ -128,11 +116,11 @@ msgstr ""
 "умолчанию папка находится по следующему расположению для разных операционных"
 " систем:"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:62
+#: ../../docs/user/wallets/dashcore/backup.rst:63
 msgid "**Windows**"
 msgstr "**Windows**"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:68
+#: ../../docs/user/wallets/dashcore/backup.rst:69
 msgid ""
 "You can access this folder directly by **Windows Key + R** and typing "
 "``%APPDATA%\\DashCore``"
@@ -140,11 +128,11 @@ msgstr ""
 "Вы можете напрямую получить доступ к этой папке, нажав **Windows Key + R** и"
 " набрав ``%APPDATA%\\DashCore``"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:71
+#: ../../docs/user/wallets/dashcore/backup.rst:72
 msgid "**Linux**"
 msgstr "**Linux**"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:77
+#: ../../docs/user/wallets/dashcore/backup.rst:78
 msgid ""
 "You can access this folder directly by typing ``cd ~/.dashcore`` at the "
 "terminal or ``~/.dashcore`` in the path bar using the **Go > Enter "
@@ -154,11 +142,11 @@ msgstr ""
 "~/.dashcore`` или ``~/.dashcore`` в адресной строке, используя пункты **Go >"
 " Enter Location...** в меню Files"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:81
+#: ../../docs/user/wallets/dashcore/backup.rst:82
 msgid "**macOS**"
 msgstr "**macOS**"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:87
+#: ../../docs/user/wallets/dashcore/backup.rst:88
 msgid ""
 "You can access this folder by typing ``cd ~/Library/Application "
 "Support/DashCore`` at the terminal or ``~/Library/Application "
@@ -170,7 +158,7 @@ msgstr ""
 "Support/DashCore`` в диалоговом окне из пункта **Go > Go To Folder** в меню "
 "Finder"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:92
+#: ../../docs/user/wallets/dashcore/backup.rst:93
 msgid ""
 "Ensure Dash Core is not running, then simply copy the *wallet.dat* file from"
 " this folder to another folder in the normal way for your operating system. "
@@ -190,34 +178,36 @@ msgstr ""
 "отдельном от вашего компьютера месте. Будьте внимательны, чтобы скопировать "
 "файл (а не переместить его)!"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:104
+#: ../../docs/user/wallets/dashcore/backup.rst:105
 msgid "Backing up wallet.dat by copying to another folder"
 msgstr ""
 "Создание резервной копии файла wallet.dat копированием его в другую папку"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:108
+#: ../../docs/user/wallets/dashcore/backup.rst:109
 msgid "Automatic backups"
 msgstr "Автоматическое резервное копирование"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:110
+#: ../../docs/user/wallets/dashcore/backup.rst:111
 msgid ""
-"Every time you open Dash Core, it will automatically create a backup copy of"
-" *wallet.dat* in the *dashcore/backups* folder. Up to 10 backups can be kept"
-" here by default, and the oldest backup will be deleted as each additional "
-"new backup is created. You can modify the number of backups kept here using "
-"the ``-createwalletbackups=n`` parameter at the command line or in "
-"*dash.conf*. Setting this value to 0 completely disables backups."
+"Dash Core only creates automatic backups of legacy wallets. Descriptor "
+"wallets, which Dash Core creates by default, are not backed up "
+"automatically. Back them up using **File > Backup Wallet** as described "
+"above, and keep a secure copy of the wallet's recovery phrase, which you can"
+" view using **Settings > Show Recovery Phrase…**."
 msgstr ""
-"Каждый раз открывая Dash Core, он будет автоматически создавать резервную "
-"копию файла *wallet.dat* в папке *dashcore/backups*. По умолчанию здесь "
-"может храниться до 10 резервных копий, и самая старая резервная копия будет "
-"удаляться при создании каждой новой дополнительной резервной копии. Вы "
-"можете изменить количество сохранённых здесь резервных копий, используя "
-"параметр ``-createwalletbackups=n`` в командной строке или в файле "
-"*dash.conf*. Установка этого значения в 0 полностью отключает резервное "
-"копирование."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:118
+#: ../../docs/user/wallets/dashcore/backup.rst:117
+msgid ""
+"For legacy wallets, every time you open Dash Core, it will automatically "
+"create a backup copy of *wallet.dat* in the *dashcore/backups* folder. Up to"
+" 10 backups can be kept here by default, and the oldest backup will be "
+"deleted as each additional new backup is created. You can modify the number "
+"of backups kept here using the ``-createwalletbackups=n`` parameter at the "
+"command line or in *dash.conf*. Setting this value to 0 completely disables "
+"backups."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/backup.rst:125
 msgid ""
 "You can view the automatic backups folder by browsing to *DashCore* folder "
 "at the location specified above for *wallet.dat* and opening the backups "
@@ -236,26 +226,20 @@ msgstr ""
 "DashCore повреждены из-за неправильного завершения работы приложения Dash "
 "Core."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:127
+#: ../../docs/user/wallets/dashcore/backup.rst:134
 msgid "HD wallet information"
 msgstr "Информация о HD-кошельке"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:129
+#: ../../docs/user/wallets/dashcore/backup.rst:136
 msgid ""
 "Dash Core includes an implementation of BIP39/BIP44 compatible hierarchical "
-"deterministic (HD) key generation. HD wallets are created by default since "
-"Dash Core v20.1; however, it is still possible to import private keys into "
-"the wallet. Since imported keys are not associated with the HD-derived keys,"
-" **it is still critical to back up wallet.dat for HD wallets.**"
+"deterministic (HD) key generation. New wallets are HD wallets; however, it "
+"is still possible to import private keys into the wallet. Since imported "
+"keys are not associated with the HD-derived keys, **it is still critical to "
+"back up wallet.dat for HD wallets.**"
 msgstr ""
-"В Dash Core реализована совместимая с BIP39/BIP44 иерархическая "
-"детерминированная (HD) генерация ключей. HD-кошельки создаются по умолчанию "
-"начиная с Dash Core v20.1; однако по-прежнему существует возможность "
-"импортировать приватные ключи в кошелек. Поскольку импортированные ключи не "
-"связаны с ключами, полученными в HD-кошельке, **очень важно сохранять "
-"резервную копию файла wallet.dat для HD-кошельков.**"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:135
+#: ../../docs/user/wallets/dashcore/backup.rst:142
 msgid ""
 "If the HD wallet mnemonic from Dash Core is imported into another HD-"
 "compatible wallet, the new wallet will have access to any funds associated "
@@ -265,11 +249,11 @@ msgstr ""
 "совместимый кошелек, новый кошелек получит доступ ко всем средствам, "
 "связанным с ключами, полученными с помощью HD."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:140
+#: ../../docs/user/wallets/dashcore/backup.rst:147
 msgid "Restore"
 msgstr "Восстановление"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:142
+#: ../../docs/user/wallets/dashcore/backup.rst:149
 msgid ""
 "To restore a backup, install Dash Core on the target system (or stop it, if "
 "already installed) and rename the existing *wallet.dat* file in the "
@@ -279,12 +263,12 @@ msgstr ""
 "(или остановите его, если он уже установлен) и переименуйте существующий "
 "файл *wallet.dat* в папке *DashCore*."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:149
+#: ../../docs/user/wallets/dashcore/backup.rst:156
 msgid "Renaming the old wallet.dat file to wallet.old in the DashCore folder"
 msgstr ""
 "Переименование старого файла wallet.dat в файл wallet.old в папке DashCore"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:151
+#: ../../docs/user/wallets/dashcore/backup.rst:158
 msgid ""
 "Then copy the backup wallet file to the *DashCore* folder and ensure it is "
 "named *wallet.dat*. Now, when you start Dash Core again, it will load the "
@@ -296,7 +280,7 @@ msgstr ""
 "он загрузит новый кошелёк. Не заменяйте *wallet.dat* во время работы Dash "
 "Core, так как это приведет к повреждению данных!"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:162
+#: ../../docs/user/wallets/dashcore/backup.rst:169
 msgid ""
 "Copying the backup file into the DashCore folder and renaming it to "
 "wallet.dat"
@@ -304,11 +288,11 @@ msgstr ""
 "Копирование резервной копии файла в папку DashCore и переименование его на "
 "wallet.dat"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:167
+#: ../../docs/user/wallets/dashcore/backup.rst:174
 msgid "Backup storage considerations"
 msgstr "Соображения относительно хранения резервной копии"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:169
+#: ../../docs/user/wallets/dashcore/backup.rst:176
 msgid ""
 "Any backup depends to some extent on the existence of software capable of "
 "reading the data at some future point in time. As such, it is good practice "
@@ -323,7 +307,7 @@ msgstr ""
 "копии. В этом случае это будет копия версии Dash Core, которую вы "
 "использовали для создания резервной копии."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:175
+#: ../../docs/user/wallets/dashcore/backup.rst:182
 msgid ""
 "The *wallet.dat* file itself should be encrypted using a password set from "
 "the **Settings > Encrypt Wallet** menu item. However, this only prevents "
@@ -359,7 +343,7 @@ msgstr ""
 "информации о зашифрованных контейнерах, перейдите `сюда "
 "<https://theintercept.com/2015/04/27/encrypting-laptop-like-mean/>`_."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:187
+#: ../../docs/user/wallets/dashcore/backup.rst:194
 msgid ""
 "Where you store this file is then up to you. It could be in your home, in a "
 "safe deposit box at a bank, a waterproof or fireproof container, or on cloud"
@@ -376,7 +360,7 @@ msgstr ""
 "паролей и т. д.), а также о том, кому может понадобиться доступ к паролю в "
 "будущем."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:194
+#: ../../docs/user/wallets/dashcore/backup.rst:201
 msgid ""
 "Finally it is important to understand that *wallet.dat* itself is a "
 "relatively dangerous way to store large amounts of funds - it is simply a "
@@ -399,11 +383,11 @@ msgstr ""
 "кошельках, где закрытый ключ может быть распечатан напрямую, а также "
 "зашифрован с использованием алгоритма BIP38 для безопасного хранения."
 
-#: ../../docs/user/wallets/dashcore/backup.rst:206
+#: ../../docs/user/wallets/dashcore/backup.rst:213
 msgid "Verifying backups"
 msgstr "Верификация резервных копий"
 
-#: ../../docs/user/wallets/dashcore/backup.rst:208
+#: ../../docs/user/wallets/dashcore/backup.rst:215
 msgid ""
 "There is no fixed procedure to verify your backup, but you should test "
 "restoring it at least once to make sure it works. If you have a simple copy "
