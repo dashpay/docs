@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:55+0000\n"
 "Last-Translator: William <narutokun.me@gmail.com>, 2024\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/dash/teams/37570/zh_TW/)\n"
@@ -158,6 +158,17 @@ msgstr ""
 
 #: ../../docs/user/introduction/features.rst:68
 msgid ""
+"Several participants can also :ref:`pool their funds <shared-masternode-"
+"setup>` to provide the 1000 DASH collateral of one masternode. Shared "
+"collateral can only be spent by dissolving the masternode, which any "
+"participant can do. Dissolving returns each participant's contribution to "
+"their refund address. The participant who dissolves pays the transaction "
+"fee, plus an early-exit penalty if they dissolve alone during the early "
+"period. The other participants split that penalty."
+msgstr ""
+
+#: ../../docs/user/introduction/features.rst:74
+msgid ""
 "Masternodes cost money and effort to host so they are paid a percentage of "
 "the block reward as an incentive. Because only one masternode is paid in "
 "each block, the frequency of the payment can vary, as well as the value of "
@@ -167,74 +178,74 @@ msgid ""
 "masternodes to earn money from fees in the future."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:77
+#: ../../docs/user/introduction/features.rst:83
 msgid "Evolution Masternodes (evonodes)"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:79
+#: ../../docs/user/introduction/features.rst:85
 msgid ""
 "Evolution Masternodes (evonodes) are a subset of masternodes that have been "
 "created to host Dash Platform. Evonodes are similar to regular masternodes, "
 "but have these differences:"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:83
+#: ../../docs/user/introduction/features.rst:89
 msgid "Masternode"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:83
+#: ../../docs/user/introduction/features.rst:89
 msgid "Evolution Masternode"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:85
+#: ../../docs/user/introduction/features.rst:91
 msgid "Collateral"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:85
+#: ../../docs/user/introduction/features.rst:91
 msgid "1000 DASH"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:85
+#: ../../docs/user/introduction/features.rst:91
 msgid "4000 DASH"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:87
+#: ../../docs/user/introduction/features.rst:93
 msgid "Service(s)"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:87
+#: ../../docs/user/introduction/features.rst:93
 msgid "Only Dash Core"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:87
+#: ../../docs/user/introduction/features.rst:93
 msgid "Both Dash Core and Platform"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:89
+#: ../../docs/user/introduction/features.rst:95
 msgid "Voting Weight"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:89
+#: ../../docs/user/introduction/features.rst:95
 msgid "1 (collateral amount / 1000)"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:89
+#: ../../docs/user/introduction/features.rst:95
 msgid "4 (collateral amount / 1000)"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:92
+#: ../../docs/user/introduction/features.rst:98
 msgid ""
 "Evonodes also have :ref:`higher hardware requirements <mn-hardware-reqs-"
 "table>` than regular masternodes due to the additional Dash Platform "
 "services they host."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:98
-#: ../../docs/user/introduction/features.rst:611
+#: ../../docs/user/introduction/features.rst:104
+#: ../../docs/user/introduction/features.rst:625
 msgid "CoinJoin"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:100
+#: ../../docs/user/introduction/features.rst:106
 msgid ""
 "CoinJoin gives you consumer grade financial privacy by shuffling your Dash "
 "with other users. All the Dash in your wallet consists of different inputs, "
@@ -244,24 +255,24 @@ msgid ""
 "retain control of your money at all times."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:108
+#: ../../docs/user/introduction/features.rst:114
 msgid ""
 "You can view a practical guide to use CoinJoin :ref:`here <dashcore-"
 "coinjoin-instantsend>`."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:111
+#: ../../docs/user/introduction/features.rst:117
 msgid "The CoinJoin process works like this:"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:113
+#: ../../docs/user/introduction/features.rst:119
 msgid ""
 "CoinJoin begins by breaking your transaction inputs down into standard "
 "denominations. These denominations are 0.001, 0.01, 0.1, 1 and 10 Dash -- "
 "much like the paper money you use every day."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:116
+#: ../../docs/user/introduction/features.rst:122
 msgid ""
 "Your wallet then sends requests to specially configured software nodes on "
 "the network called masternodes. These masternodes are informed then that you"
@@ -270,7 +281,7 @@ msgid ""
 "you are."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:121
+#: ../../docs/user/introduction/features.rst:127
 msgid ""
 "When two other people send similar messages, indicating that they wish to "
 "join coins of the same denomination, a session begins. The masternode "
@@ -279,14 +290,14 @@ msgid ""
 "different address (called a change address)."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:127
+#: ../../docs/user/introduction/features.rst:133
 msgid ""
 "Your wallet can repeat this process a number of times with each "
 "denomination. Each time the process is completed it’s called a \"round.\" "
 "The user may choose between 2-16 rounds of CoinJoin."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:130
+#: ../../docs/user/introduction/features.rst:136
 msgid ""
 "Your funds will pass through at least the number of rounds you specify. Dash"
 " 0.16 includes an update known as `Random Round CoinJoin "
@@ -294,34 +305,44 @@ msgid ""
 "denomination by up to three extra rounds to further improve privacy."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:135
+#: ../../docs/user/introduction/features.rst:141
+msgid ""
+"After the v24 hard fork activates, a CoinJoin session can also combine ten "
+"fully mixed inputs of one denomination into one output of the next larger "
+"denomination, or split one into ten outputs of the next smaller "
+"denomination. These new outputs start mixing again from zero rounds."
+msgstr ""
+
+#: ../../docs/user/introduction/features.rst:146
 msgid ""
 "This process happens in the background without any intervention on your "
 "part. When you wish to make a transaction using your denominated funds no "
 "additional waiting will be required."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:139
+#: ../../docs/user/introduction/features.rst:150
 msgid ""
 "Note that CoinJoin transactions will be rounded up so that all transaction "
 "inputs are spent. Any excess Dash will be spent on the transaction fee."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:143
+#: ../../docs/user/introduction/features.rst:154
 msgid ""
-"**IMPORTANT:** Your wallet only contains 1000 of these change addresses. "
-"Every time a CoinJoin transaction is created, one of your addresses is used "
-"up. Once enough of them are used, your wallet must create more addresses. It"
-" can only do this, however, if you have automatic backups enabled. "
-"Consequently, users who have backups disabled will also have CoinJoin "
-"disabled."
+"**IMPORTANT:** A legacy (non-descriptor) wallet only contains 1000 of these "
+"change addresses. Every time a CoinJoin transaction is created, one of your "
+"addresses is used up. Once enough of them are used, your wallet must create "
+"more addresses. It can only do this, however, if you have automatic backups "
+"enabled. Descriptor wallets, which are the default for new wallets, can "
+"create more addresses without automatic backups. However, the Dash Core "
+"desktop wallet disables CoinJoin for any wallet type if automatic backups "
+"are disabled."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:154
+#: ../../docs/user/introduction/features.rst:167
 msgid "InstantSend"
 msgstr "即時到帳"
 
-#: ../../docs/user/introduction/features.rst:156
+#: ../../docs/user/introduction/features.rst:169
 msgid ""
 "Traditional decentralized cryptocurrencies must wait for certain period of "
 "time for enough blocks to pass to ensure that a transaction is both "
@@ -332,7 +353,7 @@ msgid ""
 "time by centralizing authority on the network to various degrees."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:165
+#: ../../docs/user/introduction/features.rst:178
 msgid ""
 "Dash suffers from neither of these limitations thanks to its second-layer "
 "network of masternodes. Masternodes regularly form voting quorums to check "
@@ -343,7 +364,7 @@ msgid ""
 " of these inputs during the confirmation time period."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:174
+#: ../../docs/user/introduction/features.rst:187
 msgid ""
 "InstantSend technology will allow for cryptocurrencies such as Dash to "
 "compete with nearly instantaneous transaction systems such as credit cards "
@@ -353,7 +374,7 @@ msgid ""
 "as long as an hour (with Bitcoin) to as little as a few seconds."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:182
+#: ../../docs/user/introduction/features.rst:195
 msgid ""
 "You can view a practical guide to use InstantSend :ref:`here <dashcore-"
 "coinjoin-instantsend>`. InstantSend was introduced in a whitepaper called "
@@ -364,17 +385,17 @@ msgid ""
 "<https://github.com/dashpay/dips/blob/master/dip-0010.md>`__ in Dash 0.14."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:191
+#: ../../docs/user/introduction/features.rst:204
 msgid ""
 "**How Dash 'InstantSend' Protects Merchants from Double Spends**, Dash "
 "Detailed by Amanda B. Johnson, 16 September 2016"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:204
+#: ../../docs/user/introduction/features.rst:217
 msgid "ChainLocks"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:206
+#: ../../docs/user/introduction/features.rst:219
 msgid ""
 "ChainLocks are a feature provided by the Dash Network which provides "
 "certainty when accepting payments. This technology, particularly when used "
@@ -383,7 +404,7 @@ msgid ""
 "“Blockchain Reorganization Events”."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:212
+#: ../../docs/user/introduction/features.rst:225
 msgid ""
 "The risk of blockchain reorganization is typically addressed by requiring "
 "multiple “confirmations” before a transaction can be safely accepted as "
@@ -391,11 +412,11 @@ msgid ""
 "and user experience. ChainLocks are a solution for this problem."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:219
+#: ../../docs/user/introduction/features.rst:232
 msgid "ChainLocks Process Overview"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:221
+#: ../../docs/user/introduction/features.rst:234
 msgid ""
 "Every twelve hours a new “LLMQ” (Long-Living Masternode Quorum) is formed "
 "using a “DKG” (Distributed Key Generation) process. All members of this "
@@ -403,27 +424,27 @@ msgid ""
 "mined blocks:"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:226
+#: ../../docs/user/introduction/features.rst:239
 msgid ""
 "Whenever a block is mined, Quorum Members will broadcast a signed message "
 "containing the observed block to the rest of the Quorum."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:229
+#: ../../docs/user/introduction/features.rst:242
 msgid ""
 "If 60% or more of the Quorum sees the same new block they will collectively "
 "form a “CLSIG” (ChainLock Signature) message which will be broadcast to the "
 "remainder of the network."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:233
+#: ../../docs/user/introduction/features.rst:246
 msgid ""
 "When a valid ChainLock Signature is received by a client on the network, it "
 "will reject all blocks at the same height that do not match the block "
 "specified in that message."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:237
+#: ../../docs/user/introduction/features.rst:250
 msgid ""
 "The result is a quick and unambiguous decision on the “correct” blockchain "
 "for integrated clients and wallets. From a security perspective, this also "
@@ -432,11 +453,11 @@ msgid ""
 "a full description of how ChainLocks work."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:247
+#: ../../docs/user/introduction/features.rst:260
 msgid "Sporks"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:249
+#: ../../docs/user/introduction/features.rst:262
 msgid ""
 "In response to unforeseen issues with the rollout of the major \"RC3\" "
 "update in June 2014, the Dash development team created a mechanism by which "
@@ -448,7 +469,7 @@ msgid ""
 "dubbed it \"the spork\" and the name stuck."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:258
+#: ../../docs/user/introduction/features.rst:271
 msgid ""
 "As of Dash Core v21.0, sporks are only used test networks. Mainnet spork "
 "values were hardened to protect mainnet by minimizing risks associated with "
@@ -457,11 +478,11 @@ msgid ""
 "sporks>`."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:267
+#: ../../docs/user/introduction/features.rst:280
 msgid "X11 Hash Algorithm"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:269
+#: ../../docs/user/introduction/features.rst:282
 msgid ""
 "X11 is a widely used hashing algorithm created by Dash core developer Evan "
 "Duffield. X11's chained hashing algorithm utilizes a sequence of eleven "
@@ -476,7 +497,7 @@ msgid ""
 "can be found in the :ref:`Mining <mining>` section of this documentation."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:282
+#: ../../docs/user/introduction/features.rst:295
 msgid ""
 "X11 is the name of the chained proof-of-work (**PoW**) algorithm that was "
 "introduced in Dash (launched January 2014 as \"Xcoin\"). It was partially "
@@ -486,7 +507,7 @@ msgid ""
 "some hashes being randomly picked."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:289
+#: ../../docs/user/introduction/features.rst:302
 msgid ""
 "The X11 algorithm uses multiple rounds of 11 different hashes (blake, bmw, "
 "groestl, jh, keccak, skein, luffa, cubehash, shavite, simd, echo), thus "
@@ -495,11 +516,11 @@ msgid ""
 "source X11 windowing system common on UNIX-like operating systems."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:297
+#: ../../docs/user/introduction/features.rst:310
 msgid "Advantages of X11"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:299
+#: ../../docs/user/introduction/features.rst:312
 msgid ""
 "The increased complexity and sophistication of the chained algorithm "
 "provides enhanced levels of security and less uncertainty for a digital "
@@ -510,7 +531,7 @@ msgid ""
 "through a hard fork to another cryptographic hash."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:307
+#: ../../docs/user/introduction/features.rst:320
 msgid ""
 "In the event of a similar computing breakthrough, a digital currency using "
 "the X11 PoW would continue to function securely unless all 11 hashes were "
@@ -520,7 +541,7 @@ msgid ""
 "hashing algorithms."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:314
+#: ../../docs/user/introduction/features.rst:327
 msgid ""
 "Given the speculative nature of digital currencies and their inherent "
 "uncertainties as a new field, the X11 algorithm can provide increased "
@@ -531,7 +552,7 @@ msgid ""
 " (Single Point Of Failure)."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:322
+#: ../../docs/user/introduction/features.rst:335
 msgid ""
 "Evan Duffield, the creator of Dash and X11 chained-hash, has written on "
 "several occasions that X11 was integrated into Dash not with the intention "
@@ -540,11 +561,11 @@ msgid ""
 "ASICs)."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:332
+#: ../../docs/user/introduction/features.rst:345
 msgid "Dark Gravity Wave"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:334
+#: ../../docs/user/introduction/features.rst:347
 msgid ""
 "**DGW** or *Dark Gravity Wave* is an open source difficulty-adjusting "
 "algorithm for Bitcoin-based cryptocurrencies that was first used in Dash and"
@@ -558,13 +579,13 @@ msgid ""
 "without suffering from the time-warp exploit."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:346
+#: ../../docs/user/introduction/features.rst:359
 msgid ""
 "Version 2.0 of DGW was implemented in Dash from block 45,000 onwards in "
 "order to completely alleviate the time-warp exploit."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:349
+#: ../../docs/user/introduction/features.rst:362
 msgid ""
 "Version 3.0 was implemented on May 14 of 2014 to further improve difficulty "
 "re-targeting with smoother transitions. It also fixes issues with various "
@@ -572,11 +593,11 @@ msgid ""
 "the use of integers."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:358
+#: ../../docs/user/introduction/features.rst:373
 msgid "Emission Rate"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:360
+#: ../../docs/user/introduction/features.rst:375
 msgid ""
 "Cryptocurrencies such as Dash and Bitcoin are created through a "
 "cryptographically difficult process known as mining. Mining involves "
@@ -585,13 +606,12 @@ msgid ""
 "discovered. Once discovered, the miner is permitted to create new units of "
 "the currency. This is known as the block subsidy. To ensure that the "
 "currency is not subject to endless inflation, the block subsidy is reduced "
-"at regular intervals, as `shown in this calculation "
-"<https://docs.google.com/spreadsheets/d/1HqgEkyfZDAA6pIZ3df2PwFE8Z430SVIzQ-"
-"mCQ6wGCh4/edit#gid=523620673>`_. Graphing this data results in a curve "
-"showing total coins in circulation, known as the coin emission rate."
+"at regular intervals, as `shown in this calculation <dash-subsidy-"
+"calculator_>`_. Graphing this data results in a curve showing total coins in"
+" circulation, known as the coin emission rate."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:373
+#: ../../docs/user/introduction/features.rst:387
 msgid ""
 "While Dash is based on Bitcoin, it significantly modifies the coin emission "
 "rate to offer a smoother reduction in coin emission over time. While Bitcoin"
@@ -602,15 +622,15 @@ msgid ""
 "Bitcoin."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:384
+#: ../../docs/user/introduction/features.rst:398
 msgid "Bitcoin vs. Dash coin emission rate"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:388
+#: ../../docs/user/introduction/features.rst:402
 msgid "Total coin emission"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:390
+#: ../../docs/user/introduction/features.rst:404
 msgid ""
 "`Bitcoin's total coin emission <https://docs.google.com/spreadsheets/d/1 "
 "2tR_9WrY0Hj4AQLoJYj9EDBzfA38XIVLQSOOOVePNm0/pubhtml?gid=0&single=true>`_ can"
@@ -620,42 +640,41 @@ msgid ""
 " be in circulation by 2036, and 99.9% by 2048."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:397
+#: ../../docs/user/introduction/features.rst:411
 msgid ""
-"`Dash's total coin emission <https://docs.google.com/spreadsheets/d "
-"/1JUK4Iy8pjTzQ3Fvc-iV15n2qn19fmiJhnKDDSxebbAA/edit#gid=205877544>`_ is also "
-"the sum of a geometric series, but the ultimate total coin emission is "
-"uncertain because it cannot be known how much of the 20% block subsidy "
-"reserved for budget proposals will actually be allocated, since this depends"
-" on future voting behavior. Dash will continue to emit coins for "
-"approximately 192 years before a full year of mining creates less than 1 "
-"DASH. After 2209 only 14 more DASH will be created. The last DASH will take "
-"231 years to be generated, starting in 2246 and ending when emission "
-"completely stops in 2477. Based on these numbers, a maximum and minimum "
-"possible coin supply in the year 2254 can be calculated to be between:"
+"`Dash's total coin emission <dash-subsidy-calculator_>`_ is also the sum of "
+"a geometric series, but the ultimate total coin emission is uncertain "
+"because it cannot be known how much of the 20% block subsidy reserved for "
+"budget proposals will actually be allocated, since this depends on future "
+"voting behavior. Dash will continue to emit coins for approximately 192 "
+"years before a full year of mining creates less than 1 DASH. After 2209 only"
+" 14 more DASH will be created. The last DASH will take 231 years to be "
+"generated, starting in 2246 and ending when emission completely stops in "
+"2477. Based on these numbers, a maximum and minimum possible coin supply in "
+"the year 2254 can be calculated to be between:"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:411
+#: ../../docs/user/introduction/features.rst:424
 msgid "17,742,696 DASH"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:411
+#: ../../docs/user/introduction/features.rst:424
 msgid "Assuming zero treasury allocation"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:413
+#: ../../docs/user/introduction/features.rst:426
 msgid "18,921,005 DASH"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:413
+#: ../../docs/user/introduction/features.rst:426
 msgid "Assuming full treasury allocation"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:417
+#: ../../docs/user/introduction/features.rst:430
 msgid "Block reward allocation"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:419
+#: ../../docs/user/introduction/features.rst:432
 msgid ""
 "Unlike Bitcoin, which allocates 100% of the block subsidy to miners, Dash "
 "holds back part of the block subsidy for use in the decentralized "
@@ -670,44 +689,44 @@ msgid ""
 "approximate coin allocation over a budget cycle as follows:"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:435
+#: ../../docs/user/introduction/features.rst:448
 msgid "Percentage"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:435
+#: ../../docs/user/introduction/features.rst:448
 msgid "Usage"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:437
-#: ../../docs/user/introduction/features.rst:439
+#: ../../docs/user/introduction/features.rst:450
+#: ../../docs/user/introduction/features.rst:452
 msgid "20%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:437
+#: ../../docs/user/introduction/features.rst:450
 msgid "Mining Reward"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:439
+#: ../../docs/user/introduction/features.rst:452
 msgid "Decentralized Governance Budget"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:441
+#: ../../docs/user/introduction/features.rst:454
 msgid "60%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:441
+#: ../../docs/user/introduction/features.rst:454
 msgid "Masternode Reward"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:443
+#: ../../docs/user/introduction/features.rst:456
 msgid "62.5%: Paid to all masternode types on the Core chain"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:444
+#: ../../docs/user/introduction/features.rst:457
 msgid "37.5%: Allocated to the Platform credit pool to pay evonodes"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:447
+#: ../../docs/user/introduction/features.rst:460
 msgid ""
 "The masternode reward division supports both regular masternodes and "
 "Evolution masternodes (evonodes). This allocation ensures that evonodes, "
@@ -715,11 +734,11 @@ msgid ""
 "appropriate compensation."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:454
+#: ../../docs/user/introduction/features.rst:467
 msgid "Treasury expansion"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:456
+#: ../../docs/user/introduction/features.rst:469
 msgid ""
 "In September of 2023, the Dash network approved a `proposal "
 "<https://www.dashcentral.org/p/TREASURY-REALLOCATION-60-20-20>`__ to double "
@@ -730,11 +749,11 @@ msgid ""
 "table>` for the current details."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:465
+#: ../../docs/user/introduction/features.rst:478
 msgid "Miner and masternode reallocation"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:469
+#: ../../docs/user/introduction/features.rst:482
 msgid ""
 "This block reward reallocation process was superseded by the :ref:`treasury "
 "expansion <block-subsidy-reallocation-treasury-expansion>` approved by the "
@@ -742,7 +761,7 @@ msgid ""
 "been obsolete since the Dash Core v20 activation."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:474
+#: ../../docs/user/introduction/features.rst:487
 msgid ""
 "On 13 August 2020, the Dash network approved a `proposal "
 "<https://www.dashcentral.org/p/decision-proposal-block-reward-reallocat>`__ "
@@ -755,7 +774,7 @@ msgstr ""
 msgid "Deprecated block reward reallocation process"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:484
+#: ../../docs/user/introduction/features.rst:497
 msgid ""
 "The following table shows the incremental reallocation process and indicates"
 " the current reallocation date. Reward reallocation changes began at the "
@@ -763,387 +782,387 @@ msgid ""
 "cycles (approximately once per quarter) until the reallocation is complete."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:490
+#: ../../docs/user/introduction/features.rst:503
 msgid "Adjustment"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:490
+#: ../../docs/user/introduction/features.rst:503
 msgid "Miner %"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:490
+#: ../../docs/user/introduction/features.rst:503
 msgid "Masternode %"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:490
+#: ../../docs/user/introduction/features.rst:503
 msgid "Change (%)"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:490
+#: ../../docs/user/introduction/features.rst:503
 msgid "Reallocation Dates"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:492
+#: ../../docs/user/introduction/features.rst:505
 msgid "0"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:492
+#: ../../docs/user/introduction/features.rst:505
 msgid "50.0"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:492
+#: ../../docs/user/introduction/features.rst:505
 msgid "0.00%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:492
+#: ../../docs/user/introduction/features.rst:505
 msgid "---"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:494
+#: ../../docs/user/introduction/features.rst:507
 msgid "1"
 msgstr "1"
 
-#: ../../docs/user/introduction/features.rst:494
+#: ../../docs/user/introduction/features.rst:507
 msgid "48.7"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:494
+#: ../../docs/user/introduction/features.rst:507
 msgid "51.3"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:494
-#: ../../docs/user/introduction/features.rst:496
+#: ../../docs/user/introduction/features.rst:507
+#: ../../docs/user/introduction/features.rst:509
 msgid "1.30%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:494
+#: ../../docs/user/introduction/features.rst:507
 msgid "2020-11-28"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:496
+#: ../../docs/user/introduction/features.rst:509
 msgid "2"
 msgstr "2"
 
-#: ../../docs/user/introduction/features.rst:496
+#: ../../docs/user/introduction/features.rst:509
 msgid "47.4"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:496
+#: ../../docs/user/introduction/features.rst:509
 msgid "52.6"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:496
+#: ../../docs/user/introduction/features.rst:509
 msgid "2021-02-27"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:498
+#: ../../docs/user/introduction/features.rst:511
 msgid "3"
 msgstr "3"
 
-#: ../../docs/user/introduction/features.rst:498
+#: ../../docs/user/introduction/features.rst:511
 msgid "46.7"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:498
+#: ../../docs/user/introduction/features.rst:511
 msgid "53.3"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:498
-#: ../../docs/user/introduction/features.rst:500
+#: ../../docs/user/introduction/features.rst:511
+#: ../../docs/user/introduction/features.rst:513
 msgid "0.70%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:498
+#: ../../docs/user/introduction/features.rst:511
 msgid "2021-05-29"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:500
+#: ../../docs/user/introduction/features.rst:513
 msgid "4"
 msgstr "4"
 
-#: ../../docs/user/introduction/features.rst:500
+#: ../../docs/user/introduction/features.rst:513
 msgid "46.0"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:500
+#: ../../docs/user/introduction/features.rst:513
 msgid "54.0"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:500
+#: ../../docs/user/introduction/features.rst:513
 msgid "2021-08-28"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:502
+#: ../../docs/user/introduction/features.rst:515
 msgid "5"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:502
+#: ../../docs/user/introduction/features.rst:515
 msgid "45.4"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:502
+#: ../../docs/user/introduction/features.rst:515
 msgid "54.6"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:502
-#: ../../docs/user/introduction/features.rst:504
+#: ../../docs/user/introduction/features.rst:515
+#: ../../docs/user/introduction/features.rst:517
 msgid "0.60%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:502
+#: ../../docs/user/introduction/features.rst:515
 msgid "2021-11-27"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:504
+#: ../../docs/user/introduction/features.rst:517
 msgid "6"
 msgstr "6"
 
-#: ../../docs/user/introduction/features.rst:504
+#: ../../docs/user/introduction/features.rst:517
 msgid "44.8"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:504
+#: ../../docs/user/introduction/features.rst:517
 msgid "55.2"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:504
+#: ../../docs/user/introduction/features.rst:517
 msgid "2022-02-25"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:506
+#: ../../docs/user/introduction/features.rst:519
 msgid "7"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:506
+#: ../../docs/user/introduction/features.rst:519
 msgid "44.3"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:506
+#: ../../docs/user/introduction/features.rst:519
 msgid "55.7"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:506
-#: ../../docs/user/introduction/features.rst:508
-#: ../../docs/user/introduction/features.rst:510
-#: ../../docs/user/introduction/features.rst:512
-#: ../../docs/user/introduction/features.rst:514
-#: ../../docs/user/introduction/features.rst:516
+#: ../../docs/user/introduction/features.rst:519
+#: ../../docs/user/introduction/features.rst:521
+#: ../../docs/user/introduction/features.rst:523
+#: ../../docs/user/introduction/features.rst:525
+#: ../../docs/user/introduction/features.rst:527
+#: ../../docs/user/introduction/features.rst:529
 msgid "0.50%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:506
+#: ../../docs/user/introduction/features.rst:519
 msgid "2022-05-27"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:508
+#: ../../docs/user/introduction/features.rst:521
 msgid "8"
 msgstr "8"
 
-#: ../../docs/user/introduction/features.rst:508
+#: ../../docs/user/introduction/features.rst:521
 msgid "43.8"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:508
+#: ../../docs/user/introduction/features.rst:521
 msgid "56.2"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:508
+#: ../../docs/user/introduction/features.rst:521
 msgid "2022-08-26"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:510
+#: ../../docs/user/introduction/features.rst:523
 msgid "9"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:510
+#: ../../docs/user/introduction/features.rst:523
 msgid "43.3"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:510
+#: ../../docs/user/introduction/features.rst:523
 msgid "56.7"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:510
+#: ../../docs/user/introduction/features.rst:523
 msgid "2022-11-25"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:512
+#: ../../docs/user/introduction/features.rst:525
 msgid "10"
 msgstr "10"
 
-#: ../../docs/user/introduction/features.rst:512
+#: ../../docs/user/introduction/features.rst:525
 msgid "42.8"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:512
+#: ../../docs/user/introduction/features.rst:525
 msgid "57.2"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:512
+#: ../../docs/user/introduction/features.rst:525
 msgid "2023-02-24"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:514
+#: ../../docs/user/introduction/features.rst:527
 msgid "11"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:514
+#: ../../docs/user/introduction/features.rst:527
 msgid "42.3"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:514
+#: ../../docs/user/introduction/features.rst:527
 msgid "57.7"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:514
+#: ../../docs/user/introduction/features.rst:527
 msgid "2023-05-26"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:516
+#: ../../docs/user/introduction/features.rst:529
 msgid "12"
 msgstr "12"
 
-#: ../../docs/user/introduction/features.rst:516
+#: ../../docs/user/introduction/features.rst:529
 msgid "41.8"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:516
+#: ../../docs/user/introduction/features.rst:529
 msgid "58.2"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:516
+#: ../../docs/user/introduction/features.rst:529
 msgid "2023-08-25"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:518
+#: ../../docs/user/introduction/features.rst:531
 msgid "13 (Final)"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:518
+#: ../../docs/user/introduction/features.rst:531
 msgid "41.5"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:518
+#: ../../docs/user/introduction/features.rst:531
 msgid "58.5"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:518
-#: ../../docs/user/introduction/features.rst:520
-#: ../../docs/user/introduction/features.rst:522
-#: ../../docs/user/introduction/features.rst:524
-#: ../../docs/user/introduction/features.rst:526
+#: ../../docs/user/introduction/features.rst:531
+#: ../../docs/user/introduction/features.rst:533
+#: ../../docs/user/introduction/features.rst:535
+#: ../../docs/user/introduction/features.rst:537
+#: ../../docs/user/introduction/features.rst:539
 msgid "0.30%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:518
+#: ../../docs/user/introduction/features.rst:531
 msgid "2023-11-24"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:520
+#: ../../docs/user/introduction/features.rst:533
 msgid "14"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:520
+#: ../../docs/user/introduction/features.rst:533
 msgid "41.2"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:520
+#: ../../docs/user/introduction/features.rst:533
 msgid "58.8"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:520
+#: ../../docs/user/introduction/features.rst:533
 msgid "2024-02-23"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:522
+#: ../../docs/user/introduction/features.rst:535
 msgid "15"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:522
+#: ../../docs/user/introduction/features.rst:535
 msgid "40.9"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:522
+#: ../../docs/user/introduction/features.rst:535
 msgid "59.1"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:522
+#: ../../docs/user/introduction/features.rst:535
 msgid "2024-05-24"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:524
+#: ../../docs/user/introduction/features.rst:537
 msgid "16"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:524
+#: ../../docs/user/introduction/features.rst:537
 msgid "40.6"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:524
+#: ../../docs/user/introduction/features.rst:537
 msgid "59.4"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:524
+#: ../../docs/user/introduction/features.rst:537
 msgid "2024-08-22"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:526
+#: ../../docs/user/introduction/features.rst:539
 msgid "17"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:526
+#: ../../docs/user/introduction/features.rst:539
 msgid "40.3"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:526
+#: ../../docs/user/introduction/features.rst:539
 msgid "59.7"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:526
+#: ../../docs/user/introduction/features.rst:539
 msgid "2024-11-21"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:528
+#: ../../docs/user/introduction/features.rst:541
 msgid "18"
 msgstr "18"
 
-#: ../../docs/user/introduction/features.rst:528
+#: ../../docs/user/introduction/features.rst:541
 msgid "40.1"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:528
+#: ../../docs/user/introduction/features.rst:541
 msgid "59.9"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:528
+#: ../../docs/user/introduction/features.rst:541
 msgid "0.20%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:528
+#: ../../docs/user/introduction/features.rst:541
 msgid "2025-02-20"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:530
+#: ../../docs/user/introduction/features.rst:543
 msgid "19"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:530
+#: ../../docs/user/introduction/features.rst:543
 msgid "40.0"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:530
+#: ../../docs/user/introduction/features.rst:543
 msgid "60.0"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:530
+#: ../../docs/user/introduction/features.rst:543
 msgid "0.10%"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:530
+#: ../../docs/user/introduction/features.rst:543
 msgid "2025-05-22"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:533
+#: ../../docs/user/introduction/features.rst:546
 msgid ""
 "This documentation is based on calculations and posts by moocowmoo. Please "
 "see `this reddit post <https://www.reddit.com/r/dashpay/comments/ "
@@ -1152,11 +1171,11 @@ msgid ""
 "<https://repl.it/@moocowmoo/dash-minmax-coin-generation>`_."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:542
+#: ../../docs/user/introduction/features.rst:555
 msgid "Decentralized Governance"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:544
+#: ../../docs/user/introduction/features.rst:557
 msgid ""
 "Decentralized Governance by Blockchain, or DGBB, is Dash's attempt to solve "
 "two important problems in cryptocurrency: governance and funding. Governance"
@@ -1172,7 +1191,7 @@ msgid ""
 "nearly three years."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:557
+#: ../../docs/user/introduction/features.rst:570
 msgid ""
 "DAO also provides a means for Dash to fund its own development. While other "
 "projects have to depend on donations or premined endowments, Dash uses 20% "
@@ -1188,17 +1207,17 @@ msgid ""
 "subsidy for budget projects."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:571
+#: ../../docs/user/introduction/features.rst:584
 msgid ""
 "You can read more about Dash governance in the :ref:`governance` section of "
 "this documentation."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:578
+#: ../../docs/user/introduction/features.rst:591
 msgid "Fees"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:580
+#: ../../docs/user/introduction/features.rst:593
 msgid ""
 "Transactions on the Dash network are recorded in blocks on the blockchain. "
 "The size of each transaction is measured in bytes, but there is not "
@@ -1217,7 +1236,7 @@ msgid ""
 "process transactions even if no fee is included."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:597
+#: ../../docs/user/introduction/features.rst:610
 msgid ""
 "The release of Dash 0.12.2.0 and activation of DIP0001 saw a simultaneous "
 "reduction of fees by a factor of 10, while the block size was increased from"
@@ -1226,53 +1245,53 @@ msgid ""
 "caused masternodes to automatically attempt to lock any transaction with 4 "
 "or fewer inputs — which are referred to as “simple” transactions — and "
 "removed the additional fee for InstantSend. 0.14.0.0 then removed the "
-"limitation on 4 inputs, so the network will attempt to lock all "
-"transactions. The current fee schedule for Dash is as follows:"
+"limitation on 4 inputs. The network now attempts to lock all transactions "
+"except masternode provider transactions. The current fee schedule for Dash "
+"is as follows:"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:609
+#: ../../docs/user/introduction/features.rst:623
 msgid "Transaction type"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:609
+#: ../../docs/user/introduction/features.rst:623
 msgid "Recommended fee"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:609
+#: ../../docs/user/introduction/features.rst:623
 msgid "Per unit"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:611
+#: ../../docs/user/introduction/features.rst:625
 msgid "0.001 DASH"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:611
+#: ../../docs/user/introduction/features.rst:625
 msgid "Per 10 rounds of CoinJoin (average)"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:613
+#: ../../docs/user/introduction/features.rst:627
 msgid "All other transactions"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:613
+#: ../../docs/user/introduction/features.rst:627
 msgid "0.00001 DASH"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:613
+#: ../../docs/user/introduction/features.rst:627
 msgid "Per kB of transaction data"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:616
+#: ../../docs/user/introduction/features.rst:630
 msgid ""
 "As an example, a standard and relatively simple transaction on the Dash "
 "network with one input, one output and a possible change address typically "
 "fits in the range of 200 - 400 bytes. Assuming a price of US$100 per DASH, "
 "the fee falls in the range of $0.0002 - $0.0004, or 1/50th of a cent. "
-"InstantSend locking will be attempted on all transactions without any extra "
-"charge."
+"InstantSend locking will be attempted without any extra charge."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:623
+#: ../../docs/user/introduction/features.rst:637
 msgid ""
 ":ref:`CoinJoin` works by creating denominations of 10, 1, 0.1, 0.01 and "
 "0.001 DASH and then creating CoinJoin transactions with other users using "
@@ -1290,11 +1309,11 @@ msgid ""
 "transaction."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:642
+#: ../../docs/user/introduction/features.rst:656
 msgid "Evolution"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:644
+#: ../../docs/user/introduction/features.rst:658
 msgid ""
 "`Dash Evolution <https://www.dash.org/roadmap/>`_ is the code name for a "
 "decentralized platform built on Dash blockchain technology. The goal is to "
@@ -1304,7 +1323,7 @@ msgid ""
 " with decentralized API access and a decentralized file system."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:652
+#: ../../docs/user/introduction/features.rst:666
 msgid ""
 "Dash Evolution will be released in stages. Dash Core releases 0.12.1 through"
 " to 0.12.3 lay the groundwork for the decentralized features behind the "
@@ -1317,55 +1336,55 @@ msgid ""
 "<https://github.com/dashpay/dips/blob/master/dip-0006.md>`__."
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:659
+#: ../../docs/user/introduction/features.rst:673
 msgid ""
 "Included below is our current work on Evolution, that adds many components "
 "such as:"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:662
+#: ../../docs/user/introduction/features.rst:676
 msgid ""
 "**Drive:** A decentralized database for user data that lives on the second "
 "tier network"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:664
+#: ../../docs/user/introduction/features.rst:678
 msgid ""
 "**DAPI:** A decentralized API which allows third tier users to access the "
 "network securely"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:666
+#: ../../docs/user/introduction/features.rst:680
 msgid ""
 "**DashPay Decentralized Wallets:** These wallets are light clients connected"
 " to the network via DAPI and run on various platforms"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:668
+#: ../../docs/user/introduction/features.rst:682
 msgid ""
 "**Second Tier:** The masternode network, which provides compensated "
 "infrastructure for the project"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:670
+#: ../../docs/user/introduction/features.rst:684
 msgid ""
 "**Budgets:** The second tier is given voting power to allocate funds for "
 "specific projects on the network via the budget system"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:672
+#: ../../docs/user/introduction/features.rst:686
 msgid ""
 "**Governance:** The second tier is given voting power to govern the currency"
 " and chart the course the currency takes"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:674
+#: ../../docs/user/introduction/features.rst:688
 msgid ""
 "**Deterministic Masternode Lists:** This feature introduces an on-chain "
 "masternode list, which can be used to calculate past and present quorums"
 msgstr ""
 
-#: ../../docs/user/introduction/features.rst:677
+#: ../../docs/user/introduction/features.rst:691
 msgid ""
 "**Social Wallet:** We introduce a social wallet, which allows friends lists,"
 " grouping of users and shared multisig accounts"

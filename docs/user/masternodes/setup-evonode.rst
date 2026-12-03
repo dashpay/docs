@@ -240,19 +240,13 @@ dashmate dependencies::
   sudo usermod -aG docker $USER
   newgrp docker
 
-Download the dashmate installation package for your CPU architecture from the `GitHub releases page
-<https://github.com/dashpay/platform/releases/latest>`__ and install it using apt::
+Install dashmate from the :ref:`Dash apt repository <dashmate-install-apt>` on Debian or
+Ubuntu. Use the stable suite for a mainnet evonode.
 
-   wget https://github.com/dashpay/platform/releases/download/v5.0.3/dashmate_5.0.3.5e9aff1c48-1_amd64.deb
-   sudo apt update
-   sudo apt install ./dashmate_5.0.3.5e9aff1c48-1_amd64.deb
+.. _evonode-setup-install-dashmate-prerelease:
 
-.. note:: At the end of the installation process, ``apt`` may display an error due to installing a downloaded package. You can ignore this error message:
-   
-   ``N: Download is performed unsandboxed as root as file '/home/ubuntu/dashmate_5.0.3.5e9aff1c48-1_amd64.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)``
-
-Alternative installation options are available on the :hoverxref:`dashmate page
-<dashmate-install>`.
+For prereleases, :ref:`enable the testing suite <dashmate-install-testing>`. For a
+standalone Debian package, follow the :ref:`verified GitHub download <dashmate-install-deb>`.
 
 Continue with the :ref:`Registration step <register-evonode>` to setup the
 collateral, keys and construct the ProTx transaction required to enable your
@@ -266,6 +260,13 @@ Register your masternode
 
 The keys required for the different masternode roles are described briefly under
 :ref:`mn-concepts` in this documentation.
+
+.. tip::
+
+  Starting with Dash Core v24.0.0, evonodes can also be registered from the
+  Dash Core wallet using the **Register Masternode…** wizard. Select **EvoNode**
+  on the first page of the wizard. See :ref:`Registering with the Dash Core wizard
+  <dashcore-mn-wizard>` for details.
 
 .. _register-evonode-hardware:
 
@@ -314,6 +315,8 @@ Confirm the following two messages:
 
   Dash Masternode Tool confirmation dialogs to register a masternode
 
+
+.. _evonode-complete-server-config:
 
 Complete server configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -469,7 +472,7 @@ corresponding public key has been created.
 If you are using a hosting service, they may provide you with their public key,
 and you can skip this step. If you are hosting your own masternode or have
 agreed to provide your host with the BLS private key, generate a BLS
-public/private keypair in Dash Core by clicking **Tools > Console** and entering
+public/private keypair in Dash Core by clicking **Window > Console** and entering
 the following command::
 
   bls generate

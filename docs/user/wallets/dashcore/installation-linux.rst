@@ -14,7 +14,7 @@ but the steps should be similar for other Linux distributions.
 Downloading the Dash Core wallet
 --------------------------------
 
-Visit https://www.dash.org/downloads/ to download the latest Dash Core
+Visit https://www.dash.org/download/ to download the latest Dash Core
 wallet. In most cases, the website will properly detect which version
 you need. Click the Dash Core button to download the package
 directly.
@@ -34,7 +34,7 @@ can check in Ubuntu using the Terminal::
 If the response is ``x86_64``, download **Dash Core x64**. If the response is
 ``aarch64``, download **Dash Core ARM**. Once you know which version you need,
 download the Dash Core TGZ file to your computer from
-https://www.dash.org/downloads/ and save it to your Downloads folder.
+https://www.dash.org/download/ and save it to your Downloads folder.
 
 .. note::
    Since Dash Core 18.0, downloads are not available for 32-bit Linux installations.
@@ -58,7 +58,7 @@ Open a terminal, import the key and verify the authenticity of your
 download as follows::
 
   curl https://keybase.io/pasta/pgp_keys.asc | gpg --import
-  gpg --verify dashcore-24.0.2-x86_64-linux-gnu.tar.gz.asc dashcore-24.0.2-x86_64-linux-gnu.tar.gz
+  gpg --verify dashcore-24.0.3-x86_64-linux-gnu.tar.gz.asc dashcore-24.0.3-x86_64-linux-gnu.tar.gz
 
 .. figure:: img/linux/setup-linux-gpg.png
    :width: 400px
@@ -74,7 +74,7 @@ authentic copy of Dash Core for Linux.
    verification output by signing the imported key before verifying::
 
       gpg --quick-lsign-key "29590362EC878A81FD3C202B52527BEDABE87984"
-      gpg --verify dashcore-24.0.2-x86_64-linux-gnu.tar.gz.asc dashcore-24.0.2-x86_64-linux-gnu.tar.gz
+      gpg --verify dashcore-24.0.3-x86_64-linux-gnu.tar.gz.asc dashcore-24.0.3-x86_64-linux-gnu.tar.gz
 
 Extracting Dash Core
 ----------------------
@@ -87,13 +87,13 @@ we will extract the executable file with a graphical user interface
 
 Extract Dash Core as follows::
 
-  tar xzf dashcore-24.0.2-x86_64-linux-gnu.tar.gz
+  tar xzf dashcore-24.0.3-x86_64-linux-gnu.tar.gz
 
-This will create a folder named ``dashcore-24.0.2`` in the current working
+This will create a folder named ``dashcore-24.0.3`` in the current working
 directory. We will now install the executable binaries to
 ``/usr/local/bin`` using the ``install`` command::
 
-  sudo install -m 0755 -o root -g root -t /usr/local/bin dashcore-24.0.2/bin/*
+  sudo install -m 0755 -o root -g root -t /usr/local/bin dashcore-24.0.3/bin/*
 
 .. note::
 
@@ -190,13 +190,9 @@ Guidelines <https://www.dash.org/brand-guidelines/>`__ page::
 Creating your Dash Wallet
 -------------------------
 
-.. versionadded:: v20.1.0
-
-   HD wallets are now created by default.
-
 If no wallet files are loaded, you will get this prompt in the Overview tab. To
 create a wallet, click the **Create a new wallet** button or click **File** ->
-**Create Wallet**. HD wallets are created by default. See the
+**Create Wallet**. New wallets are HD descriptor wallets. See the
 :hoverxref:`advanced topics section <dashcore-hd>` for information about HD
 wallets.
 
@@ -207,6 +203,12 @@ You will be prompted to create a new wallet with a custom wallet name. By
 default, your wallet will be encrypted. You may choose to uncheck the box and
 encrypt the wallet later. We have included instructions on how to encrypt your
 wallet in the following section.
+
+Click **Show Advanced Options** to see the wallet type. The **Descriptor
+Wallet** box is checked by default. Unchecking it creates a legacy wallet, which
+is only needed for commands that do not support descriptor wallets. Dash Core
+does not create automatic backups of descriptor wallets, so make your own
+:ref:`backup <dashcore-backup>` and keep your recovery phrase safe.
 
 .. figure:: img/linux/dash-name-wallet.png
    :width: 300px
@@ -271,8 +273,9 @@ successfully verified your mnemonic, click **Continue** to complete the wallet c
 
 .. note::
 
-   For more information about HD wallets and how to view or restore your mnemonic phrase later, see
-   the :hoverxref:`advanced topics section <dashcore-hd>`.
+   To view your mnemonic phrase later, click **Settings > Show Recovery Phrase…**. For more
+   information about HD wallets and how to restore your mnemonic phrase, see the
+   :hoverxref:`advanced topics section <dashcore-hd>`.
 
 The following section will detail the steps you need to follow if you
 choose to encrypt your Dash wallet later.

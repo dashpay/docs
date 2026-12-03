@@ -8,13 +8,14 @@ Windows Installation Guide
 ==========================
 
 This guide describes how to download, install and encrypt the Dash Core
-wallet for Windows. The guide is written for Windows 10, but the steps
-should be similar for other versions of Windows.
+wallet for Windows. Dash Core requires Windows 10 or later. The guide is
+written for Windows 10, but the steps should be similar for later versions
+of Windows.
 
 Downloading the Dash Core wallet
 --------------------------------
 
-Visit https://www.dash.org/downloads/ to download the latest Dash Core
+Visit https://www.dash.org/download/ to download the latest Dash Core
 wallet. In most cases, the website will properly detect which version
 you need. Click **Download Installer** to download the installer
 directly.
@@ -26,7 +27,7 @@ directly.
 
 If detection does not work, you will need to manually choose your operating
 system. Once you know which version you need, download the Dash Core Installer
-to your computer from https://www.dash.org/downloads/ and save the file you
+to your computer from https://www.dash.org/download/ and save the file you
 downloaded to your Downloads folder.
 
 .. note::
@@ -64,7 +65,7 @@ Import the key file and verify the Key-ID matches the ID above.
 
 Skip any requests to certify the certificate with your own key. Next,
 click **Decrypt/Verify...** and select the detached signature file named
-``dashcore-24.0.2-win64-setup.exe.asc`` in the same folder as the
+``dashcore-24.0.3-win64-setup.exe.asc`` in the same folder as the
 downloaded installer.
 
 .. figure:: img/windows/setup-windows-kleopatra-verify.png
@@ -73,8 +74,8 @@ downloaded installer.
    Selecting the signature file for verification
 
 If you see the first line of the message reads ``Verified
-dashcore-24.0.2-win64-setup.exe with
-dashcore-24.0.2-win64-setup.exe.asc``, then you have an authentic copy
+dashcore-24.0.3-win64-setup.exe with
+dashcore-24.0.3-win64-setup.exe.asc``, then you have an authentic copy
 of Dash Core for Windows.
 
 .. figure:: img/windows/setup-windows-kleopatra-verified.png
@@ -199,13 +200,9 @@ You can now create a wallet to send and receive funds.
 Creating your Dash Wallet
 -------------------------
 
-.. versionadded:: v20.1.0
-
-   HD wallets are now created by default.
-
 If no wallet files are loaded, you will get this prompt in the Overview tab. To
 create a wallet, click the **Create a new wallet** button or click **File** ->
-**Create Wallet**. HD wallets are created by default. See the
+**Create Wallet**. New wallets are HD descriptor wallets. See the
 :hoverxref:`advanced topics section <dashcore-hd>` for information about HD
 wallets.
 
@@ -217,8 +214,18 @@ default, your wallet will be encrypted. You may choose to uncheck the box and
 encrypt the wallet later. We have included instructions on how to encrypt your
 wallet in the following section.
 
+Click **Show Advanced Options** to see the wallet type. The **Descriptor
+Wallet** box is checked by default. Unchecking it creates a legacy wallet, which
+is only needed for commands that do not support descriptor wallets. Dash Core
+does not create automatic backups of descriptor wallets, so make your own
+:ref:`backup <dashcore-backup>` and keep your recovery phrase safe.
+
 .. figure:: img/windows/dash-name-wallet.png
    :width: 300px
+
+.. TODO: Retake img/windows/dash-name-wallet.png: it shows the old Create Wallet
+   dialog without the Show Advanced Options button and the Descriptor Wallet
+   (checked by default) and External signer checkboxes.
 
 Setting your password
 ^^^^^^^^^^^^^^^^^^^^^
@@ -278,8 +285,9 @@ successfully verified your mnemonic, click **Continue** to complete the wallet c
 
 .. note::
 
-   For more information about HD wallets and how to view or restore your mnemonic phrase later, see
-   the :hoverxref:`advanced topics section <dashcore-hd>`.
+   To view your mnemonic phrase later, click **Settings > Show Recovery Phrase…**. For more
+   information about HD wallets and how to restore your mnemonic phrase, see the
+   :hoverxref:`advanced topics section <dashcore-hd>`.
 
 The following section will detail the steps you need to follow if you
 choose to encrypt your Dash wallet later.

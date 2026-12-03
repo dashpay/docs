@@ -32,9 +32,9 @@ dependencies::
 Download and extract the latest version of Dash Core::
 
   cd ~
-  wget https://github.com/dashpay/dash/releases/download/v24.0.2/dashcore-24.0.2-x86_64-linux-gnu.tar.gz
-  tar -xvzf dashcore-24.0.2-x86_64-linux-gnu.tar.gz
-  rm dashcore-24.0.2-x86_64-linux-gnu.tar.gz
+  wget https://github.com/dashpay/dash/releases/download/v24.0.3/dashcore-24.0.3-x86_64-linux-gnu.tar.gz
+  tar -xvzf dashcore-24.0.3-x86_64-linux-gnu.tar.gz
+  rm dashcore-24.0.3-x86_64-linux-gnu.tar.gz
 
 Install `Dashcore Node <https://github.com/dashpay/dashcore-node>`_ and
 create your configuration::
@@ -55,7 +55,7 @@ Change paths in the configuration file as follows::
   nano dashcore-node.json
 
 - Change the value of ``datadir`` to ``../../.dashcore``
-- Change the value of ``exec`` to ``../../dashcore-24.0.2/bin/dashd``
+- Change the value of ``exec`` to ``../../dashcore-24.0.3/bin/dashd``
 - **Optionally** change the value of ``network`` to ``testnet`` if you 
   want to run Insight on testnet
 
@@ -73,3 +73,9 @@ will be available at::
 The Insight UI block explorer will be available at::
 
   http://<ip-address>:3001/insight/
+
+Dash Core builds the address, spent and timestamp indexes in the
+background, so they can finish after the blockchain itself has synced.
+Until they catch up, the RPCs that use them return an "index is syncing"
+error and the API endpoints that depend on them will fail. The
+``getindexinfo`` RPC shows their progress.

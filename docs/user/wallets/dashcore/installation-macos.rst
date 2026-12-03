@@ -8,13 +8,12 @@ macOS Installation Guide
 ========================
 
 This guide describes how to download, install and encrypt the Dash Core
-wallet for macOS. The guide is written for macOS Sierra, but the steps
-should be similar for other versions.
+wallet for macOS. Dash Core requires macOS 14 (Sonoma) or later.
 
 Downloading the Dash Core wallet
 --------------------------------
 
-Visit https://www.dash.org/downloads/ to download the latest Dash Core
+Visit https://www.dash.org/download/ to download the latest Dash Core
 wallet. In most cases, the website will properly detect which version
 you need. Click **Download Installer** to download the installer
 directly.
@@ -25,7 +24,7 @@ directly.
    The website properly detects the wallet appropriate for your system
 
 If detection does not work, you will need to manually choose your
-operating system. Go to https://www.dash.org/downloads/ and select the
+operating system. Go to https://www.dash.org/download/ and select the
 **macOS** tab, then click **Download Installer**. Save the file you
 downloaded to your Downloads folder.
 
@@ -49,7 +48,7 @@ Open a terminal, import the keys and verify the authenticity of your
 download as follows::
 
   curl https://keybase.io/pasta/pgp_keys.asc | gpg --import
-  gpg --verify dashcore-24.0.2-osx.dmg.asc dashcore-24.0.2-osx.dmg
+  gpg --verify dashcore-24.0.3-osx.dmg.asc dashcore-24.0.3-osx.dmg
 
 
 .. figure:: img/linux/setup-linux-gpg.png
@@ -66,7 +65,7 @@ authentic copy of Dash Core for macOS.
    verification output by signing the imported key before verifying::
 
       gpg --quick-lsign-key "29590362EC878A81FD3C202B52527BEDABE87984"
-      gpg --verify dashcore-24.0.2-osx.dmg.asc dashcore-24.0.2-osx.dmg
+      gpg --verify dashcore-24.0.3-osx.dmg.asc dashcore-24.0.3-osx.dmg
 
 Installing Dash Core
 --------------------
@@ -151,13 +150,9 @@ You can now create a wallet to send and receive funds.
 Creating your Dash Wallet
 -------------------------
 
-.. versionadded:: v20.1.0
-
-   HD wallets are now created by default.
-
 If no wallet files are loaded, you will get this prompt in the Overview tab. To
 create a wallet, click the **Create a new wallet** button or click **File** ->
-**Create Wallet**. HD wallets are created by default. See the
+**Create Wallet**. New wallets are HD descriptor wallets. See the
 :hoverxref:`advanced topics section <dashcore-hd>` for information about HD
 wallets.
 
@@ -169,8 +164,18 @@ default, your wallet will be encrypted. You may choose to uncheck the box and
 encrypt the wallet later. We have included instructions on how to encrypt your
 wallet in the following section.
 
+Click **Show Advanced Options** to see the wallet type. The **Descriptor
+Wallet** box is checked by default. Unchecking it creates a legacy wallet, which
+is only needed for commands that do not support descriptor wallets. Dash Core
+does not create automatic backups of descriptor wallets, so make your own
+:ref:`backup <dashcore-backup>` and keep your recovery phrase safe.
+
 .. figure:: img/macos/wallet-name.png
    :width: 300px
+
+.. TODO: Retake img/macos/wallet-name.png: it shows the old Create Wallet
+   dialog without the Show Advanced Options button and the Descriptor Wallet
+   (checked by default) and External signer checkboxes.
 
 Setting your password
 ^^^^^^^^^^^^^^^^^^^^^
@@ -230,8 +235,9 @@ successfully verified your mnemonic, click **Continue** to complete the wallet c
 
 .. note::
 
-   For more information about HD wallets and how to view or restore your mnemonic phrase later, see
-   the :hoverxref:`advanced topics section <dashcore-hd>`.
+   To view your mnemonic phrase later, click **Settings > Show Recovery Phrase…**. For more
+   information about HD wallets and how to restore your mnemonic phrase, see the
+   :hoverxref:`advanced topics section <dashcore-hd>`.
 
 The following section will detail the steps you need to follow if you
 choose to encrypt your Dash wallet later.
