@@ -65,6 +65,9 @@ find one near you. It is also possible to operate your own ATM to sell
 Dash on-site at your business - simply contact the companies listed on
 this page.
 
+The Dash website also offers a `map of ATMs supporting Dash
+<https://www.dash.org/find-an-atm/>`__.
+
 General Bytes
   .. image:: exchanges/generalbytes.png
      :width: 75px
