@@ -60,6 +60,39 @@ ATMs
 
 ATMs are a popular method of buying cryptocurrency at businesses to
 encourage adoption and spending in these currencies. A number of ATMs
-support Dash, and the `Dash ATM map <https://www.dash.org/find-an-atm/>`__
-can help you find one near you. It is also possible to operate your own ATM to
-sell Dash on-site at your business.
+support Dash, and the mapping services listed on this page can help you
+find one near you. It is also possible to operate your own ATM to sell
+Dash on-site at your business - simply contact the companies listed on
+this page.
+
+General Bytes
+  .. image:: exchanges/generalbytes.png
+     :width: 75px
+     :align: right
+     :target: https://www.generalbytes.com
+
+  https://www.generalbytes.com
+
+  General Bytes offers a range of two-way cash ATM and Point of Sale
+  solutions integrating Dash.
+
+Coin ATM Radar
+  .. image:: exchanges/coinatmradar.png
+     :width: 200px
+     :align: right
+     :target: https://coinatmradar.com
+
+  https://coinatmradar.com
+
+  Various coin ATMs are available around world. Coin ATM Radar helps you
+  find one close to you.
+
+Lamassu
+  .. image:: exchanges/lamassu.png
+     :width: 200px
+     :align: right
+     :target: https://lamassu.is
+
+  https://lamassu.is
+
+  Lamassu offers modular one-way and two-way cash ATMs integrating Dash.
