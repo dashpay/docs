@@ -47,49 +47,11 @@ advantages and disadvantages. The following options are available:
   machines, or you can even set one up at your own business and earn a
   percentage of sales.
 
-A list of supported exchanges and brokers is maintained `here <https://www.dash.org/full-list-of-exchanges/>`__.
-
-Marketplace comparison websites
-===============================
-
-Coinpaprika
-  .. image:: exchanges/coinpaprika.png
-     :width: 200px
-     :align: right
-     :target: https://coinpaprika.com/coin/dash-dash/
-
-  https://coinpaprika.com
-
-  Coinpaprika lists hundreds of cryptocurrencies by their market
-  capitalization, traded volume and recent price performance. A number
-  of advanced features to research cryptocurrency projects and exchanges
-  are also available.
-
-Cryptoradar
-  .. image:: exchanges/cryptoradar.png
-     :width: 200px
-     :align: right
-     :target: https://cryptoradar.co/buy-dash
-
-  https://cryptoradar.co
-
-  Cryptoradar is a real-time cryptocurrency marketplace price comparison
-  and review platform. The website compares dozens of Dash markets based
-  on prices, fees, payment methods, reviews and more.
-
-CoinMarketCap
-  .. image:: exchanges/coinmarketcap.png
-     :width: 200px
-     :align: right
-     :target: https://coinmarketcap.com/currencies/dash/#markets
-
-  https://coinmarketcap.com
-
-  CoinMarketCap lists all cryptocurrencies by their market capitalization.
-  Clicking one of these currencies allows you to view price charts, and
-  clicking Markets allows you to view the markets available and the
-  trading pairs they offer.
-
+The Dash website maintains the current `list of exchanges, instant
+exchanges and other services <https://www.dash.org/buy/>`__ supporting
+Dash. Please note that Dash does not provide support for any of these
+services, and any listing should not be considered an endorsement or
+recommendation. Contact the service provider for support.
 
 .. _atms:
 
@@ -98,72 +60,6 @@ ATMs
 
 ATMs are a popular method of buying cryptocurrency at businesses to
 encourage adoption and spending in these currencies. A number of ATMs
-support Dash, and the mapping services listed on this page can help you
-find one near you. It is also possible to operate your own ATM to sell
-Dash on-site at your business - simply contact the companies listed on
-this page.
-
-General Bytes
-  .. image:: exchanges/generalbytes.png
-     :width: 75px
-     :align: right
-     :target: https://www.generalbytes.com
-
-  https://www.generalbytes.com
-
-  General Bytes offers a range of two-way cash ATM and Point of Sale
-  solutions integrating Dash.
-
-Coin ATM Radar
-  .. image:: exchanges/coinatmradar.png
-     :width: 200px
-     :align: right
-     :target: https://coinatmradar.com
-
-  https://coinatmradar.com
-
-  Various coin ATMs are available around world. Coin ATM Radar helps you
-  find one close to you.
-
-Lamassu
-  .. image:: exchanges/lamassu.png
-     :width: 200px
-     :align: right
-     :target: https://lamassu.is
-
-  https://lamassu.is
-
-  Lamassu offers modular one-way and two-way cash ATMs integrating Dash.
-
-CoinFlip
-  .. image:: exchanges/coinflip.png
-     :width: 200px
-     :align: right
-     :target: https://www.coinflip.tech
-
-  https://www.coinflip.tech
-
-  CoinFlip operates a network of ATMs across the USA and offers hosted
-  ATMs for businesses.
-
-Trovemat
-  .. image:: exchanges/trovemat.png
-     :width: 200px
-     :align: right
-     :target: https://trovemat.com
-
-  https://trovemat.com
-
-  Focusing on the European market, Trovemat provides a risk-free
-  solution to sell cryptocurrency from a physical device.
-
-TigoCTM
-  .. image:: exchanges/tigoctm.png
-     :width: 110px
-     :align: right
-     :target: https://tigoctm.com
-
-  https://tigoctm.com
-
-  TigoCTM offers simple ATM solutions integrated with a management
-  blockchain.
+support Dash, and the `Dash ATM map <https://www.dash.org/find-an-atm/>`__
+can help you find one near you. It is also possible to operate your own ATM to
+sell Dash on-site at your business.
