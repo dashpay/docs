@@ -138,7 +138,7 @@ yRPtRCJCyY7j6Wy3DnBGU41GS4D997crxi
 Create the raw transaction the same way we've done in the previous subsections.
 
 ``` bash
-## Outputs - inputs = transaction fee, so always double-check your math!
+## Inputs - outputs = transaction fee, so always double-check your math!
 > dash-cli -regtest createrawtransaction '''
     [
       {
