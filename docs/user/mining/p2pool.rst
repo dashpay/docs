@@ -57,7 +57,10 @@ release packages for Linux, macOS and Windows on its `releases page
 <https://github.com/frstrtr/c2pool/releases>`_. Its ``c2pool-dash``
 node can run with an embedded Dash node instead of a local Dash Core
 daemon, or alongside a synchronized Dash Core node over RPC; its
-documentation explains what the embedded mode verifies. Project
+documentation explains what the embedded mode verifies. In the
+embedded mode the pool software needs no Dash Core node and no RPC
+credentials, so it holds no RPC access to a Dash Core node or its
+wallet. Project
 documentation, including how to connect miners, is at
 `learn.voidbind.com <https://learn.voidbind.com>`_.
 
