@@ -30,9 +30,11 @@ other P2Pool nodes (also known as peers). P2Pool nodes share a
 cryptographic chain of data representing value, similar to Dash's
 blockchain. The P2Pool version is called the sharechain. The
 decentralized and fair nature of this mining model means mining with
-P2Pool is strongly encouraged. P2Pool for Dash uses the p2pool-dash
-software, which is a fork of p2pool for Bitcoin. For more information,
-see `here <https://en.bitcoin.it/wiki/P2Pool>`__.
+P2Pool is strongly encouraged. P2Pool for Dash was originally
+implemented by the p2pool-dash software, a fork of p2pool for Bitcoin;
+c2pool, described in :ref:`p2pool-forks` below, is a maintained C++
+reimplementation. For more information, see
+`here <https://en.bitcoin.it/wiki/P2Pool>`__.
 
 Because of the way P2Pool manages difficulty adjustments on the
 sharechain, it is important to maintain low latency between the miners
