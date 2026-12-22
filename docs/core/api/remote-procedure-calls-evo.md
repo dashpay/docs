@@ -6,6 +6,12 @@
 
 # Evo RPCs
 
+:::{note}
+**Updated in Dash Core 24.1.0**
+
+After a UTXO snapshot is loaded with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), some history is missing until the node has validated the blocks before the snapshot in the background. Until then, the RPCs on this page that need this history fail with error `-1` and a message ending in `is unavailable until assumeutxo background validation completes`. This affects requests for masternodes or quorums at or below the snapshot height, lists of more than the active quorums, `getchainlockbyheight`, and the verification of quorum signatures, ChainLocks, and InstantSend locks at or below the snapshot height.
+:::
+
 ## BLS
 
 *Added in Dash Core 0.13.0*
@@ -3025,14 +3031,14 @@ The `quorum dkginfo` RPC returns information about active and upcoming DKG sessi
 
 | Name        | Type         | Presence             | Description |
 | ----------- | ------------ | -------------------- | ----------- |
-| `proTxHash` | string (hex) | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>The proTxHash of the masternode to report upcoming DKG participation for. Empty string is treated as the default.<br>Default: the local active masternode proTxHash, if any |
+| `proTxHash` | string (hex) | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>The proTxHash of the masternode to report current and upcoming DKG participation for. Empty string is treated as the default.<br>Default: the local active masternode proTxHash, if any |
 
 *Result---information about DKG*
 
 | Name                                  | Type         | Presence                | Description |
 | ------------------------------------- | ------------ | ----------------------- | ----------- |
 | `result`                              | object       | Required<br>(exactly 1) | Quorum info |
-| →<br>`active_dkgs` | number | Required<br>(exactly 1) | Total number of active DKG sessions this node is participating in currently |
+| →<br>`active_dkgs` | number | Required<br>(exactly 1) | **Updated in Dash Core 24.1.0**<br>Number of DKG sessions, from their start block to the end of their commit phase, that the masternode is a member of. Sessions are also counted if membership cannot be determined. `0` if there is no proTxHash. Previously, this was the number of sessions the local node was participating in |
 | →<br>`next_dkg`    | number | Required<br>(exactly 1) | The number of blocks until the next potential DKG session |
 | →<br>`proTxHash` | string (hex) | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Hash of the masternode's initial ProRegTx |
 | →<br>`upcoming_dkgs` | array | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Upcoming DKG sessions for the given proTxHash whose work block is already mined. For rotated quorums all indices in a cycle share the cycle base work block |
@@ -3077,8 +3083,8 @@ The `quorum dkgstatus` RPC displays the status of the current DKG process.
 | Name                                      | Type             | Presence                | Description                                                                                                                                                                      |
 | ----------------------------------------- | ---------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `result`                                  | object           | Required<br>(exactly 1) | An object describing the status of the current DKG process |
-| →<br>`time`                               | number           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>The adjusted time of the last update, as a Unix epoch time                                                                                                                                                              |
-| →<br>`timeStr`                            | string           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>The adjusted time of the last update, as a UTC time string                                                                                                                                                         |
+| →<br>`time`                               | number           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>The local time of the last update, as a Unix epoch time. Before Dash Core 24.1.0, this was the network-adjusted time                                                                                                                                                              |
+| →<br>`timeStr`                            | string           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>The local time of the last update, as a UTC time string. Before Dash Core 24.1.0, this was the network-adjusted time                                                                                                                                                         |
 | →<br>`session`                            | array of objects | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>Array of objects containing DKG Session information                                                                                                                              |
 | → →<br>Session                            | object           | Optional<br>(0 or more) | DKG session object                                                                                                                                                               |
 | → → →<br>`llmqType`                       | string           | Required<br>(exactly 1) | *Added in Dash Core 18.0.0*<br>[Quorum type name](https://github.com/dashpay/dips/blob/master/dip-0006/llmq-types.md)                                                          |
@@ -4810,6 +4816,8 @@ The `quorum rotationinfo` RPC returns  quorum rotation information. The response
 | →<br>`lastCommitmentPerIndex`   | array            | Required<br>(exactly 1) | The most recent final commitment for each quorumIndex                                                      |
 | →<br>`quorumSnapshotList`       | array of objects | Required<br>(exactly 1) | Array of quorum snapshot list objects                                                                      |
 | →<br>`mnListDiffList`           | array of objects | Required<br>(exactly 1) | Array of masternode list diff objects                                                                      |
+
+Each quorum snapshot contains an `mnSkipListMode` that describes how to read its `mnSkipList`. Dash Core 24.1.0 added mode `4`, which is used when a quarter of the rotation cycle is short or empty because too few eligible masternodes were left. See the [`qrinfo` message](../reference/p2p-network-data-messages.md#qrinfo) for details.
 
 *Example from Dash Core 18.0.0*
 
