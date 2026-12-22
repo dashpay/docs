@@ -61,3 +61,4 @@ Asset unlock transactions and [CoinJoin](../guide/dash-features-coinjoin.md) col
 * The [dust](../guide/transactions-non-standard-transactions.md) threshold (`-dustrelayfee`) and the minimum fee rate for including transactions in mined blocks (`-blockmintxfee`, 1 duff per byte) do not change, so miners using the default settings still include discounted transactions.
 * The lowest fee rate at which masternodes lock transactions with [InstantSend](../guide/dash-features-instantsend.md) is based on `-agedcoinrelayfee`, so it also does not change.
 * After the signal, the Dash Core wallet pays at least the full minimum relay fee and does not use the discount.
+* A node that loads a wallet at startup does not start if `-paytxfee` is below the minimum relay fee. If it is set to less than 0.001 DASH/kB, raise or remove it before the signal, or the node will fail the next time it restarts after the signal.
