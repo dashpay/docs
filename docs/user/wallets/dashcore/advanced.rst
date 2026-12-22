@@ -38,6 +38,11 @@ continue, click **OK**. You
 can now safely create transactions with your remaining funds without
 affecting the locked UTXOs.
 
+To select or deselect several UTXOs at once, click the checkbox of the first
+UTXO, then hold **Shift** and click the checkbox of the last one. All UTXOs
+listed between them are changed to match, except locked UTXOs and those in
+collapsed groups.
+
 .. figure:: img/coin-selection-lock.png
    :width: 220px
 

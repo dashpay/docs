@@ -43,7 +43,12 @@ Settings
   settings.
 Window
   The Window menu provides access to your wallet addresses, information on the
-  network and other advanced functions.
+  network and other advanced functions. Use **Zoom In** (**Ctrl + +**), **Zoom
+  Out** (**Ctrl + -**) and **Reset Zoom** (**Ctrl + 0**) to change the font size
+  of the whole application. On macOS, use **Cmd** instead of **Ctrl**. The new
+  size is saved as the font scale on the :ref:`Appearance tab
+  <dashcore-options-appearance>`. These entries are disabled if the
+  ``-font-scale`` option is set.
 Help
   The Help menu links to documentation, guides and legal statements
   relating to Dash Core.
@@ -212,6 +217,9 @@ Address…**, **Rotate Keys…**, **Dissolve…** and **Create Standby
 Dissolution…**. Actions that the loaded wallet cannot perform are disabled,
 and their tooltips explain why.
 
+Double-click a masternode to view its details. Use the copy button next to a
+field to copy its value, or click **Copy all details** to copy everything.
+
 .. figure:: img/masternodes.png
 
    The Masternodes tab
@@ -229,6 +237,9 @@ the current votes on each proposal from masternodes whose voting keys are in the
 wallet, or shows **No voting keys**. Select a proposal and click **Votes…** to
 view each masternode's current vote and to vote with selected masternodes. See
 :ref:`proposal-vote-core-qt` for details.
+
+The **Payments Left** column shows the estimated number of superblocks left in
+each proposal's payment window.
 
 .. figure:: img/governance.png
 
@@ -351,6 +362,8 @@ Prune block storage to
   This option enables pruning of blocks and specifies the amount of storage to
   use for block storage. Enabling pruning significantly reduces the disk space
   required to store transactions. All blocks are still fully validated.
+  Starting with Dash Core 24.1.0, governance remains available when pruning is
+  enabled. See :ref:`governance-pruned-nodes` for details.
   Reverting this setting requires re-downloading the entire blockchain.
 
 Size of database cache
@@ -479,8 +492,8 @@ Warn if the wallet is running out of keys
   legacy wallet must create more addresses. It can only do this if you
   have automatic backups enabled. Descriptor wallets do not need
   automatic backups for CoinJoin and do not show this warning. However,
-  if automatic backups are disabled (``-createwalletbackups=0``), Dash
-  Core disables CoinJoin on the Overview tab for all wallets.
+  if automatic backups are disabled (``-createwalletbackups=0`` or
+  ``-maxwalletbackups=0``), Dash Core disables CoinJoin on the Overview tab for all wallets.
 
 Enable multi-session
   Normally CoinJoin processing is completed in several consecutive
@@ -514,21 +527,16 @@ This tab includes options related to your Dash network connection.
 
    The Network tab of the Dash Core Options dialog
 
-Map port using UPnP
+Map port using PCP or NAT-PMP
   This option causes Dash Core to automatically attempt to open and map
   the client port on your router using
-  `UPnP <https://en.wikipedia.org/wiki/Universal_Plug_and_Play>`__
-  (Universal Plug and Play). This feature is supported by most modern home
-  routers and will allow you to connect to the Dash network without making
-  any special settings on your router.
-
-Map port using NAT-PMP
-  This option causes Dash Core to automatically attempt to open and map
-  the client port on your router using
+  `PCP <https://en.wikipedia.org/wiki/Port_Control_Protocol>`__ (Port Control
+  Protocol) or
   `NAT-PMP <https://en.wikipedia.org/wiki/NAT_Port_Mapping_Protocol>`__
-  (NAT Port Mapping Protocol). This feature is supported by most modern home
-  routers and will allow you to connect to the Dash network without making
-  any special settings on your router.
+  (NAT Port Mapping Protocol). If your router supports one of these protocols,
+  other nodes can connect to yours without any special settings on your router.
+  Dash Core 24.1.0 removed UPnP support. If you previously enabled **Map port
+  using UPnP**, this option is enabled instead when you upgrade.
 
 Allow incoming connections
   This option causes your client to accept external connections. Since
@@ -599,6 +607,8 @@ Third party transaction URLs
   ID. You will then be able to access this blockchain explorer directly
   from Dash Core using the context menu of any given transaction.   
 
+.. _dashcore-options-appearance:
+
 Appearance tab
 --------------
 
@@ -620,7 +630,8 @@ Font Family
   the window.
 
 Font Scale and Weight
-  These options control the size and weight of fonts in the window.
+  These options control the size and weight of fonts in the window. The font
+  scale can be set between -50 and 100.
 
 Font in the Overview tab
   This option allows you to select a different font to display the

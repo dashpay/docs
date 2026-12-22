@@ -85,6 +85,9 @@ possible once the following conditions have been met:
 - The user has not disabled CoinJoin in the Options dialog.
 - The target value for processed funds in the Options dialog is greater
   than zero.
+- Your computer's clock is accurate. Starting with Dash Core 24.1.0, CoinJoin
+  uses the system clock directly and only accepts queues within 30 seconds of
+  it, so keep automatic time synchronization enabled.
 
 If your wallet is encrypted (highly recommended), you will be asked to
 enter your wallet passphrase. Enable the **Only for mixing via

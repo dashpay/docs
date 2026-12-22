@@ -115,12 +115,30 @@ secure copy of the wallet's recovery phrase, which you can view using
 **Settings > Show Recovery Phrase…**.
 
 For legacy wallets, every time you open Dash Core, it will automatically
-create a backup copy of *wallet.dat* in the *dashcore/backups* folder. Up to 10
-backups can be kept here by default, and the oldest backup will be
-deleted as each additional new backup is created. You can modify the
-number of backups kept here using the ``-createwalletbackups=n``
-parameter at the command line or in *dash.conf*. Setting this value to 0
-completely disables backups.
+create a backup copy of *wallet.dat* in the *dashcore/backups* folder. As new
+backups are created, Dash Core deletes older ones based on the following
+settings, which you can change at the command line or in *dash.conf*:
+
+- ``-createwalletbackups=n``: The number of most recent backups that are always
+  kept (default: 10, maximum: 20).
+- ``-maxwalletbackups=n``: The maximum number of backups kept in total (default:
+  30). If this value is lower than ``-createwalletbackups``, only this many
+  backups are kept.
+
+Beyond the most recent backups, Dash Core keeps at most one backup from each of a
+series of widening age ranges: 1-2 hours old, 2-4 hours old, 4-8 hours old, and
+so on, with each range twice as long as the one before. This preserves some
+backups that are weeks or months old. Setting either option to 0 completely
+disables automatic backups and leaves existing backups untouched.
+
+To keep a specific backup indefinitely, rename the file so that its name no
+longer ends in the backup time, for example by adding ``.keep`` to the end.
+
+.. versionchanged:: v24.1.0
+
+  Added the ``-maxwalletbackups`` option and the age ranges. Earlier versions
+  only keep the most recent ``-createwalletbackups`` backups. Set
+  ``-maxwalletbackups=10`` to keep no more than 10 backups, as before.
 
 You can view the automatic backups folder by browsing to *DashCore*
 folder at the location specified above for *wallet.dat* and opening the
