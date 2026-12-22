@@ -1972,7 +1972,7 @@ Name | Type | Presence | Description
 →<br>`usage` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>Total memory usage for the mempool in bytes
 →<br>`total_fee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 20.1.0**<br><br>Total fees for the mempool in DASH, ignoring fees modified through prioritizetransaction
 →<br>`maxmempool` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.12.0*<br><br>Maximum memory usage for the mempool in bytes
-→<br>`mempoolminfee` | number | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Minimum fee rate in DASH/kB for tx to be accepted, before the coin age discount (see `agedcoinrelayfee`). Is the maximum of minrelaytxfee and minimum mempool fee
+→<br>`mempoolminfee` | number | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Minimum fee rate in DASH/kB for tx to be accepted, before the coin age discount (see `agedcoinrelayfee`). Is the maximum of minrelaytxfee and minimum mempool fee. The discount doesn't lower the minimum mempool fee
 →<br>`minrelaytxfee` | number (real) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current minimum relay fee for transactions, before the coin age discount (see `agedcoinrelayfee`)<br><br>**Updated in Dash Core 24.1.0**<br>The default is 1 duff per byte until masternodes signal the `relay_fee` deployment on chain, and 100 duffs per byte from the block that has the signal. A value set with `-minrelaytxfee` is not changed by the signal
 →<br>`agedcoinrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Lowest relay fee that the coin age discount can reduce `minrelaytxfee` to. The older and larger the coins a transaction spends, the larger its discount. Set with `-agedcoinrelayfee` (default: 1 duff per byte)
 →<br>`incrementalrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Minimum fee rate increment for mempool limiting in DASH/kB
@@ -2704,12 +2704,13 @@ The node refuses to load a snapshot if:
 * The active chain already has at least as much work as the snapshot
 * The base block conflicts with a ChainLock
 * The node already uses a snapshot chainstate
+* The node rejected a snapshot earlier, and its `chainstate_snapshot_INVALID` directory is still in the data directory
 
 While the node uses a snapshot chainstate:
 
 * It doesn't start with `-prune`, `-masternodeblsprivkey` or `-watchquorums`. This applies until background validation completes and the node is restarted.
 * It doesn't offer historical blocks to its peers until it is fully synced.
-* RPCs that need earlier data return an error until background validation completes. These include `dumptxoutset`, the [address index RPCs](../api/remote-procedure-calls-address-index.md) (except `getaddressmempool`), [`getspentinfo`](../api/remote-procedure-calls-blockchain.md#getspentinfo) and [`getblockhashes`](../api/remote-procedure-calls-blockchain.md#getblockhashes), as well as [`getcreditpoolinfo`](../api/remote-procedure-calls-blockchain.md#getcreditpoolinfo) and [`getassetunlockstatuses`](../api/remote-procedure-calls-raw-transactions.md#getassetunlockstatuses) at or below the base block.
+* RPCs that need earlier data return an error until background validation completes. These include `dumptxoutset`, the [address index RPCs](../api/remote-procedure-calls-address-index.md) (except `getaddressmempool`), [`getspentinfo`](../api/remote-procedure-calls-blockchain.md#getspentinfo) and [`getblockhashes`](../api/remote-procedure-calls-blockchain.md#getblockhashes), as well as [`getcreditpoolinfo`](../api/remote-procedure-calls-blockchain.md#getcreditpoolinfo) and [`getassetunlockstatuses`](../api/remote-procedure-calls-raw-transactions.md#getassetunlockstatuses) at or below the base block. Several [Evo RPCs](../api/remote-procedure-calls-evo.md) and wallet rescans are also affected.
 
 *Parameter #1---path to the snapshot file*
 
