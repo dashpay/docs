@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:56+0000\n"
 "Language-Team: Greek (https://app.transifex.com/dash/teams/37570/el/)\n"
 "MIME-Version: 1.0\n"
@@ -73,6 +73,17 @@ msgstr ""
 
 #: ../../docs/user/masternodes/understanding.rst:46
 msgid ""
+"Several participants can also :ref:`pool their funds <shared-masternode-"
+"setup>` to provide the collateral of a regular masternode. Shared collateral"
+" can only be spent by dissolving the masternode, which any participant can "
+"do. Dissolving returns each participant's contribution to their refund "
+"address. The participant who dissolves pays the transaction fee, plus an "
+"early-exit penalty if they dissolve alone during the early period. The other"
+" participants split that penalty."
+msgstr ""
+
+#: ../../docs/user/masternodes/understanding.rst:54
+msgid ""
 "Masternodes are paid by the network for the InstantSend, CoinJoin and "
 "governance services they provide. 20% of the block subsidy goes to the "
 "budget with the remaining 80% split between miners and masternodes per this "
@@ -89,7 +100,7 @@ msgid ""
 "to the network."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:61
+#: ../../docs/user/masternodes/understanding.rst:69
 msgid ""
 "Having so many servers holding a full copy of the blockchain and working for"
 " the coin can be extremely useful. Thanks to the reward system, there is no "
@@ -102,7 +113,7 @@ msgid ""
 "network."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:71
+#: ../../docs/user/masternodes/understanding.rst:79
 msgid ""
 "As of July 2024, the Dash network has `over 3000 masternodes located "
 "<http://178.254.23.111/~pub/masternode_count.png>`_ in `over 20 countries "
@@ -120,63 +131,63 @@ msgid ""
 "real-time statistics on the masternode network."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:88
+#: ../../docs/user/masternodes/understanding.rst:96
 msgid "Evolution Masternodes (evonodes)"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:90
+#: ../../docs/user/masternodes/understanding.rst:98
 msgid ""
 "Evolution Masternodes (evonodes) are a subset of masternodes that have been "
 "created to host Dash Platform. Evonodes are similar to regular masternodes, "
 "but have these differences:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:94
-#: ../../docs/user/masternodes/understanding.rst:293
+#: ../../docs/user/masternodes/understanding.rst:102
+#: ../../docs/user/masternodes/understanding.rst:306
 msgid "Masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:94
+#: ../../docs/user/masternodes/understanding.rst:102
 msgid "Evolution Masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:96
+#: ../../docs/user/masternodes/understanding.rst:104
 msgid "Collateral"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:96
+#: ../../docs/user/masternodes/understanding.rst:104
 msgid "1000 DASH"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:96
+#: ../../docs/user/masternodes/understanding.rst:104
 msgid "4000 DASH"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:98
+#: ../../docs/user/masternodes/understanding.rst:106
 msgid "Service(s)"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:98
+#: ../../docs/user/masternodes/understanding.rst:106
 msgid "Only Dash Core"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:98
+#: ../../docs/user/masternodes/understanding.rst:106
 msgid "Both Dash Core and Platform"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:100
+#: ../../docs/user/masternodes/understanding.rst:108
 msgid "Voting Weight"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:100
+#: ../../docs/user/masternodes/understanding.rst:108
 msgid "1 (collateral amount / 1000)"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:100
+#: ../../docs/user/masternodes/understanding.rst:108
 msgid "4 (collateral amount / 1000)"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:103
+#: ../../docs/user/masternodes/understanding.rst:111
 msgid ""
 "Evonodes also have :hoverxref:`higher hardware requirements <mn-hardware-"
 "reqs-table>` than regular masternodes due to the additional Dash Platform "
@@ -185,39 +196,39 @@ msgid ""
 "information about evonodes."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:110
+#: ../../docs/user/masternodes/understanding.rst:118
 msgid "Masternode Concepts"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:112
+#: ../../docs/user/masternodes/understanding.rst:120
 msgid "A list of available documentation appears below:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:114
+#: ../../docs/user/masternodes/understanding.rst:122
 msgid ""
 "`DIP003 Deterministic Masternode Lists "
 "<https://github.com/dashpay/dips/blob/master/dip-0003.md>`__"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:115
+#: ../../docs/user/masternodes/understanding.rst:123
 msgid ":ref:`Full masternode setup guide <masternode-setup>`"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:116
+#: ../../docs/user/masternodes/understanding.rst:124
 msgid ":ref:`Information for users of hosted masternodes <hosted-setup>`"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:117
+#: ../../docs/user/masternodes/understanding.rst:125
 msgid ""
 ":ref:`Information for operators of hosted masternodes <operator-"
 "transactions>`"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:119
+#: ../../docs/user/masternodes/understanding.rst:127
 msgid "Important concepts:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:121
+#: ../../docs/user/masternodes/understanding.rst:129
 msgid ""
 "Masternodes are \"registered\" and begin offering services when a `ProRegTx "
 "<https://github.com/dashpay/dips/blob/master/dip-0003.md#registering-a-"
@@ -226,21 +237,21 @@ msgid ""
 "particular key is written to the blockchain."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:126
+#: ../../docs/user/masternodes/understanding.rst:134
 msgid ""
 "The ProRegTx references the transaction id (txid) and index holding the "
 "collateral. The IP address and port of the masternode are also defined in "
 "this transaction."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:129
+#: ../../docs/user/masternodes/understanding.rst:137
 msgid ""
 "The ProRegTx contains 2 Dash addresses (also called public keys) and one BLS"
 " public key, which represent 3 different roles in the masternode and define "
 "update and voting rights. The keys are:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:133
+#: ../../docs/user/masternodes/understanding.rst:141
 msgid ""
 "``ownerKeyAddr``: This is a Dash address (public key) controlled by the "
 "masternode owner. It is different from the address used for the collateral. "
@@ -249,7 +260,7 @@ msgid ""
 "each masternode."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:138
+#: ../../docs/user/masternodes/understanding.rst:146
 msgid ""
 "``operatorPubKey``: This is the BLS public key of the masternode operator. "
 "Only the operator is allowed to issue :ref:`ProUpServTx <update-"
@@ -259,21 +270,30 @@ msgid ""
 "masternode."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:144
+#: ../../docs/user/masternodes/understanding.rst:152
 msgid ""
 "``votingKeyAddr``: This is a Dash address (public key) used for proposal "
 "voting. Votes signed with the corresponding private key are valid while the "
 "masternode is in the registered set."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:148
+#: ../../docs/user/masternodes/understanding.rst:156
 msgid ""
 "Masternode owners should specify an address different from the collateral to"
 " receive payments in the ProRegTx. The owner may optionally specify a non-"
 "zero percentage as payment to a separate masternode operator, if applicable."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:151
+#: ../../docs/user/masternodes/understanding.rst:159
+msgid ""
+"After the v24 hard fork activates, the owner reward of a regular masternode "
+"can be split between up to 8 payout addresses. A :ref:`shared masternode "
+"<shared-masternode-setup>` splits the owner reward between its participants "
+"in proportion to their contributions. Evonodes need a separate network "
+"upgrade before they can do either."
+msgstr ""
+
+#: ../../docs/user/masternodes/understanding.rst:164
 msgid ""
 "The masternode configuration can later be updated using ProUpServTx, "
 "ProUpRegTx and ProUpRevTx transactions. See `Updating Masternode Information"
@@ -282,35 +302,35 @@ msgid ""
 "documentation for more details."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:157
+#: ../../docs/user/masternodes/understanding.rst:170
 msgid "The process of setting up or upgrading a masternode is as follows:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:159
+#: ../../docs/user/masternodes/understanding.rst:172
 msgid "Set up your server and operating system"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:160
+#: ../../docs/user/masternodes/understanding.rst:173
 msgid "Install the Dash software and synchronize the blockchain"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:161
+#: ../../docs/user/masternodes/understanding.rst:174
 msgid "Generate a BLS key pair and enter the private key on the masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:162
+#: ../../docs/user/masternodes/understanding.rst:175
 msgid "Prepare a ProRegTx transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:163
+#: ../../docs/user/masternodes/understanding.rst:176
 msgid "Sign the ProRegTx transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:164
+#: ../../docs/user/masternodes/understanding.rst:177
 msgid "Submit the signed ProRegTx transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:166
+#: ../../docs/user/masternodes/understanding.rst:179
 msgid ""
 "Step 1 can be omitted if you have an existing server. Steps 2 and 3 require "
 "direct access to the masternode. Steps 3 and 4 require access to a Dash "
@@ -318,11 +338,11 @@ msgid ""
 "collateral. Step 6 requires a Dash balance to pay the transaction fee."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:173
+#: ../../docs/user/masternodes/understanding.rst:186
 msgid "Masternodes vs. mining"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:175
+#: ../../docs/user/masternodes/understanding.rst:188
 msgid ""
 "Dash, like Bitcoin and most other cryptocurrencies, is based on a "
 "decentralized ledger of all transactions, known as a blockchain. This "
@@ -335,7 +355,7 @@ msgid ""
 "blockchain and the miner is rewarded."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:185
+#: ../../docs/user/masternodes/understanding.rst:198
 msgid ""
 "Dash works a little differently from Bitcoin, however, because it has a two-"
 "tier network. The second tier is powered by masternodes (Full Nodes), which "
@@ -348,7 +368,7 @@ msgid ""
 "(created by superblocks every month)."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:196
+#: ../../docs/user/masternodes/understanding.rst:209
 msgid ""
 "The masternode system is referred to as Proof of Service (PoSe), since the "
 "masternodes provide crucial services to the network. In fact, the entire "
@@ -359,7 +379,7 @@ msgid ""
 "be added to the blockchain."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:204
+#: ../../docs/user/masternodes/understanding.rst:217
 msgid ""
 "In short, miners power the first tier, which is the basic sending and "
 "receiving of funds and prevention of doublespending. Masternodes power the "
@@ -372,11 +392,11 @@ msgid ""
 "offline and stop receiving rewards."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:219
+#: ../../docs/user/masternodes/understanding.rst:232
 msgid "Payment logic"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:221
+#: ../../docs/user/masternodes/understanding.rst:234
 msgid ""
 "Masternodes payments all originate on the Core chain. The Core chain pays "
 "out 62.5% of the masternode portion of Core block rewards. The remaining "
@@ -385,7 +405,7 @@ msgid ""
 "fees on the Core chain, while evonodes receive all fees from Platform."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:226
+#: ../../docs/user/masternodes/understanding.rst:239
 msgid ""
 "Because the reward distribution percentages are fixed, the number of "
 "evonodes is expected to stabilize around a fixed number based on the total "
@@ -395,11 +415,11 @@ msgid ""
 "running an evonode, and hosts will convert their evonodes into MNs."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:236
+#: ../../docs/user/masternodes/understanding.rst:249
 msgid "Reward reallocation"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:238
+#: ../../docs/user/masternodes/understanding.rst:251
 msgid ""
 "Since the masternode reward reallocation hard fork activated in August 2024 "
 "at `block 2128896 "
@@ -410,7 +430,7 @@ msgid ""
 "blocks, as in Dash Core v19/v20."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:244
+#: ../../docs/user/masternodes/understanding.rst:257
 msgid ""
 "Masternode payment frequency and payment amount have both been affected by "
 "this fork, as described in the following sections. Although masternodes "
@@ -419,7 +439,7 @@ msgid ""
 "rewards are similar to what they were before the fork."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:250
+#: ../../docs/user/masternodes/understanding.rst:263
 msgid ""
 "Until the network reaches a point of equilibrium, the number of masternodes "
 "and evonodes is expected to fluctuate. As more masternodes are converted to "
@@ -430,11 +450,11 @@ msgid ""
 "DECISION-4K-HPMN>`_ for more information."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:257
+#: ../../docs/user/masternodes/understanding.rst:270
 msgid "Payment frequency"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:259
+#: ../../docs/user/masternodes/understanding.rst:272
 msgid ""
 "The frequency of Core chain masternode payments has increased as fewer "
 "payments are made per cycle. Around the time of the hard fork, the network "
@@ -444,85 +464,85 @@ msgid ""
 " See the following table for the outcomes of this change."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:266
+#: ../../docs/user/masternodes/understanding.rst:279
 msgid "Pre-fork"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:266
+#: ../../docs/user/masternodes/understanding.rst:279
 msgid "Post-fork"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:266
-#: ../../docs/user/masternodes/understanding.rst:287
+#: ../../docs/user/masternodes/understanding.rst:279
+#: ../../docs/user/masternodes/understanding.rst:300
 msgid "Difference"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:266
+#: ../../docs/user/masternodes/understanding.rst:279
 msgid "Outcome"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:268
+#: ../../docs/user/masternodes/understanding.rst:281
 msgid "Payment (blocks)"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:268
+#: ../../docs/user/masternodes/understanding.rst:281
 msgid "3300"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:268
+#: ../../docs/user/masternodes/understanding.rst:281
 msgid "2775"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:268
+#: ../../docs/user/masternodes/understanding.rst:281
 msgid "-525"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:268
-#: ../../docs/user/masternodes/understanding.rst:270
+#: ../../docs/user/masternodes/understanding.rst:281
+#: ../../docs/user/masternodes/understanding.rst:283
 msgid "More frequent payment"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:270
+#: ../../docs/user/masternodes/understanding.rst:283
 msgid "Payment (days)"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:270
+#: ../../docs/user/masternodes/understanding.rst:283
 msgid "5.73"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:270
+#: ../../docs/user/masternodes/understanding.rst:283
 msgid "4.82"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:270
+#: ../../docs/user/masternodes/understanding.rst:283
 msgid "-0.91"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:272
+#: ../../docs/user/masternodes/understanding.rst:285
 msgid "Payments / year"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:272
+#: ../../docs/user/masternodes/understanding.rst:285
 msgid "64"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:272
+#: ../../docs/user/masternodes/understanding.rst:285
 msgid "76"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:272
+#: ../../docs/user/masternodes/understanding.rst:285
 msgid "12"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:272
+#: ../../docs/user/masternodes/understanding.rst:285
 msgid "More payments"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:276
+#: ../../docs/user/masternodes/understanding.rst:289
 msgid "Payment amount"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:278
+#: ../../docs/user/masternodes/understanding.rst:291
 msgid ""
 "The increased payment frequency is balanced against the reduction per-block "
 "payment amount on the Core chain. This reduction resulted from the moving of"
@@ -534,79 +554,79 @@ msgid ""
 "<https://insight.dash.org/insight/block/0000000000000009a9696da93d3807eb14eb00a4ff449206d689156a21b27f26>`_."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:287
+#: ../../docs/user/masternodes/understanding.rst:300
 msgid "Category"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:287
+#: ../../docs/user/masternodes/understanding.rst:300
 msgid "Pre-Fork"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:287
+#: ../../docs/user/masternodes/understanding.rst:300
 msgid "Post-Fork"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:289
+#: ../../docs/user/masternodes/understanding.rst:302
 msgid "Miner"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:289
+#: ../../docs/user/masternodes/understanding.rst:302
 msgid "0.48"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:289
-#: ../../docs/user/masternodes/understanding.rst:295
+#: ../../docs/user/masternodes/understanding.rst:302
+#: ../../docs/user/masternodes/understanding.rst:308
 msgid "No change"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:291
+#: ../../docs/user/masternodes/understanding.rst:304
 msgid "Credit pool"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:291
+#: ../../docs/user/masternodes/understanding.rst:304
 msgid "0"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:291
+#: ../../docs/user/masternodes/understanding.rst:304
 msgid "0.54"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:291
+#: ../../docs/user/masternodes/understanding.rst:304
 msgid "**+0.54**"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:293
+#: ../../docs/user/masternodes/understanding.rst:306
 msgid "1.43"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:293
+#: ../../docs/user/masternodes/understanding.rst:306
 msgid "0.89"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:293
+#: ../../docs/user/masternodes/understanding.rst:306
 msgid "**-0.54**"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:295
+#: ../../docs/user/masternodes/understanding.rst:308
 msgid "**Total**"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:295
+#: ../../docs/user/masternodes/understanding.rst:308
 msgid "1.91"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:299
+#: ../../docs/user/masternodes/understanding.rst:312
 msgid ""
 "As more masternodes are converted to evonodes, payment frequency will "
 "increase, and the difference between overall pre-fork and post-fork rewards "
 "per year on the Core chain will decrease."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:306
+#: ../../docs/user/masternodes/understanding.rst:319
 msgid "Core block rewards"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:308
+#: ../../docs/user/masternodes/understanding.rst:321
 msgid ""
 "Since Dash version 0.13.0, masternode payments are entirely deterministic "
 "and based on a simple list sort algorithm. Dash version 0.13.0 implemented "
@@ -614,19 +634,19 @@ msgid ""
 "defines two sets of masternodes."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:313
+#: ../../docs/user/masternodes/understanding.rst:326
 msgid ""
 "The full set, which contains all registered masternodes that have not spent "
 "their collateral funding transactions."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:315
+#: ../../docs/user/masternodes/understanding.rst:328
 msgid ""
 "The valid set, a subset of the full set which contains all masternodes which"
 " are not marked as Proof of Service (PoSe) banned."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:318
+#: ../../docs/user/masternodes/understanding.rst:331
 msgid ""
 "Each masternode in the set of valid masternodes, identified by its "
 "registration transaction ID, is associated with the block at which it was "
@@ -638,18 +658,18 @@ msgid ""
 " is selected for payment."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:327
+#: ../../docs/user/masternodes/understanding.rst:340
 msgid ""
 "The Core block reward rules apply uniformly to regular masternodes and "
 "evonodes. Each are paid once per payment cycle and receive the same block "
 "subsidy amount."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:333
+#: ../../docs/user/masternodes/understanding.rst:346
 msgid "Platform rewards"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:335
+#: ../../docs/user/masternodes/understanding.rst:348
 msgid ""
 "Evonode rewards are based on participation in Platform consensus. "
 "Specifically, evonodes are paid for the blocks they propose while in the "
@@ -658,11 +678,11 @@ msgid ""
 "participating evonodes."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:343
+#: ../../docs/user/masternodes/understanding.rst:356
 msgid "Proof of Service"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:345
+#: ../../docs/user/masternodes/understanding.rst:358
 msgid ""
 "Proof of Service (PoSe) is a scoring system used to determine if a "
 "masternode is providing network services in good faith. A number of metrics "
@@ -674,25 +694,33 @@ msgid ""
 "the score reaches the number of registered masternodes, a PoSe ban is "
 "enacted and the masternode must be repaired to ensure it provides reliable "
 "service and registered in the list again using a :ref:`ProUpServTx "
-"<dip3-update-service>`. The current scoring rules as of Dash 0.14 are:"
+"<dip3-update-service>`. The current scoring rules are:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:358
+#: ../../docs/user/masternodes/understanding.rst:371
 msgid ""
 "Failure to participate in `DKG "
 "<https://github.com/dashpay/dips/blob/master/dip-0006.md#llmq-dkg-network-"
 "protocol>`__\\ = 66% punishment"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:359
+#: ../../docs/user/masternodes/understanding.rst:372
 msgid "Each subsequent block reduces PoSe score by 1"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:362
+#: ../../docs/user/masternodes/understanding.rst:374
+msgid ""
+"During DKG, quorum members also vote against a masternode that runs an "
+"outdated protocol version, or whose connections to other masternodes don't "
+"relay transactions or serve compact block filters. This counts as a failure "
+"to participate."
+msgstr ""
+
+#: ../../docs/user/masternodes/understanding.rst:380
 msgid "Quorum selection"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:364
+#: ../../docs/user/masternodes/understanding.rst:382
 msgid ""
 "In past versions of Dash, quorums of 10 masternodes were formed "
 "spontaneously to lock InstantSend transactions. As of Dash 0.14, quorums are"
@@ -708,11 +736,11 @@ msgid ""
 "described above."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:381
+#: ../../docs/user/masternodes/understanding.rst:399
 msgid "Masternode requirements"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:383
+#: ../../docs/user/masternodes/understanding.rst:401
 msgid ""
 "DASH collateral: Hosting a masternode requires a large amount of DASH "
 "collateral. Arguably the hardest part. Dash can be obtained from exchanges "
@@ -720,119 +748,124 @@ msgid ""
 " an excellent way."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:387
+#: ../../docs/user/masternodes/understanding.rst:405
 msgid ""
 "A server or VPS running Linux: Most recent guides use Ubuntu 22.04 LTS. We "
 "recommend VPS services such as Vultr and DigitalOcean, although any decent "
 "provider will do."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:390
+#: ../../docs/user/masternodes/understanding.rst:408
 msgid "A dedicated IP address: These usually come with the VPS/server."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:392
+#: ../../docs/user/masternodes/understanding.rst:410
 msgid ""
 "In addition to the DASH held in collateral, masternodes also have minimum "
-"hardware requirements. For Dash versions 20.0 and higher, these requirements"
-" are as follows:"
+"hardware requirements. These requirements are as follows:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:399
+#: ../../docs/user/masternodes/understanding.rst:416
 msgid "Regular masternodes"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:402
+#: ../../docs/user/masternodes/understanding.rst:419
 msgid "Minimum"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:402
-#: ../../docs/user/masternodes/understanding.rst:427
+#: ../../docs/user/masternodes/understanding.rst:419
+#: ../../docs/user/masternodes/understanding.rst:448
 msgid "Recommended"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:404
-#: ../../docs/user/masternodes/understanding.rst:429
+#: ../../docs/user/masternodes/understanding.rst:421
+#: ../../docs/user/masternodes/understanding.rst:450
 msgid "CPU"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:404
+#: ../../docs/user/masternodes/understanding.rst:421
 msgid "2x 2 GHz"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:404
+#: ../../docs/user/masternodes/understanding.rst:421
 msgid "3x 2 GHz"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:406
-#: ../../docs/user/masternodes/understanding.rst:431
+#: ../../docs/user/masternodes/understanding.rst:423
+#: ../../docs/user/masternodes/understanding.rst:452
 msgid "RAM"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:406
+#: ../../docs/user/masternodes/understanding.rst:423
 msgid "4 GB + 2 GB swap"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:406
+#: ../../docs/user/masternodes/understanding.rst:423
 msgid "8 GB + 4 GB swap"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:408
-#: ../../docs/user/masternodes/understanding.rst:433
+#: ../../docs/user/masternodes/understanding.rst:425
+#: ../../docs/user/masternodes/understanding.rst:454
 msgid "Disk"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:408
-msgid "60 GB"
+#: ../../docs/user/masternodes/understanding.rst:425
+msgid "100 GB"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:408
-msgid "80 GB"
+#: ../../docs/user/masternodes/understanding.rst:425
+msgid "120 GB"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:410
-#: ../../docs/user/masternodes/understanding.rst:435
+#: ../../docs/user/masternodes/understanding.rst:427
+#: ../../docs/user/masternodes/understanding.rst:456
 msgid "Network"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:410
+#: ../../docs/user/masternodes/understanding.rst:427
 msgid "750 GB/mth"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:410
-#: ../../docs/user/masternodes/understanding.rst:435
+#: ../../docs/user/masternodes/understanding.rst:427
+#: ../../docs/user/masternodes/understanding.rst:456
 msgid "1 TB/mth"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:417
+#: ../../docs/user/masternodes/understanding.rst:434
 msgid "Evonodes"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:419
+#: ../../docs/user/masternodes/understanding.rst:436
 msgid ""
 "Evonodes have higher hardware requirements since they host Dash Platform "
 "services along with Dash Core. To support the network effectively, the "
 "following requirements are recommended:"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:424
+#: ../../docs/user/masternodes/understanding.rst:441
 msgid ""
-"Intel CPUs should be `Haswell architecture "
-"<https://en.wikipedia.org/wiki/Haswell_(microarchitecture)>`_ or newer"
+"Platform release builds target the `x86-64-v3 "
+"<https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels>`_ "
+"microarchitecture level. Most Intel `Haswell "
+"<https://en.wikipedia.org/wiki/Haswell_(microarchitecture)>`_ (2013) and "
+"newer CPUs, as well as AMD Excavator (2015) and newer CPUs, support this "
+"level. However, some older Haswell-era processors (e.g. certain Xeon E5 v3 "
+"steppings with TSX disabled) may not be compatible. ARM64 hosts are also "
+"supported."
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:429
+#: ../../docs/user/masternodes/understanding.rst:450
 msgid "4x 2.4 GHz"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:431
+#: ../../docs/user/masternodes/understanding.rst:452
 msgid "8 GB + 2 GB swap"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:433
+#: ../../docs/user/masternodes/understanding.rst:454
 msgid "200 GB"
 msgstr ""
 
-#: ../../docs/user/masternodes/understanding.rst:438
+#: ../../docs/user/masternodes/understanding.rst:459
 msgid "Masternode bandwidth use varies and will grow as the network does."
 msgstr ""

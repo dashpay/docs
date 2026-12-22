@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:57+0000\n"
 "Last-Translator: Dash Italia, 2024\n"
 "Language-Team: Italian (https://app.transifex.com/dash/teams/37570/it/)\n"
@@ -314,27 +314,17 @@ msgstr "Monitoraggio dei progressi del CoinJoin"
 #: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:139
 msgid ""
 "Since CoinJoin creates a lot of new address keys to send and receive the "
-"denominations, you may receive a warning when the number of remaining keys "
-"runs low. This is nothing to be worried about, since the wallet will simply "
-"create more keys as necessary. However, for non-HD wallets these keys will "
-"not exist in any previous backups of your wallet. For this reason, it is "
-"important to backup your wallet again after the process is complete if using"
-" a non-HD wallet. When using an HD wallet, all keys will be derived from the"
-" wallet mnemonic so extra backups during CoinJoin are not necessary. You can"
-" check the status bar for the \"HD\" icon to determine if you are using an "
-"HD wallet or not."
+"denominations, a legacy wallet may show a warning when the number of "
+"remaining keys runs low. This is nothing to be worried about, since the "
+"wallet will simply create more keys as necessary. However, for non-HD "
+"wallets these keys will not exist in any previous backups of your wallet. "
+"For this reason, it is important to backup your wallet again after the "
+"process is complete if using a non-HD wallet. When using an HD wallet, "
+"including a descriptor wallet, new keys will be derived from the wallet "
+"mnemonic so extra backups during CoinJoin are not necessary. You can check "
+"the status bar for the \"HD\" icon to determine if you are using an HD "
+"wallet or not."
 msgstr ""
-"Poiché CoinJoin crea molte nuove chiavi di indirizzo per inviare e ricevere "
-"i tagli, potresti ricevere un avviso quando il numero di chiavi rimanenti "
-"sta per esaurirsi. Non c'è nulla di cui preoccuparsi, poiché il wallet "
-"creerà semplicemente più chiavi se necessario. Tuttavia, per i wallet non HD"
-" queste chiavi non esisteranno in nessun backup precedente del tuo wallet. "
-"Per questo motivo, è importante eseguire nuovamente il backup del wallet una"
-" volta completato il processo se si utilizza un wallet non HD. Quando si "
-"utilizza un wallet HD, tutte le chiavi verranno derivate dal mnemonico del "
-"wallet, quindi non sono necessari backup aggiuntivi durante CoinJoin. Puoi "
-"controllare la barra di stato per l'icona \"HD\" per determinare se stai "
-"utilizzando un wallet HD o meno."
 
 #: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:148
 msgid ""
@@ -429,6 +419,18 @@ msgstr ""
 
 #: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:185
 msgid ""
+"After the v24 hard fork activates, a CoinJoin session can also convert fully"
+" mixed inputs between neighboring denominations. Your wallet may combine ten"
+" inputs of one denomination into one output of the next larger denomination "
+"(promotion), or split one input into ten outputs of the next smaller "
+"denomination (demotion). This happens automatically, and these transactions "
+"appear as **CoinJoin Mixing** on the **Transactions** tab. The new outputs "
+"start mixing again from zero rounds, so your mixing progress may temporarily"
+" go down."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:194
+msgid ""
 "You can also use the coin control feature to view which addresses hold "
 "denominations ready to be used for CoinJoin transactions. Go to the **Send**"
 " tab of your wallet and click **Inputs** to view the possible input "
@@ -452,7 +454,7 @@ msgstr ""
 "spendere completamente tutti gli input. Il saldo minimo attuale per un input"
 " utilizzato in una transazione CoinJoin è 0,00100010 DASH."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:199
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:208
 msgid ""
 "Coin Selection dialog showing addresses holding CoinJoin balances in "
 "different denominations"
@@ -460,11 +462,20 @@ msgstr ""
 "Finestra di dialogo Selezione monete che mostra gli indirizzi che detengono "
 "saldi CoinJoin in diversi tagli"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:203
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:211
+msgid ""
+"After a CoinJoin session completes, the inputs your wallet contributed "
+"remain locked until the wallet sees the CoinJoin transaction that spends "
+"them, so you may briefly see them as locked in this dialog. If the wallet "
+"hasn't seen that transaction after about an hour, it unlocks any of these "
+"inputs that are still unspent once Dash Core is fully synced."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:218
 msgid "Paying with CoinJoin"
 msgstr "Pagare con CoinJoin"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:205
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:220
 msgid ""
 "You can only use CoinJoin for payments once you have processed enough Dash "
 "to make up the amount you are trying to send. Because the process takes "
@@ -487,7 +498,7 @@ msgstr ""
 "transazione CoinJoin di solito occuperà più spazio (in kilobyte) sulla "
 "blockchain e pertanto verrà addebitata una commissione leggermente più alta."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:216
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:231
 msgid ""
 "To send a payment using CoinJoin, go to the **CoinJoin** tab of the Dash "
 "Core wallet. The balance displayed is your CoinJoin balance instead of the "
@@ -508,7 +519,7 @@ msgstr ""
 "richiesto di inserire la tua password e ricevere una ripartizione "
 "dettagliata della struttura delle commissioni per CoinJoin prima dell'invio."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:229
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:244
 msgid ""
 "Dash Core ready to send a CoinJoin transaction. Note use of the CoinJoin tab"
 " and the amount to be sent is less than the available CoinJoin balance"
@@ -517,11 +528,11 @@ msgstr ""
 "l'utilizzo della scheda CoinJoin e l'importo da inviare sono inferiori al "
 "saldo CoinJoin disponibile"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:234
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:249
 msgid "Inputs"
 msgstr "Input"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:236
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:251
 msgid ""
 "Like all Dash transactions, CoinJoin transactions are composed of a number "
 "of inputs and one or more outputs. CoinJoin transactions do not use change "
@@ -532,7 +543,7 @@ msgstr ""
 "indirizzi di modifica, quindi l'eventuale Dash rimanente verrà speso per la "
 "commissione di transazione."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:241
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:256
 msgid ""
 "Due to the probabilistic nature of the CoinJoin process, increasing the "
 "number of inputs in a transaction may marginally reduce privacy. For this "
@@ -557,7 +568,7 @@ msgstr ""
 "rischio di transazione per le transazioni sulla blockchain di Dash, comprese"
 " le transazioni CoinJoin."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:252
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:267
 msgid ""
 "You can reduce the number of inputs in a CoinJoin transaction by defining "
 "the transaction amount in such a way that it consumes your available input "
@@ -574,15 +585,15 @@ msgstr ""
 "selezionare o deselezionare gli UTXO CoinJoin attualmente disponibili per "
 "l'uso come input di transazione."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:262
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:277
 msgid "InstantSend"
 msgstr "InstantSend"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:265
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:280
 msgid "Introduction"
 msgstr "Introduzione"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:267
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:282
 msgid ""
 "This documentation describes how to use InstantSend to instantly send funds "
 "to any other Dash user around the world. Since the release of InstantSend "
@@ -608,7 +619,7 @@ msgstr ""
 " il destinatario deve monitorare la rete per il blocco delle transazioni per"
 " poter ricevere fondi ed elaborare transazioni con regolamento immediato."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:279
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:294
 msgid ""
 "Dash InstantSend is supported by many wallets and vendors, including (but "
 "not limited to) the following:"
@@ -616,35 +627,35 @@ msgstr ""
 "Dash InstantSend è supportato da molti wallet e fornitori, inclusi (ma non "
 "limitati a) quanto segue:"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:282
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:297
 msgid "Dash Core Wallet"
 msgstr "Dash Core Wallet"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:283
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:298
 msgid "Dash Android Wallet"
 msgstr "Portafoglio Dash Android"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:284
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:299
 msgid "Dash iOS Wallet"
 msgstr "Portafoglio Dash iOS"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:285
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:300
 msgid "My Dash Wallet"
 msgstr "My Dash Wallet"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:286
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:301
 msgid "Kraken"
 msgstr "Kraken"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:287
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:302
 msgid "Bitrefill"
 msgstr "Bitrefill"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:288
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:303
 msgid "and many more..."
 msgstr "e molti altri..."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:290
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:305
 msgid ""
 "You can read more about InstantSend theory and processes :ref:`here "
 "<instantsend>`."
@@ -652,11 +663,11 @@ msgstr ""
 "Puoi leggere ulteriori informazioni sulla teoria e sui processi di "
 "InstantSend :ref:`qui <instantsend>`."
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:294
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:309
 msgid "InstantSend Transactions"
 msgstr "Transazioni InstantSend"
 
-#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:296
+#: ../../docs/user/wallets/dashcore/coinjoin-instantsend.rst:311
 msgid ""
 "Since Dash 0.14, all user-facing interface options to create an InstantSend "
 "transaction have been removed, because all transactions are effectively "

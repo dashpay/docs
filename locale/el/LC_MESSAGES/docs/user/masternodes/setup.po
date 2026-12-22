@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:56+0000\n"
 "Language-Team: Greek (https://app.transifex.com/dash/teams/37570/el/)\n"
 "MIME-Version: 1.0\n"
@@ -141,11 +141,19 @@ msgid ""
 ":ref:`Electrum - Advanced Functions page <electrum-masternodes>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:78
+#: ../../docs/user/masternodes/setup.rst:79
+msgid ""
+"If you plan to register your masternode with the :ref:`Dash Core "
+"registration wizard <dashcore-mn-wizard>`, you do not need to send the "
+"collateral in advance. The wizard can send the collateral from your wallet "
+"to a new address and register the masternode in a single transaction."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:85
 msgid "Option 1: Sending from a hardware wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:80
+#: ../../docs/user/masternodes/setup.rst:87
 msgid ""
 "Set up your Trezor using the Trezor wallet at https://wallet.trezor.io/ and "
 "send a test transaction to verify that it is working properly. For help on "
@@ -160,12 +168,12 @@ msgid ""
 "arrives, usually within a few minutes."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:94
+#: ../../docs/user/masternodes/setup.rst:101
 msgid ""
 "Wallet Receive tab showing successfully received collateral of 1000 DASH"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:97
+#: ../../docs/user/masternodes/setup.rst:104
 msgid ""
 "Once the transaction appears, click the QR code on the right to view the "
 "transaction on the blockchain. Keep this window open as we complete the "
@@ -173,12 +181,12 @@ msgid ""
 "exist, as shown in the following screenshot."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:105
-#: ../../docs/user/masternodes/setup.rst:203
+#: ../../docs/user/masternodes/setup.rst:112
+#: ../../docs/user/masternodes/setup.rst:210
 msgid "Blockchain explorer showing 15 confirmations for collateral transfer"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:108
+#: ../../docs/user/masternodes/setup.rst:115
 msgid ""
 "While we are waiting for 15 confirmations, download the latest version of "
 "the Dash Masternode Tool (DMT) from the GitHub releases page `here "
@@ -186,11 +194,11 @@ msgid ""
 " run the file. The following window appears."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:116
+#: ../../docs/user/masternodes/setup.rst:123
 msgid "Dash Masternode Tool startup screen"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:118
+#: ../../docs/user/masternodes/setup.rst:125
 msgid ""
 "Click the third button from the left **Check Dash Network Connection** in "
 "the top left corner of the main window to verify that the connection is "
@@ -199,39 +207,39 @@ msgid ""
 "working."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:130
+#: ../../docs/user/masternodes/setup.rst:137
 msgid "Dash Masternode Tool successful connection confirmations"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:132
+#: ../../docs/user/masternodes/setup.rst:139
 msgid ""
 "We will now use DMT to enter some basic information about the masternode and"
 " extract the transaction ID. Carry out the following sequence of steps as "
 "shown in this screenshot:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:139
+#: ../../docs/user/masternodes/setup.rst:146
 msgid "Dash Masternode Tool configuration steps"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:141
+#: ../../docs/user/masternodes/setup.rst:148
 msgid "Click the **New** button."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:142
+#: ../../docs/user/masternodes/setup.rst:149
 msgid ""
 "Enter a name for your masternode. The host name you specified for your VPS "
 "above is a good choice."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:144
+#: ../../docs/user/masternodes/setup.rst:151
 msgid ""
 "Enter the IP address of your masternode. This was given to you by the VPS "
 "provider when you set up the server. Then enter the TCP port number. This "
 "should be 9999."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:147
+#: ../../docs/user/masternodes/setup.rst:154
 msgid ""
 "Click **Locate collateral** to view unused collateral funding transactions "
 "available on the connected hardware wallet. Select the address to which you "
@@ -239,37 +247,37 @@ msgid ""
 "**Collateral TX hash** and **index** fields should be filled automatically."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:156
+#: ../../docs/user/masternodes/setup.rst:163
 msgid "Dash Masternode Tool with masternode configuration"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:158
+#: ../../docs/user/masternodes/setup.rst:165
 msgid ""
 "Leave DMT open and continue with the next step: :ref:`installing Dash Core "
 "on your VPS <masternode-setup-install-dashcore>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:162
+#: ../../docs/user/masternodes/setup.rst:169
 msgid "Option 2: Sending from Dash Core wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:164
+#: ../../docs/user/masternodes/setup.rst:171
 msgid ""
 "Open Dash Core wallet and wait for it to synchronize with the network. It "
 "should look like this when ready:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:170
+#: ../../docs/user/masternodes/setup.rst:177
 msgid "Fully synchronized Dash Core wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:172
+#: ../../docs/user/masternodes/setup.rst:179
 msgid ""
 "Click **Window > Console** to open the console. Type the following command "
 "into the console to generate a new Dash address for the collateral::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:179
+#: ../../docs/user/masternodes/setup.rst:186
 msgid ""
 "Take note of the collateral address, since we will need it later.  The next "
 "step is to secure your wallet (if you have not already done so). First, "
@@ -283,7 +291,7 @@ msgid ""
 " more details on these steps, see :ref:`here <dashcore-backup>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:191
+#: ../../docs/user/masternodes/setup.rst:198
 msgid ""
 "Now send exactly 1000 DASH in a single transaction to the new address you "
 "generated in the previous step. This may be sent from another wallet, or "
@@ -295,39 +303,39 @@ msgid ""
 "masternode operator key."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:210
+#: ../../docs/user/masternodes/setup.rst:217
 msgid "Install Dash Core"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:212
+#: ../../docs/user/masternodes/setup.rst:219
 msgid ""
 "Dash Core is the software behind both the Dash Core GUI wallet and Dash "
 "masternodes. If not displaying a GUI, it runs as a daemon on your VPS "
 "(dashd), controlled by a simple command interface (dash-cli)."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:216
+#: ../../docs/user/masternodes/setup.rst:223
 msgid ""
 "Open PuTTY or a console again and connect using the username and password "
 "you just created for your new, non-root user. The following options are "
 "available for installing a Dash masternode:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:220
+#: ../../docs/user/masternodes/setup.rst:227
 msgid "Manual installation (this guide)"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:221
+#: ../../docs/user/masternodes/setup.rst:228
 msgid ""
 "`xkcd's installation guide <https://www.dash.org/forum/threads/system-wide-"
 "masternode-setup-with-systemd-auto-re-start-rfc.39460/>`__"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:224
+#: ../../docs/user/masternodes/setup.rst:231
 msgid "Manual installation"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:226
+#: ../../docs/user/masternodes/setup.rst:233
 msgid ""
 "To manually download and install the components of your Dash masternode, "
 "visit the `GitHub releases page "
@@ -337,31 +345,31 @@ msgid ""
 " Dash Core by right clicking or pressing **Ctrl + V**::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:236
+#: ../../docs/user/masternodes/setup.rst:243
 msgid ""
 "Verify the authenticity of your download by checking its detached signature "
 "against the public key published by the Dash Core development team. All "
 "releases of Dash since 0.16.0 are signed using GPG with the following key:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:241
+#: ../../docs/user/masternodes/setup.rst:248
 msgid ""
 "Pasta (pasta) with the key ``5252 7BED ABE8 7984``, `verifiable on Keybase "
 "<https://keybase.io/pasta>`__ (`download "
 "<https://keybase.io/pasta/pgp_keys.asc>`__)"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:250
+#: ../../docs/user/masternodes/setup.rst:257
 msgid ""
 "Create a working directory for Dash, extract the compressed archive and copy"
 " the necessary files to the directory::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:258
+#: ../../docs/user/masternodes/setup.rst:265
 msgid "Create a configuration file using the following command::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:262
+#: ../../docs/user/masternodes/setup.rst:269
 msgid ""
 "An editor window will appear. We now need to create a configuration file "
 "specifying several variables. Copy and paste the following text to get "
@@ -369,60 +377,100 @@ msgid ""
 "follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:280
+#: ../../docs/user/masternodes/setup.rst:287
 msgid "Replace the fields marked with ``XXXXXXX`` as follows:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:282
+#: ../../docs/user/masternodes/setup.rst:289
 msgid ""
 "``rpcuser``: enter any string of numbers or letters, no special characters "
 "allowed"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:284
+#: ../../docs/user/masternodes/setup.rst:291
 msgid ""
 "``rpcpassword``: enter any string of numbers or letters, no special "
 "characters allowed"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:286
+#: ../../docs/user/masternodes/setup.rst:293
 msgid "``externalip``: this is the IP address of your VPS"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:288
+#: ../../docs/user/masternodes/setup.rst:295
+msgid "Leave the ``masternodeblsprivkey`` field commented out for now."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:299
 msgid ""
-"Leave the ``masternodeblsprivkey`` field commented out for now. The result "
-"should look something like this:"
+"Once you add the ``masternodeblsprivkey`` setting, Dash Core runs in "
+"masternode mode and refuses to start unless its settings meet the masternode"
+" requirements. The default values meet these requirements. If you set any of"
+" the following options in ``dash.conf``, make sure they match:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:294
-msgid "Entering key data in dash.conf on the masternode"
+#: ../../docs/user/masternodes/setup.rst:304
+msgid "``txindex=1``, ``peerbloomfilters=1`` and ``listen=1``"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:296
+#: ../../docs/user/masternodes/setup.rst:305
+msgid "``prune=0``"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:306
+msgid "``maxconnections`` set to at least 125"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:307
+msgid "``disablegovernance`` not set"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:308
+msgid "``blocksonly=0``, so the masternode relays transactions"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:309
+msgid ""
+"``peerblockfilters=1`` and ``blockfilterindex`` enabled, so the masternode "
+"serves compact block filters. Masternode mode enables both unless you set "
+"them."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:312
+msgid "``maxuploadtarget=0``, so uploads are not limited"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:313
+msgid ""
+"No transaction relay or mempool limit stricter than the default, such as a "
+"smaller ``maxmempool``, a shorter ``mempoolexpiry`` or a higher "
+"``minrelaytxfee``"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:317
 msgid ""
 "Press **Ctrl + X** to close the editor and **Y** and **Enter** save the "
 "file. You can now start running Dash on the masternode to begin "
 "synchronization with the blockchain::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:302
+#: ../../docs/user/masternodes/setup.rst:323
 msgid "You will see a message reading **Dash Core server starting**."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:304
+#: ../../docs/user/masternodes/setup.rst:325
 msgid ""
 "Add dashd to crontab to make sure it runs every minute to check on your "
 "masternode::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:309
+#: ../../docs/user/masternodes/setup.rst:330
 msgid ""
 "Choose nano as your editor and enter the following line at the end of the "
 "file::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:314
+#: ../../docs/user/masternodes/setup.rst:335
 msgid ""
 "Press enter to make sure there is a blank line at the end of the file, then "
 "press **Ctrl + X** to close the editor and **Y** and **Enter** save the "
@@ -431,55 +479,55 @@ msgid ""
 "masternode. You can use the following commands to monitor progress::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:323
+#: ../../docs/user/masternodes/setup.rst:344
 msgid ""
 "When synchronisation is complete, you should see the following response::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:336
+#: ../../docs/user/masternodes/setup.rst:357
 msgid ""
 "Continue with the next step to construct the ProTx transaction required to "
 "enable your masternode."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:343
+#: ../../docs/user/masternodes/setup.rst:364
 msgid "Register your masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:345
+#: ../../docs/user/masternodes/setup.rst:366
 msgid ""
 "The three keys required for the different masternode roles are described "
 "briefly under :ref:`mn-concepts` in this documentation."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:350
+#: ../../docs/user/masternodes/setup.rst:371
 msgid "Option 1: Registering from a hardware wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:352
+#: ../../docs/user/masternodes/setup.rst:373
 msgid ""
 "Go back to DMT and ensure that all fields from the previous step are still "
 "filled out correctly.  Click **Generate new** for the three private keys "
 "required for a masternode:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:356
+#: ../../docs/user/masternodes/setup.rst:377
 msgid "Owner private key"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:357
+#: ../../docs/user/masternodes/setup.rst:378
 msgid "Operator private key"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:358
+#: ../../docs/user/masternodes/setup.rst:379
 msgid "Voting private key"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:363
+#: ../../docs/user/masternodes/setup.rst:384
 msgid "Dash Masternode Tool ready to register a new masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:365
+#: ../../docs/user/masternodes/setup.rst:386
 msgid ""
 "Then click **Register masternode**. Optionally specify a different **Payout "
 "address** and/or **Operator reward**, then click **Continue**. Select "
@@ -489,11 +537,11 @@ msgid ""
 "node.) and confirm the following two messages:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:377
+#: ../../docs/user/masternodes/setup.rst:398
 msgid "Dash Masternode Tool confirmation dialogs to register a masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:379
+#: ../../docs/user/masternodes/setup.rst:400
 msgid ""
 "The BLS private key must be entered in the ``dash.conf`` file on the "
 "masternode. This allows the masternode to watch the blockchain for relevant "
@@ -503,75 +551,425 @@ msgid ""
 "as follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:388
+#: ../../docs/user/masternodes/setup.rst:409
 msgid ""
 "The editor appears with the existing masternode configuration. Add or "
 "uncomment this lines in the file, replacing the key with your BLS private "
 "key generated above::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:394
-#: ../../docs/user/masternodes/setup.rst:491
+#: ../../docs/user/masternodes/setup.rst:415
+#: ../../docs/user/masternodes/setup.rst:765
 msgid ""
 "Press enter to make sure there is a blank line at the end of the file, then "
 "press **Ctrl + X** to close the editor and **Y** and **Enter** save the "
 "file. Note that providing a ``masternodeblsprivkey`` enables masternode "
-"mode, which will automatically force the ``txindex=1``, "
-"``peerbloomfilters=1``, and ``prune=0`` settings necessary to provide "
-"masternode service. We now need to restart the masternode for this change to"
-" take effect. Enter the following commands, waiting a few seconds in between"
-" to give Dash Core time to shut down::"
+"mode, and Dash Core refuses to start unless its settings meet the "
+":ref:`masternode requirements <masternode-config-requirements>`. We now need"
+" to restart the masternode for this change to take effect. Enter the "
+"following commands, waiting a few seconds in between to give Dash Core time "
+"to shut down::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:407
+#: ../../docs/user/masternodes/setup.rst:428
 msgid ""
 "At this point you can monitor your masternode by entering "
 "``~/.dashcore/dash-cli masternode status`` or using the **Get status** "
 "function in DMT. The final result should appear as follows:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:414
+#: ../../docs/user/masternodes/setup.rst:435
 msgid ""
 "dash-cli masternode status output showing successfully registered masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:416
-#: ../../docs/user/masternodes/setup.rst:677
+#: ../../docs/user/masternodes/setup.rst:437
+#: ../../docs/user/masternodes/setup.rst:956
 msgid ""
 "At this point you can safely log out of your server by typing ``exit``. "
 "Congratulations! Your masternode is now running."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:423
-msgid "Option 2: Registering from Dash Core wallet"
+#: ../../docs/user/masternodes/setup.rst:444
+msgid "Option 2: Registering with the Dash Core wizard"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:426
+#: ../../docs/user/masternodes/setup.rst:446
+msgid ""
+"Starting with Dash Core v24.0.0, you can register a masternode or evonode "
+"directly from the **Masternodes** tab of the Dash Core wallet using the "
+"**Register Masternode…** wizard. The wizard can fund the collateral, "
+"generate the operator key and submit the provider registration transaction "
+"(ProRegTx) for you, without any console commands."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:453
+msgid "Before you start"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:455
+msgid "Open Dash Core wallet and wait for it to synchronize with the network."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:456
+msgid ""
+"If the **Masternodes** tab is not visible, enable it by selecting **Settings"
+" > Options**, opening the **Display** tab and checking **Show Masternodes "
+"Tab**."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:458
+msgid ""
+"The wallet must hold private keys. The **Register Masternode…** button is "
+"disabled for watch-only wallets and for wallets that use an external signer."
+" Hover over the button to see the reason if it is disabled."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:461
+msgid ""
+"Make sure the wallet holds enough funds. If the wizard sends the collateral,"
+" a single address in your wallet must hold the full collateral amount (1000 "
+"DASH for a masternode, 4000 DASH for an evonode) plus the transaction fee. "
+"Otherwise, you only need a small balance to pay the transaction fee."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:465
+msgid ""
+"If your wallet is encrypted, you will be asked to unlock it when the "
+"registration is prepared and sent."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:468
+msgid ""
+"To start the wizard, open the **Masternodes** tab and click **Register "
+"Masternode…**. The wizard shows your progress at the top of each page. Click"
+" **Next** to continue or **Back** to return to an earlier page."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:475
+msgid "Masternodes tab showing the Register Masternode… button"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:478
+msgid "Masternode type"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:480
+msgid ""
+"Select **Masternode** to register a regular masternode or **EvoNode** to "
+"register an evonode. Evonodes also host Dash Platform and require additional"
+" information later in the wizard. See the :ref:`evonode setup guide "
+"<evonode-setup>` for details on preparing an evonode server."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:488
+msgid "Masternode type page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:491
+msgid "Collateral"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:493
+msgid "Select how the collateral will be provided:"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:495
+msgid ""
+"**Send collateral from this wallet to a new address**: A single transaction "
+"sends the collateral to a new address in this wallet and registers the "
+"masternode. A new address is filled in automatically. Click **Use new "
+"address** to generate another one."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:499
+msgid ""
+"**Use an existing collateral output of this wallet**: Select an output from "
+"the list. Only unspent P2PKH outputs of exactly the collateral amount that "
+"have at least one confirmation, are not locked and are not already used by "
+"another masternode are shown. If your collateral output is locked in Coin "
+"Control, unlock it first."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:504
+msgid ""
+"**Reference an external collateral (e.g. hardware wallet)**: Enter the "
+"**Transaction ID** and **Output index** of the collateral transaction held "
+"outside this wallet. You will be asked to sign a message with the collateral"
+" key before the registration is submitted."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:512
+msgid "Collateral page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:515
+msgid "Service addresses"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:517
+msgid ""
+"Enter the public IP address and port of your masternode server, for example "
+"``45.76.230.239:9999``. Separate multiple addresses with commas or spaces. "
+"Multiple addresses can only be registered after the v24 hard fork activates,"
+" and the first address must be an IPv4 address. This field may be left "
+"empty, but the masternode then stays inactive until you send an :ref:`Update"
+" Service <dashcore-mn-maintenance>` transaction with an address."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:527
+msgid "Service addresses page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:530
+msgid "Keys"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:532
+msgid ""
+"**Owner address**: Controls the masternode and signs registrar updates. A "
+"new address from this wallet is filled in automatically. You can also enter "
+"an address controlled by the owner."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:535
+msgid ""
+"**Voting address**: Used to vote on governance proposals. Leave it empty to "
+"vote with the owner key, click **Use new address** to keep a separate voting"
+" key in this wallet, or enter the address of your :ref:`voting delegate "
+"<delegating-votes>`."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:539
+msgid ""
+"**Operator key**: Select **Generate a new operator key** to create a new BLS"
+" key pair, or **Use an existing operator public key** if your hosting "
+"provider gave you their BLS public key. A generated secret key is shown "
+"later and must be confirmed before registering."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:544
+msgid ""
+"The owner and voting addresses must be different from the collateral "
+"address."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:549
+msgid "Keys page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:552
+msgid "Payout"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:554
+msgid ""
+"Enter the **Payout address** that will receive the owner's masternode "
+"rewards. A new address is filled in automatically. The payout address must "
+"be different from the owner, voting and collateral addresses. Optionally set"
+" an **Operator reward** percentage if you have an agreement with a hosting "
+"provider. Leave it at 0 otherwise, since the operator will permanently "
+"receive this share of all rewards of the masternode. The operator specifies "
+"their own payout address in a separate :ref:`Update Service <dip3-update-"
+"service>` transaction."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:565
+msgid "Payout page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:568
+msgid "Platform services (evonodes only)"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:570
+msgid ""
+"If you selected **EvoNode**, enter the **Platform node ID** (40 hexadecimal "
+"characters), which is derived from the Platform P2P key. See :ref:`evonode-"
+"generate-platform-node-id` for instructions on generating it. Then enter the"
+" **Platform P2P** and **Platform HTTPS API** addresses in the ``ADDR:PORT`` "
+"format. Before the v24 hard fork activates, only the **Platform P2P port** "
+"and **Platform HTTPS port** can be registered instead."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:580
+msgid ""
+"Platform services page of the Register Masternode wizard before v24 "
+"activation"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:583
+msgid "Fee source"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:585
+msgid ""
+"Select the wallet address that pays the transaction fee. If the wizard is "
+"sending the collateral, the selected address also funds the collateral and "
+"change returns to this address. The exact fee is calculated from your wallet"
+" settings when you register."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:593
+msgid "Fee source page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:596
+msgid "Review"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:598
+msgid ""
+"Check the summary of all values carefully. If anything is wrong, click "
+"**Back** to correct it. Then click **Continue** (if you generated a new "
+"operator key), **Register**, or **Prepare** (if you referenced an external "
+"collateral)."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:605
+msgid "Review page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:608
+msgid "Save operator key"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:610
+msgid ""
+"If you generated a new operator key, the wizard now shows the **Operator "
+"secret key** and the line to add to the ``dash.conf`` file on your "
+"masternode server. Click **Copy** and store the line somewhere safe. **This "
+"key is not stored in the wallet and cannot be recovered.** Type the last 4 "
+"characters of the secret key to confirm you saved it, then click "
+"**Register** (or **Prepare** for an external collateral)."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:620
+msgid "Save operator key page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:623
+msgid "Prove collateral ownership (external collateral only)"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:625
+msgid ""
+"If you referenced an external collateral, the wizard prepares the "
+"registration and shows the collateral address and a message. Click **Copy "
+"message** and sign the message with the private key of the collateral "
+"address, for example with your hardware wallet's sign-message feature. Paste"
+" the base64 signature into the **Signature** field and click **Submit**."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:631
+msgid ""
+"The registration cannot be changed at this point, so the **Back** button is "
+"not available. If you click **Cancel**, the prepared registration is "
+"discarded."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:637
+msgid "Prove collateral ownership page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:639
+msgid ""
+"After you click **Register** (or **Submit** for an external collateral), a "
+"**Confirm masternode registration** dialog summarizes the transaction. Click"
+" **Send** to broadcast it, then unlock the wallet if prompted."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:646
+msgid "Confirm masternode registration dialog"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:649
+msgid "Masternode registered"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:651
+msgid ""
+"The final page shows the **Provider transaction hash** (proTxHash) that "
+"identifies your masternode, along with a list of next steps. The transaction"
+" appears in the **Transactions** tab as **Masternode Registration**. Click "
+"**Finish** to close the wizard."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:659
+msgid "Masternode registered page of the Register Masternode wizard"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:664
+msgid "Configure the masternode server"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:666
+msgid ""
+"If you used an operator public key provided by your hosting service, they "
+"configure the server for you. If you generated a new operator key, the "
+"operator secret key must now be entered on your masternode server."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:670
+msgid ""
+"For a regular masternode, log in to your masternode using ``ssh`` or PuTTY "
+"and edit the configuration file as follows::"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:675
+msgid ""
+"Add the ``masternodeblsprivkey=`` line you saved in the wizard, then save "
+"the file and restart Dash Core::"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:682
+msgid ""
+"Make sure every registered service address and port is reachable from the "
+"internet. The masternode becomes active once the registration is confirmed "
+"on the network. You can monitor it by entering ``~/.dashcore/dash-cli "
+"masternode status``."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:687
+msgid ""
+"For an evonode, run ``dashmate setup`` on your server as described in "
+":ref:`Complete server configuration <evonode-complete-server-config>`. "
+"Select **Yes** when asked whether the masternode is already registered, and "
+"enter the operator secret key from the wizard as the BLS private key along "
+"with your Platform node key. The Platform node key must match the Platform "
+"node ID you registered."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:697
+msgid "Option 3: Registering from Dash Core console"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:700
 msgid "Identify the funding transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:428
+#: ../../docs/user/masternodes/setup.rst:702
 msgid ""
 "If you used an address in Dash Core wallet for your collateral transaction, "
 "you now need to find the txid of the transaction. Click **Window > Console**"
 " and enter the following command::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:434
+#: ../../docs/user/masternodes/setup.rst:708
 msgid "This should return a string of characters similar to the following::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:440
+#: ../../docs/user/masternodes/setup.rst:714
 msgid ""
 "The first long string is your ``collateralHash``, while the last number is "
 "the ``collateralIndex``."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:447
+#: ../../docs/user/masternodes/setup.rst:721
 msgid "Generate a BLS key pair"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:449
+#: ../../docs/user/masternodes/setup.rst:723
 msgid ""
 "A public/private BLS key pair is required to operate a masternode. The "
 "private key is specified on the masternode itself, and allows it to be "
@@ -579,27 +977,27 @@ msgid ""
 "transaction with the corresponding public key has been created."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:455
+#: ../../docs/user/masternodes/setup.rst:729
 msgid ""
 "If you are using a hosting service, they may provide you with their public "
 "key, and you can skip this step. If you are hosting your own masternode or "
 "have agreed to provide your host with the BLS private key, generate a BLS "
-"public/private keypair in Dash Core by clicking **Tools > Console** and "
+"public/private keypair in Dash Core by clicking **Window > Console** and "
 "entering the following command::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:469
+#: ../../docs/user/masternodes/setup.rst:743
 msgid ""
 "**These keys are NOT stored by the wallet and must be kept secure, similar "
 "to the value provided in the past by the** ``masternode genkey`` "
 "**command.**"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:474
+#: ../../docs/user/masternodes/setup.rst:748
 msgid "Add the private key to your masternode configuration"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:476
+#: ../../docs/user/masternodes/setup.rst:750
 msgid ""
 "The public key will be used in following steps. The private key must be "
 "entered in the ``dash.conf`` file on the masternode. This allows the "
@@ -609,38 +1007,38 @@ msgid ""
 "``ssh`` or PuTTY and edit the configuration file as follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:485
+#: ../../docs/user/masternodes/setup.rst:759
 msgid ""
 "The editor appears with the existing masternode configuration. Add or "
 "uncomment this line in the file, replacing the key with your BLS private key"
 " generated above::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:504
+#: ../../docs/user/masternodes/setup.rst:778
 msgid ""
 "We will now prepare the transaction used to register the masternode on the "
 "network."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:508
+#: ../../docs/user/masternodes/setup.rst:782
 msgid "Prepare a ProRegTx transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:510
+#: ../../docs/user/masternodes/setup.rst:784
 msgid ""
 "A pair of BLS keys for the operator were already generated above, and the "
 "private key was entered on the masternode. The public key is used in this "
 "transaction as the ``operatorPubKey``."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:514
+#: ../../docs/user/masternodes/setup.rst:788
 msgid ""
 "First, we need to get a new, unused address from the wallet to serve as the "
 "**owner key address** (``ownerKeyAddr``). This is not the same as the "
 "collateral address holding 1000 Dash. Generate a new address as follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:523
+#: ../../docs/user/masternodes/setup.rst:797
 msgid ""
 "This address can also be used as the **voting key address** "
 "(``votingKeyAddr``). Alternatively, you can specify an address provided to "
@@ -648,27 +1046,27 @@ msgid ""
 "address as follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:532
+#: ../../docs/user/masternodes/setup.rst:806
 msgid ""
 "Then either generate or choose an existing address to receive the **owner's "
 "masternode payouts** (``payoutAddress``). It is also possible to use an "
 "address external to the wallet::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:540
+#: ../../docs/user/masternodes/setup.rst:814
 msgid ""
 "You can also optionally generate and fund another address as the "
 "**transaction fee source** (``feeSourceAddress``). If you selected an "
 "external payout address, you must specify a fee source address."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:544
+#: ../../docs/user/masternodes/setup.rst:818
 msgid ""
 "Either the payout address or fee source address must have enough balance to "
 "pay the transaction fee, or the ``register_prepare`` transaction will fail."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:548
+#: ../../docs/user/masternodes/setup.rst:822
 msgid ""
 "The private keys to the owner and fee source addresses must exist in the "
 "wallet submitting the transaction to the network. If your wallet is "
@@ -676,13 +1074,13 @@ msgid ""
 "commands. Unlock your wallet for 5 minutes::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:555
+#: ../../docs/user/masternodes/setup.rst:829
 msgid ""
 "We will now prepare an unsigned ProRegTx special transaction using the "
 "``protx register_prepare`` command. This command has the following syntax::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:563
+#: ../../docs/user/masternodes/setup.rst:837
 msgid ""
 "Previously, ``protx register_prepare_legacy`` could be used to register a "
 "masternode with a legacy scheme BLS key. The legacy commands were deprecated"
@@ -691,71 +1089,68 @@ msgid ""
 "BLS key pair <bls-generation>` instructions."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:568
+#: ../../docs/user/masternodes/setup.rst:842
 msgid ""
 "Open a text editor such as notepad to prepare this command. Replace each "
 "argument to the command as follows:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:573
-msgid ""
-"As of Dash Core v23.0, the ``coreP2PAddrs`` field accepts backwards-"
-"compatible input."
-msgstr ""
-
-#: ../../docs/user/masternodes/setup.rst:575
+#: ../../docs/user/masternodes/setup.rst:845
 msgid ""
 "``collateralHash``: The txid of the 1000 Dash collateral funding transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:576
+#: ../../docs/user/masternodes/setup.rst:846
 msgid ""
 "``collateralIndex``: The output index of the 1000 Dash funding transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:577
+#: ../../docs/user/masternodes/setup.rst:847
 msgid ""
 "``coreP2PAddrs``: Array of masternode address(es), in the format "
-"``x.x.x.x:yyyy``"
+"``x.x.x.x:yyyy``. A single address string is also accepted. The first "
+"address must be an IPv4 address using port 9999. Private (RFC 1918) "
+"addresses are rejected. Enter ``\"\"`` to register without an address and "
+"set it later with a :ref:`ProUpServTx <dip3-update-service>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:578
+#: ../../docs/user/masternodes/setup.rst:851
 msgid ""
 "``ownerKeyAddr``: The new Dash address generated above for the owner/voting "
 "address"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:579
+#: ../../docs/user/masternodes/setup.rst:852
 msgid ""
 "``operatorPubKey``: The BLS public key generated above (or provided by your "
 "hosting service)"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:580
+#: ../../docs/user/masternodes/setup.rst:853
 msgid ""
 "``votingKeyAddr``: The new Dash address generated above, or the address of a"
 " delegate, used for proposal voting"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:582
+#: ../../docs/user/masternodes/setup.rst:855
 msgid ""
 "``operatorReward``: The percentage of the block reward allocated to the "
 "operator as payment"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:583
+#: ../../docs/user/masternodes/setup.rst:856
 msgid ""
 "``payoutAddress``: A new or existing Dash address to receive the owner's "
 "masternode rewards"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:584
+#: ../../docs/user/masternodes/setup.rst:857
 msgid ""
 "``feeSourceAddress``: An (optional) address used to fund ProTx fee. "
 "``payoutAddress`` will be used if not specified."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:587
+#: ../../docs/user/masternodes/setup.rst:860
 msgid ""
 "Note that the operator is responsible for :ref:`specifying their own reward "
 "<dip3-update-service>` address in a separate ``update_service`` transaction "
@@ -763,28 +1158,28 @@ msgid ""
 "collateral does not specify the operator's payout address."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:593
+#: ../../docs/user/masternodes/setup.rst:866
 msgid "Example (remove line breaks if copying)::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:606
-#: ../../docs/user/masternodes/setup.rst:635
-#: ../../docs/user/masternodes/setup.rst:662
+#: ../../docs/user/masternodes/setup.rst:885
+#: ../../docs/user/masternodes/setup.rst:914
+#: ../../docs/user/masternodes/setup.rst:941
 msgid "Output::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:614
+#: ../../docs/user/masternodes/setup.rst:893
 msgid ""
 "Next we will use the ``collateralAddress`` and ``signMessage`` fields to "
 "sign the transaction, and the output of the ``tx`` field to submit the "
 "transaction."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:619
+#: ../../docs/user/masternodes/setup.rst:898
 msgid "Sign the ProRegTx transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:621
+#: ../../docs/user/masternodes/setup.rst:900
 msgid ""
 "We will now sign the content of the ``signMessage`` field using the private "
 "key for the collateral address as specified in ``collateralAddress``. Note "
@@ -795,16 +1190,16 @@ msgid ""
 " the following syntax::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:631
-#: ../../docs/user/masternodes/setup.rst:658
+#: ../../docs/user/masternodes/setup.rst:910
+#: ../../docs/user/masternodes/setup.rst:937
 msgid "Example::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:641
+#: ../../docs/user/masternodes/setup.rst:920
 msgid "Submit the signed message"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:643
+#: ../../docs/user/masternodes/setup.rst:922
 msgid ""
 "We will now submit the ProRegTx special transaction to the blockchain to "
 "register the masternode. This command must be sent from a Dash Core wallet "
@@ -813,23 +1208,23 @@ msgid ""
 "following syntax::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:651
+#: ../../docs/user/masternodes/setup.rst:930
 msgid "Where:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:653
+#: ../../docs/user/masternodes/setup.rst:932
 msgid ""
 "``tx``: The serialized transaction previously returned in the ``tx`` output "
 "field from the ``protx register_prepare`` command"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:655
+#: ../../docs/user/masternodes/setup.rst:934
 msgid ""
 "``sig``: The message signed with the collateral key from the ``signmessage``"
 " command"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:666
+#: ../../docs/user/masternodes/setup.rst:945
 msgid ""
 "Your masternode is now registered and will appear on the Deterministic "
 "Masternode List after the transaction is mined to a block. You can view this"
@@ -839,18 +1234,18 @@ msgid ""
 "masternode."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:673
+#: ../../docs/user/masternodes/setup.rst:952
 msgid ""
 "At this point you can go back to your terminal window and monitor your "
 "masternode by entering ``~/.dashcore/dash-cli masternode status`` or using "
 "the **Get status** function in DMT."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:683
-msgid "Option 3: Registering from Dash Electrum wallet"
+#: ../../docs/user/masternodes/setup.rst:962
+msgid "Option 4: Registering from Dash Electrum wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:685
+#: ../../docs/user/masternodes/setup.rst:964
 msgid ""
 "Dash Electrum supports registering and managing masternodes. Details can be "
 "found on the :ref:`Electrum - Advanced Functions page <electrum-"
@@ -859,11 +1254,208 @@ msgid ""
 "wallet for increased security flexibility."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup.rst:692
+#: ../../docs/user/masternodes/setup.rst:971
 msgid ""
 "Always exercise caution when using multisig accounts and verify that each "
 "mnemonic is backed up appropriately. See `this page "
 "<https://github.com/dashpay/docs/blob/master/wallets/electrum/dip3_p2sh_howto.md>`_"
 " for the Dash Electrum documentation demonstrating how to configure a "
 "masternode using a multisig collateral."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:981
+msgid "Register a shared masternode"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:983
+msgid ""
+"Starting with Dash Core v24.0.0, between two and eight participants can fund"
+" the collateral of one regular masternode together using the **Shared "
+"Masternode…** wizard on the **Masternodes** tab. Each participant "
+"contributes at least 100 DASH, and the contributions must add up to exactly "
+"1000 DASH. The owner reward is split between the participants in proportion "
+"to their contributions, after any operator reward has been paid."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:992
+msgid ""
+"Shared masternodes require the v24 hard fork. The **Shared Masternode…** "
+"button is disabled until the hard fork is active on the network. Evonodes "
+"cannot use shared collateral yet."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:996
+msgid ""
+"One person acts as the **coordinator** and enters the participants, "
+"masternode settings and exit terms. Everyone else is a **participant** who "
+"pastes the messages they receive and copies back a reply. Messages can be "
+"exchanged using any channel, either as text copied to the clipboard or as "
+"files saved with **Save…** and opened with **Open File…**. Nothing reaches "
+"the network until the coordinator broadcasts the final registration. Every "
+"message shows a short code so the coordinator and participants can confirm "
+"they hold the same message. Replies are accepted in any order, and either "
+"role can save a session and reopen it later from the **Shared Masternode…** "
+"landing page."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1006
+msgid "The registration is completed in three rounds:"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1008
+msgid ""
+"**Invitation**: The coordinator sends one invitation to every participant. "
+"Each participant reserves their coins and replies with their details."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1010
+msgid ""
+"**Locked terms**: The coordinator locks the terms and sends them to every "
+"participant. Each participant reviews the terms and replies with their "
+"approval."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1013
+msgid ""
+"**Signing request**: The coordinator sends a signing request. Each "
+"participant replies with their signed contribution, and the coordinator "
+"broadcasts the registration."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1018
+msgid "Coordinator steps"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1020
+msgid ""
+"Open the **Masternodes** tab, click **Shared Masternode…** and then click "
+"**Start a Shared Masternode**."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1022
+msgid ""
+"On the **Participants** page, enter a name and amount for each participant "
+"(two rows are provided; click **Add Participant** for more, up to eight), "
+"and select your own row in the **Me** column."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1025
+msgid ""
+"On the **Masternode settings** page, enter the **Service addresses**, the "
+"**Operator key**, the name of the participant who runs the node in **Node "
+"run by**, the **Voting address** and an optional **Operator reward**. These "
+"settings apply to the whole masternode."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1029
+msgid ""
+"On the **Exit terms** page, select the **Early period** and the **Early-exit"
+" penalty**. Anyone can dissolve the masternode on their own at any time, and"
+" everyone gets their principal back. During the early period, whoever "
+"dissolves alone pays the penalty out of their own share and it is split "
+"among the others. If everyone agrees, dissolving is free at any time. The "
+"penalty must be less than the smallest share."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1035
+msgid ""
+"On the **Your contribution** page, enter your **Owner address**, **Refund "
+"address** and optional **Reward address**, then click **Reserve Coins**. The"
+" refund address receives your principal when the masternode is dissolved and"
+" cannot be changed later."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1039
+msgid ""
+"If you generated a new operator key, save it on the **Save operator key** "
+"page and confirm it by typing its last 4 characters."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1041
+msgid ""
+"On the **Invite participants** page, click **Copy Invitation** or **Save "
+"Invitation…** and send the invitation to every participant. Click **Paste** "
+"to add each reply as it arrives. When every participant has replied, click "
+"**Lock Terms**, review the terms shown, and click **Lock and Approve**. This"
+" locks the terms and approves them with your owner key."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1046
+msgid ""
+"On the **Approvals** page, click **Copy Locked Terms** and send them to "
+"every participant. Paste each approval as it arrives. When all approvals are"
+" in, Dash Core signs your coins and opens the **Signatures** page. If you "
+"released your coins in the meantime, click **Reserve and Sign** to continue."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1050
+msgid ""
+"On the **Signatures** page, click **Copy Signing Request** and send it to "
+"every participant. Paste each signed contribution as it arrives, then click "
+"**Broadcast Registration**."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1055
+msgid "Participant steps"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1057
+msgid ""
+"Open the **Masternodes** tab, click **Shared Masternode…** and click **Paste"
+" From Clipboard** or **Open File…** to open the invitation you received."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1059
+msgid ""
+"On the **Your share** page, select your row in **This is me:**, enter your "
+"**Owner address**, **Refund address** and optional **Reward address**, and "
+"check the coins the wallet will use for your share. Click **Reserve Coins "
+"and Copy Details** and send the reply to the coordinator."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1063
+msgid ""
+"When you receive the locked terms, click **Paste** to open them. Check that "
+"your share has the correct amount and addresses, then click **Approve and "
+"Copy Reply** and send the reply to the coordinator."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1066
+msgid ""
+"When you receive the signing request, paste it, click **Sign and Copy "
+"Reply** and send the reply to the coordinator."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1068
+msgid "Wait for the coordinator to broadcast the registration."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1070
+msgid ""
+"If you need to withdraw before the registration is broadcast, click "
+"**Release my coins** to release the coins reserved for your share. Reserved "
+"coins are released automatically after the registration is broadcast."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1075
+msgid "After the registration"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1077
+msgid ""
+"The **Shared masternode registered** page lists what to keep safe: your "
+"share owner key, the operator secret key (if you hold it), a standby "
+"dissolution and the session record. Click **Save Final Record…** to save the"
+" session record. The masternode appears in the list on the **Masternodes** "
+"tab with the type **Shared (you hold k of n)** after one confirmation. Once "
+"the registration is confirmed, create a standby dissolution as described in "
+":ref:`shared-masternode-maintenance` and store it with your refund address "
+"backup, separately from your wallet."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup.rst:1086
+msgid ""
+"The participant who runs the node must configure the operator secret key on "
+"the masternode server as described in :ref:`Configure the masternode server "
+"<dashcore-mn-wizard-configure>`."
 msgstr ""

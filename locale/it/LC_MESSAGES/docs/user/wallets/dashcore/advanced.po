@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:57+0000\n"
 "Last-Translator: Dash Italia, 2023\n"
 "Language-Team: Italian (https://app.transifex.com/dash/teams/37570/it/)\n"
@@ -77,28 +77,22 @@ msgstr ""
 msgid ""
 "Right click on the transaction(s) you do not want to spend, then select "
 "**Lock unspent**. A small lock will appear next to the transaction. You can "
-"click the **Toggle lock state** button to invert the locked/unlocked state "
-"of all UTXOs. When you are ready to continue, click **OK**. You can now "
-"safely create transactions with your remaining funds without affecting the "
-"locked UTXOs."
+"click the **(un)lock all** button to lock all listed UTXOs. If any listed "
+"UTXOs are already locked, the button unlocks them instead. The button works "
+"in both tree mode and list mode. When you are ready to continue, click "
+"**OK**. You can now safely create transactions with your remaining funds "
+"without affecting the locked UTXOs."
 msgstr ""
-"Fai clic con il pulsante destro del mouse sulle transazioni che non desideri"
-" spendere, quindi seleziona **Blocca non spese**. Accanto alla transazione "
-"apparirà un piccolo lucchetto. Puoi fare clic sul pulsante "
-"**Attiva/disattiva stato di blocco** per invertire lo stato "
-"bloccato/sbloccato di tutti gli UTXO. Quando sei pronto per continuare, fai "
-"clic su **OK**. Ora puoi creare transazioni in sicurezza con i tuoi fondi "
-"rimanenti senza influenzare gli UTXO bloccati."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:45
+#: ../../docs/user/wallets/dashcore/advanced.rst:47
 msgid "Locking UTXOs in Dash Core wallet"
 msgstr "Blocco degli UTXO nel wallet Dash Core"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:51
+#: ../../docs/user/wallets/dashcore/advanced.rst:53
 msgid "Running Dash Testnet"
 msgstr "Esecuzione di Dash Testnet"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:53
+#: ../../docs/user/wallets/dashcore/advanced.rst:55
 msgid ""
 "It is recommended to run Dash Core on testnet for your experimentations. To "
 "start on testnet via the command line, do the following:"
@@ -106,15 +100,15 @@ msgstr ""
 "Ti consigliamo di eseguire Dash Core su testnet per le tue sperimentazioni. "
 "Per iniziare su testnet tramite la riga di comando, procedi come segue:"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:56
+#: ../../docs/user/wallets/dashcore/advanced.rst:58
 msgid "For Linux::"
 msgstr "Per Linux::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:60
+#: ../../docs/user/wallets/dashcore/advanced.rst:62
 msgid "For Mac (run from Applications/Dash-Qt.app/Contents/MacOS)::"
 msgstr "Per Mac (eseguito da Applications/Dash-Qt.app/Contents/MacOS)::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:64
+#: ../../docs/user/wallets/dashcore/advanced.rst:66
 msgid ""
 "Note: You may need to allow an app from an unknown developer before running "
 "this. Cmd+Click on the application and click **Open**."
@@ -123,11 +117,11 @@ msgstr ""
 "sconosciuto prima di eseguirla. Cmd+fai clic sull'applicazione e fai clic su"
 " **Apri**."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:67
+#: ../../docs/user/wallets/dashcore/advanced.rst:69
 msgid "Now, open Mac Terminal and run::"
 msgstr "Ora apri Mac Terminal ed esegui::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:72
+#: ../../docs/user/wallets/dashcore/advanced.rst:74
 msgid ""
 "You may top up your testnet wallet by `accessing the faucet "
 "<http://faucet.testnet.networks.dash.org/>`_."
@@ -135,43 +129,39 @@ msgstr ""
 "Puoi ricaricare il tuo wallet testnet `accedendo al faucet "
 "<http://faucet.testnet.networks.dash.org/>`_."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:77
+#: ../../docs/user/wallets/dashcore/advanced.rst:79
 msgid "HD Wallets"
 msgstr "HD Wallet"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:81
+#: ../../docs/user/wallets/dashcore/advanced.rst:83
 msgid "HD wallets are now created by default."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:83
+#: ../../docs/user/wallets/dashcore/advanced.rst:85
 msgid ""
 "Dash Core includes an implementation of BIP39/BIP44 compatible hierarchical "
 "deterministic (HD) key generation."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:89
+#: ../../docs/user/wallets/dashcore/advanced.rst:91
 msgid "Upgrade to HD"
 msgstr "Aggiorna all'HD"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:93
+#: ../../docs/user/wallets/dashcore/advanced.rst:95
 msgid ""
 "A new :ref:`backup <dashcore-backup>` must be created after upgrading to an "
 "HD wallet."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:96
+#: ../../docs/user/wallets/dashcore/advanced.rst:98
 msgid ""
-"Dash Core includes the ability upgrade a non-hierarchical deterministic (HD)"
-" wallet to an HD wallet via the ``upgradetohd`` command. The command can be "
-"run by either opening the console from **Window > Console** or issuing the "
-"following RPC command from ``dash-cli``::"
+"Dash Core includes the ability upgrade a legacy non-hierarchical "
+"deterministic (HD) wallet to an HD wallet via the ``upgradetohd`` command. "
+"The command can be run by either opening the console from **Window > "
+"Console** or issuing the following RPC command from ``dash-cli``::"
 msgstr ""
-"Dash Core include la possibilità di aggiornare un wallet deterministico non "
-"gerarchico (HD) a un wallet HD tramite il comando \"upgradetohd\". Il "
-"comando può essere eseguito aprendo la console da **Finestra > Console** o "
-"emettendo il seguente comando RPC da ``dash-cli``::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:103
+#: ../../docs/user/wallets/dashcore/advanced.rst:105
 msgid ""
 "If your wallet is already encrypted you must enter the passphrase as the "
 "third parameter to the command. If your wallet is not already encrypted, "
@@ -182,7 +172,7 @@ msgstr ""
 "specificando una passphrase del portafoglio si attiverà la crittografia del "
 "wallet."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:107
+#: ../../docs/user/wallets/dashcore/advanced.rst:109
 msgid ""
 "To see full details for the command, run the following from either the "
 "console or ``dash-cli``::"
@@ -190,33 +180,38 @@ msgstr ""
 "Per visualizzare i dettagli completi del comando, esegui quanto segue dalla "
 "console o da ``dash-cli``::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:113
+#: ../../docs/user/wallets/dashcore/advanced.rst:115
 msgid "View HD wallet information"
 msgstr "Visualizza le informazioni sul wallet HD"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:115
+#: ../../docs/user/wallets/dashcore/advanced.rst:117
 msgid ""
-"Open the console from **Window > Console** or issue the following RPC "
-"command from ``dash-cli`` to view the mnemonic seed::"
+"To view the recovery phrase (BIP39 mnemonic) of the active wallet, click "
+"**Settings > Show Recovery Phrase…**. If the wallet is encrypted, you will "
+"be asked to enter your wallet passphrase first."
 msgstr ""
-"Apri la console da **Finestra > Console** o esegui il seguente comando RPC "
-"da ``dash-cli`` per visualizzare il seed mnemonico:"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:120
+#: ../../docs/user/wallets/dashcore/advanced.rst:121
 msgid ""
-"Dash Core will display the HD seed in both hexadecimal and BIP39 mnemonic "
-"formats. It will also display the mnemonic passphrase if one was used when "
-"creating the wallet."
+"You can also open the console from **Window > Console** or issue the "
+"following RPC command from ``dash-cli`` to view the mnemonic seed. If the "
+"wallet is encrypted, unlock it with ``walletpassphrase`` first::"
 msgstr ""
-"Dash Core visualizzerà il seed HD sia in formato esadecimale che mnemonico "
-"BIP39. Visualizzerà anche la passphrase mnemonica se ne è stata utilizzata "
-"una durante la creazione del wallet."
 
 #: ../../docs/user/wallets/dashcore/advanced.rst:127
+msgid ""
+"Dash Core will display the BIP39 mnemonic in the ``mnemonic`` field of the "
+"wallet's descriptors. It will also display the mnemonic passphrase in the "
+"``mnemonicpassphrase`` field if one was used when creating the wallet. For a"
+" legacy wallet, use ``dumphdinfo`` instead, which displays the HD seed in "
+"both hexadecimal and BIP39 mnemonic formats."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:136
 msgid "Restore HD wallet"
 msgstr "Ripristina il wallet HD"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:129
+#: ../../docs/user/wallets/dashcore/advanced.rst:138
 msgid ""
 "To restore an existing HD wallet, or define your own separately generated "
 "mnemonic and/or passphrase, create a new blank wallet with following "
@@ -226,12 +221,12 @@ msgstr ""
 "passphrase generato separatamente, creare un nuovo wallet vuoto con il "
 "seguente comando::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:134
+#: ../../docs/user/wallets/dashcore/advanced.rst:143
 msgid "Add the HD wallet details to the newly created wallet by running::"
 msgstr ""
 "Aggiungi i dettagli del wallet HD al wallet appena creato eseguendo ::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:138
+#: ../../docs/user/wallets/dashcore/advanced.rst:147
 msgid ""
 "The HD wallet will be restored and your balance will appear once sync is "
 "complete."
@@ -239,7 +234,7 @@ msgstr ""
 "Il wallet HD verrà ripristinato e il tuo saldo verrà visualizzato una volta "
 "completata la sincronizzazione."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:141
+#: ../../docs/user/wallets/dashcore/advanced.rst:150
 msgid ""
 "Note that the wallet passphrase is different to the mnemonic passphrase, "
 "which is often also referred to as the \"25th word\" or \"extension word\". "
@@ -253,17 +248,25 @@ msgstr ""
 "stesso, mentre la passphrase mnemonica viene utilizzata per specificare "
 "diversi rami di derivazione dallo stesso seme mnemonico."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:149
+#: ../../docs/user/wallets/dashcore/advanced.rst:155
+msgid ""
+"The mnemonic passphrase can be at most 248 bytes long. To restore a wallet "
+"that was created with a longer mnemonic passphrase (up to 256 bytes), start "
+"Dash Core with the ``-allow-deprecated-long-mnemonics`` option. This only "
+"works for wallets created by Dash Core 19.2.0 or later."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:163
 msgid "Enable HD Wallet Creation By Default"
 msgstr "Abilita la creazione di wallet HD per impostazione predefinita"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:153
+#: ../../docs/user/wallets/dashcore/advanced.rst:167
 msgid ""
 "HD wallets are now created by default without requiring the steps listed "
 "below."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:155
+#: ../../docs/user/wallets/dashcore/advanced.rst:169
 msgid ""
 "Prior to Dash Core v20.1.0, it was necessary to complete theses steps to "
 "make HD wallet the default. We will use the Windows GUI wallet in this "
@@ -272,7 +275,7 @@ msgid ""
 "to generate HD wallets by default::"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:163
+#: ../../docs/user/wallets/dashcore/advanced.rst:177
 msgid ""
 "To make this configuration persist between restarts, add ``usehd=1`` to the "
 "``dash.conf`` file."
@@ -280,64 +283,65 @@ msgstr ""
 "Per far sì che questa configurazione persista tra un riavvio e l'altro, "
 "aggiungere ``usehd=1`` al file ``dash.conf``."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:169
+#: ../../docs/user/wallets/dashcore/advanced.rst:183
 msgid "Multisignature"
 msgstr "Multisig"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:171
+#: ../../docs/user/wallets/dashcore/advanced.rst:185
 msgid ""
 "This section presents a worked example to demonstrate multisig functionality"
-" in Dash Core. While the transactions may no longer be visible on the "
-"current testnet blockchain and some address formats or RPC responses may "
-"differ slightly from the version shown here, the principle and commands are "
-"the same. The example demonstrates how to set up a 2-of-3 multisig address "
-"and create a transaction. The example parties involved are a buyer, a seller"
-" and an arbiter. This example is based on:"
+" in Dash Core. Some address formats or RPC responses may differ slightly "
+"from the version shown here, but the principle and commands are the same. "
+"The example demonstrates how to set up a 2-of-3 multisig address and spend "
+"from it using a partially signed transaction (PSBT), so that each party only"
+" shares public keys and signs with their own wallet. The example parties "
+"involved are a buyer, a seller and an arbiter. This example is based on:"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:179
+#: ../../docs/user/wallets/dashcore/advanced.rst:194
 msgid "https://gist.github.com/jashmenn/9811198"
 msgstr "https://gist.github.com/jashmenn/9811198"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:180
+#: ../../docs/user/wallets/dashcore/advanced.rst:195
 msgid "https://gist.github.com/gavinandresen/3966071"
 msgstr "https://gist.github.com/gavinandresen/3966071"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:183
+#: ../../docs/user/wallets/dashcore/advanced.rst:202
 msgid "Step 1: Create three addresses"
 msgstr "Passaggio 1: crea tre indirizzi"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:185
-#: ../../docs/user/wallets/dashcore/advanced.rst:280
-#: ../../docs/user/wallets/dashcore/advanced.rst:365
-#: ../../docs/user/wallets/dashcore/advanced.rst:373
-#: ../../docs/user/wallets/dashcore/advanced.rst:415
+#: ../../docs/user/wallets/dashcore/advanced.rst:204
+#: ../../docs/user/wallets/dashcore/advanced.rst:299
+#: ../../docs/user/wallets/dashcore/advanced.rst:339
+#: ../../docs/user/wallets/dashcore/advanced.rst:383
+#: ../../docs/user/wallets/dashcore/advanced.rst:392
+#: ../../docs/user/wallets/dashcore/advanced.rst:399
+#: ../../docs/user/wallets/dashcore/advanced.rst:433
 msgid "Seller::"
 msgstr "Venditore::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:211
-#: ../../docs/user/wallets/dashcore/advanced.rst:289
-#: ../../docs/user/wallets/dashcore/advanced.rst:312
-#: ../../docs/user/wallets/dashcore/advanced.rst:320
-#: ../../docs/user/wallets/dashcore/advanced.rst:396
-#: ../../docs/user/wallets/dashcore/advanced.rst:407
+#: ../../docs/user/wallets/dashcore/advanced.rst:230
+#: ../../docs/user/wallets/dashcore/advanced.rst:308
+#: ../../docs/user/wallets/dashcore/advanced.rst:331
+#: ../../docs/user/wallets/dashcore/advanced.rst:412
+#: ../../docs/user/wallets/dashcore/advanced.rst:425
 msgid "Buyer::"
 msgstr "Venditore::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:237
-#: ../../docs/user/wallets/dashcore/advanced.rst:298
+#: ../../docs/user/wallets/dashcore/advanced.rst:256
+#: ../../docs/user/wallets/dashcore/advanced.rst:317
 msgid "Arbiter::"
 msgstr "Arbitro::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:263
-msgid "This results in three keypairs (public/private)::"
-msgstr "Ciò si traduce in tre coppie di chiavi (pubblica/privata)::"
+#: ../../docs/user/wallets/dashcore/advanced.rst:282
+msgid "This results in three public keys::"
+msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:270
+#: ../../docs/user/wallets/dashcore/advanced.rst:289
 msgid "Step 2: Create multisig address"
 msgstr "Passaggio 2: crea un indirizzo multisig"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:272
+#: ../../docs/user/wallets/dashcore/advanced.rst:291
 msgid ""
 "The ``createmultisig`` command takes as variables the number n signatures of"
 " m keys (supplied as json array) required. In this example, 2 of 3 keys are "
@@ -347,7 +351,7 @@ msgstr ""
 "chiavi (fornite come array json) richieste. In questo esempio, per firmare "
 "la transazione sono necessarie 2 chiavi su 3."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:276
+#: ../../docs/user/wallets/dashcore/advanced.rst:295
 msgid ""
 "Note: The address can be created by anyone, as long as the public keys and "
 "their sequence are known (resulting address and redeemScript are identical, "
@@ -357,15 +361,15 @@ msgstr ""
 " pubbliche e la loro sequenza (l'indirizzo risultante e il ReddenScript sono"
 " identici, vedere di seguito)."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:308
+#: ../../docs/user/wallets/dashcore/advanced.rst:327
 msgid "Step 3: Buyer funds the multisig address"
 msgstr "Passaggio 3: l'acquirente finanzia l'indirizzo multisig"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:310
+#: ../../docs/user/wallets/dashcore/advanced.rst:329
 msgid "This works the same as a usual transaction."
 msgstr "Funziona come una normale transazione."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:317
+#: ../../docs/user/wallets/dashcore/advanced.rst:336
 msgid ""
 "The seller/arbiter can trace the transaction by its txid in the block "
 "explorer. Or from the console as follows."
@@ -373,54 +377,46 @@ msgstr ""
 "Il venditore/arbitro può tracciare la transazione tramite il suo txid nel "
 "Block Explorer. Oppure dalla console come segue."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:357
+#: ../../docs/user/wallets/dashcore/advanced.rst:375
 msgid "Step 4: Spending the multisig"
 msgstr "Passaggio 4: spendere il multisig"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:359
+#: ../../docs/user/wallets/dashcore/advanced.rst:377
 msgid ""
 "Now we assume the deal is complete, the buyer got the goods and everyone is "
 "happy. Now the seller wants to get his Dash. As a 2-of-3 multisig was used, "
 "the transaction must be signed by 2 parties (seller + buyer or arbiter). The"
-" seller creates a transaction (we will reuse his public address from above)."
+" seller creates a PSBT that spends the multisig output to the seller's "
+"address from above."
 msgstr ""
-"Ora supponiamo che l'affare sia concluso, che l'acquirente abbia ricevuto la"
-" merce e che tutti siano contenti. Ora il venditore vuole ottenere il suo "
-"Dash. Poiché è stato utilizzato un multisig 2 su 3, la transazione deve "
-"essere firmata da 2 parti (venditore + acquirente o arbitro). Il venditore "
-"crea una transazione (riutilizzeremo il suo indirizzo pubblico dall'alto)."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:370
+#: ../../docs/user/wallets/dashcore/advanced.rst:388
 msgid ""
-"And partially signs it, using the redeemScript, scriptPubKey and his private"
-" key"
+"The seller passes the multisig descriptor from step 2 to ``utxoupdatepsbt``."
+" This adds the funding transaction and the redeemScript to the PSBT, which "
+"the signers' wallets need to sign it."
 msgstr ""
-"E lo firma parzialmente, utilizzando redimeScript, scriptPubKey e la sua "
-"chiave privata"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:390
+#: ../../docs/user/wallets/dashcore/advanced.rst:397
+msgid "The seller then partially signs the PSBT with their own wallet."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:407
 msgid ""
-"Note that the output hex is getting longer, but complete flag is \"false\" "
-"as the transaction needs another signature. So now either the buyer or the "
-"arbiter can complete the signature of the transaction, using the output from"
-" above and their private key. Let's assume the buyer is completing the "
-"signature."
+"Note that the complete flag is \"false\" as the transaction needs another "
+"signature. The seller passes the ``psbt`` value from above to the buyer or "
+"the arbiter, who can complete the signature with their own wallet. Let's "
+"assume the buyer is completing the signature."
 msgstr ""
-"Tieni presente che l'esadecimale di output sta diventando più lungo, ma il "
-"flag completo è \"falso\" poiché la transazione necessita di un'altra firma."
-" Quindi ora sia l’acquirente che l’arbitro possono completare la firma della"
-" transazione, utilizzando l’output dall’alto e la propria chiave privata. "
-"Supponiamo che l'acquirente stia completando la firma."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:404
+#: ../../docs/user/wallets/dashcore/advanced.rst:421
 msgid ""
-"The signature is complete now, and either of the parties can transmit the "
-"transaction to the network."
+"The signature is complete now, and the ``hex`` field contains the signed "
+"transaction. Either of the parties can transmit the transaction to the "
+"network."
 msgstr ""
-"La firma è ora completa e ciascuna delle parti può trasmettere la "
-"transazione alla rete."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:412
+#: ../../docs/user/wallets/dashcore/advanced.rst:430
 msgid ""
 "Again, this transaction can be traced in a block explorer. And the seller is"
 " happy to receive his coins at his public address as follows."
@@ -429,11 +425,11 @@ msgstr ""
 "explorer. E il venditore è felice di ricevere le sue monete al suo indirizzo"
 " pubblico come segue."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:446
+#: ../../docs/user/wallets/dashcore/advanced.rst:467
 msgid "Daemon"
 msgstr "Daemon"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:448
+#: ../../docs/user/wallets/dashcore/advanced.rst:469
 msgid ""
 "Dash can be run as a background process (or daemon) on Linux systems. This "
 "is particularly useful if you are running Dash as a server instead of as a "
@@ -445,20 +441,20 @@ msgstr ""
 "nodo GUI. Questa guida presuppone che tu abbia installato Dash Core per "
 "Linux come descritto nel :ref:`dashcore-installation-linux`."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:453
+#: ../../docs/user/wallets/dashcore/advanced.rst:474
 msgid "Create a user and group to run the daemon::"
 msgstr "Crea un utente e un gruppo per eseguire il demone::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:457
+#: ../../docs/user/wallets/dashcore/advanced.rst:478
 msgid "Create a data directory for Dash in the new user's home directory::"
 msgstr ""
 "Crea una directory di dati per Dash nella directory home del nuovo utente::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:461
+#: ../../docs/user/wallets/dashcore/advanced.rst:482
 msgid "Create a configuration file in the new Dash data directory::"
 msgstr "Crea un file di configurazione nella nuova directory dei dati Dash::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:465
+#: ../../docs/user/wallets/dashcore/advanced.rst:486
 msgid ""
 "Paste the following basic configuration to your ``dash.conf`` file, "
 "replacing the password with a long and random password::"
@@ -466,7 +462,7 @@ msgstr ""
 "Incolla la seguente configurazione di base nel tuo file ``dash.conf``, "
 "sostituendo la password con una password lunga e casuale:"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:472
+#: ../../docs/user/wallets/dashcore/advanced.rst:493
 msgid ""
 "Register the ``dashd`` daemon as a system service by creating the following "
 "file::"
@@ -474,29 +470,29 @@ msgstr ""
 "Registra il daemon ``dashd`` come servizio di sistema creando il seguente "
 "file:"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:476
+#: ../../docs/user/wallets/dashcore/advanced.rst:497
 msgid "Paste the following daemon configuration into the file::"
 msgstr "Incolla la seguente configurazione del daemon nel file::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:499
+#: ../../docs/user/wallets/dashcore/advanced.rst:520
 msgid "Register and start the daemon with systemd::"
 msgstr "Registrati e avvia il daemon con systemd::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:505
+#: ../../docs/user/wallets/dashcore/advanced.rst:526
 msgid "Dash is now installed as a system daemon. View the status as follows::"
 msgstr ""
 "Dash è ora installato come daemon di sistema. Visualizza lo stato come "
 "segue::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:509
+#: ../../docs/user/wallets/dashcore/advanced.rst:530
 msgid "View logs as follows::"
 msgstr "Visualizza i log come segue::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:514
+#: ../../docs/user/wallets/dashcore/advanced.rst:535
 msgid "Tor"
 msgstr "Tor"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:516
+#: ../../docs/user/wallets/dashcore/advanced.rst:537
 msgid ""
 "`Tor <https://www.torproject.org/>`__ is free and open-source software for "
 "enabling anonymous communication. The name derived from the acronym for the "
@@ -513,11 +509,11 @@ msgstr ""
 "l'utilizzo di un utente a chiunque conduca sorveglianza di rete o analisi "
 "del traffico."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:525
+#: ../../docs/user/wallets/dashcore/advanced.rst:546
 msgid "Dash Core GUI"
 msgstr "Dash Core GUI"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:527
+#: ../../docs/user/wallets/dashcore/advanced.rst:548
 msgid ""
 "Dash Core traffic can be directed to pass through Tor by specifying a "
 "running Tor service as a proxy. First install Tor by visiting "
@@ -535,7 +531,7 @@ msgstr ""
 "manual.torproject.org/installation/>`__ e `Esecuzione di Tor Browser per la "
 "prima volta <https://tb-manual.torproject.org/running-tor-browser/>`__."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:536
+#: ../../docs/user/wallets/dashcore/advanced.rst:557
 msgid ""
 "Once Tor Browser is running, you have two options to configure Dash Core to "
 "use Tor for network traffic."
@@ -543,7 +539,7 @@ msgstr ""
 "Una volta che Tor Browser è in esecuzione, hai due opzioni per configurare "
 "Dash Core per utilizzare Tor per il traffico di rete."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:539
+#: ../../docs/user/wallets/dashcore/advanced.rst:560
 msgid ""
 "**Using the GUI:** Start Dash Core and go to **Settings > Options > "
 "Network** and enable the **Connect through SOCKS5 proxy** setting. Specify "
@@ -555,7 +551,7 @@ msgstr ""
 "Specificare ``127.0.0.1`` per **IP proxy** e ``9150`` per **Porta**. Fai "
 "clic su **OK** e riavvia Dash Core."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:544
+#: ../../docs/user/wallets/dashcore/advanced.rst:565
 msgid ""
 "**Using dash.conf:** Ensure Dash Core is not running and edit your "
 "``dash.conf`` settings file. Add the line ``proxy=127.0.0.1:9150``, save the"
@@ -565,7 +561,7 @@ msgstr ""
 "modifica il file delle impostazioni ``dash.conf``. Aggiungi la riga "
 "``proxy=127.0.0.1:9150``, salva il file e avvia Dash Core."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:548
+#: ../../docs/user/wallets/dashcore/advanced.rst:569
 msgid ""
 "You are now connected through the Tor network. You will need to remember to "
 "start the Tor Browser each time before you start Dash Core or you will not "
@@ -575,11 +571,11 @@ msgstr ""
 "Browser ogni volta prima di avviare Dash Core altrimenti non sarai in grado "
 "di sincronizzarti."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:553
+#: ../../docs/user/wallets/dashcore/advanced.rst:574
 msgid "Tor onion service"
 msgstr "Servizi Tor onion"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:555
+#: ../../docs/user/wallets/dashcore/advanced.rst:576
 msgid ""
 "Tor onion services allows other users to connect to your Dash node using an "
 "onion address, providing further anonymity by concealing your IP address. "
@@ -590,19 +586,19 @@ msgstr ""
 "nascondendo il tuo indirizzo IP. Segui questi passaggi per configurare un "
 "servizio Onion su Ubuntu Linux:"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:560
+#: ../../docs/user/wallets/dashcore/advanced.rst:581
 msgid "Install tor::"
 msgstr "Installa tor::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:564
+#: ../../docs/user/wallets/dashcore/advanced.rst:585
 msgid "Add the following line to the ``torrc`` file::"
 msgstr "Aggiungi la seguente riga al file ``torrc``::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:568
+#: ../../docs/user/wallets/dashcore/advanced.rst:589
 msgid "Restart Tor::"
 msgstr "Riavvia Tor::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:572
+#: ../../docs/user/wallets/dashcore/advanced.rst:593
 msgid ""
 "Determine the group Tor is running under (usually the last entry in your "
 "groups file)::"
@@ -610,39 +606,39 @@ msgstr ""
 "Determina il gruppo sotto cui è in esecuzione Tor (di solito l'ultima voce "
 "nel file dei gruppi)::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:577
+#: ../../docs/user/wallets/dashcore/advanced.rst:598
 msgid ""
 "The group is usually ``debian-tor`` under Debian-based Linux distributions."
 msgstr ""
 "Il gruppo è solitamente ``debian-tor`` nelle distribuzioni Linux basate su "
 "Debian."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:580
+#: ../../docs/user/wallets/dashcore/advanced.rst:601
 msgid "Add the user running Dash to the Tor group::"
 msgstr "Aggiungi l'utente che esegue Dash al gruppo Tor::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:584
+#: ../../docs/user/wallets/dashcore/advanced.rst:605
 msgid "Add the following two lines to ``dash.conf``::"
 msgstr "Aggiungi le seguenti due righe a ``dash.conf``::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:589
+#: ../../docs/user/wallets/dashcore/advanced.rst:610
 msgid "Restart Dash and monitor ``debug.log`` for onion informatoin::"
 msgstr ""
 "Riavvia Dash e controlla ``debug.log`` per informazioni sulla cipolla::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:593
+#: ../../docs/user/wallets/dashcore/advanced.rst:614
 msgid "You should see a line similar to the following::"
 msgstr "Dovresti vedere una riga simile alla seguente::"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:597
+#: ../../docs/user/wallets/dashcore/advanced.rst:618
 msgid "Your onion service is now available at the shown address."
 msgstr "Il tuo servizio Onion è ora disponibile all'indirizzo indicato."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:601
+#: ../../docs/user/wallets/dashcore/advanced.rst:622
 msgid "Multiple wallets"
 msgstr "Wallet multipli"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:603
+#: ../../docs/user/wallets/dashcore/advanced.rst:624
 msgid ""
 "Since version 18.0.0, Dash Core has included the ability work with multiple "
 "wallets from the **File** menu in addition to the previously available "
@@ -651,7 +647,7 @@ msgstr ""
 "Dalla versione 18.0.0, Dash Core ha incluso la possibilità di lavorare con "
 "più wallet dal menu **File** oltre alle opzioni precedentemente disponibili."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:607
+#: ../../docs/user/wallets/dashcore/advanced.rst:628
 msgid ""
 "Wallet-related RPCs require using the ``-rpcwallet`` option when more than "
 "one wallet file is loaded. This is to ensure the RPC command is executed "
@@ -659,11 +655,11 @@ msgid ""
 "rpc-multi-wallet-support>` for additional information."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:613
+#: ../../docs/user/wallets/dashcore/advanced.rst:634
 msgid "Open a wallet"
 msgstr "Apri un wallet"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:615
+#: ../../docs/user/wallets/dashcore/advanced.rst:636
 msgid ""
 "To open a wallet, click **File -> Open Wallet** and then click the name of "
 "wallet file."
@@ -671,15 +667,15 @@ msgstr ""
 "Per aprire un wallet, fai clic su **File -> Apri wallet** e quindi fai clic "
 "sul nome del file del wallet."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:621
+#: ../../docs/user/wallets/dashcore/advanced.rst:642
 msgid "Open wallet"
 msgstr "Wallet aperto"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:624
+#: ../../docs/user/wallets/dashcore/advanced.rst:645
 msgid "Select the active wallet"
 msgstr "Seleziona il wallet attivo"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:626
+#: ../../docs/user/wallets/dashcore/advanced.rst:647
 msgid ""
 "When multiple wallets are open, a wallet selection dropbox is shown to the "
 "left of the Dash logo on the tab bar. Click the dropdown box and select a "
@@ -689,27 +685,27 @@ msgstr ""
 "del wallet a sinistra del logo Dash sulla barra delle schede. Fai clic sulla"
 " casella a discesa e seleziona un wallet per impostarlo come wallet attivo."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:633
+#: ../../docs/user/wallets/dashcore/advanced.rst:654
 msgid "Wallet selection dropdown box"
 msgstr "Casella a discesa per la selezione del wallet"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:636
+#: ../../docs/user/wallets/dashcore/advanced.rst:657
 msgid "Close a wallet"
 msgstr "Chiudi un wallet"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:638
+#: ../../docs/user/wallets/dashcore/advanced.rst:659
 msgid ""
 "To close a wallet, set it as the active wallet using the wallet selection "
 "dropdown box. Next, click **File -> Close Wallet...** and then click **Yes**"
 " on the Close wallet confirmation screen."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:645
-#: ../../docs/user/wallets/dashcore/advanced.rst:661
+#: ../../docs/user/wallets/dashcore/advanced.rst:666
+#: ../../docs/user/wallets/dashcore/advanced.rst:682
 msgid "Close wallet confirmation"
 msgstr "Conferma chiusura wallet"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:650
+#: ../../docs/user/wallets/dashcore/advanced.rst:671
 msgid ""
 "If the only open wallet is closed, wallet-related items on the tab bar will "
 "be disabled."
@@ -717,27 +713,82 @@ msgstr ""
 "Se l'unico wallet aperto è chiuso, gli elementi relativi al portafoglio "
 "nella barra delle schede verranno disabilitati."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:653
+#: ../../docs/user/wallets/dashcore/advanced.rst:674
 msgid "Close all wallets"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:655
+#: ../../docs/user/wallets/dashcore/advanced.rst:676
 msgid ""
 "To close all wallets, click **File -> Close All Wallets...** and then click "
 "**Yes** on the Close all wallets confirmation screen."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:663
+#: ../../docs/user/wallets/dashcore/advanced.rst:684
 msgid ""
 "Once all wallets are closed, wallet-related items on the tab bar will be "
 "disabled."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:666
+#: ../../docs/user/wallets/dashcore/advanced.rst:689
+msgid "Migrate a legacy wallet"
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:693
+msgid ""
+"Descriptor wallets are created by default, and legacy wallets can be "
+"migrated to descriptor wallets from the **File** menu."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:696
+msgid ""
+"To convert a legacy (non-descriptor) wallet to a descriptor wallet, set it "
+"as the active wallet using the wallet selection dropdown box. Next, click "
+"**File -> Migrate Wallet** and then click **Yes** on the Migrate wallet "
+"confirmation screen. This menu item is only enabled when the active wallet "
+"is a legacy wallet. If the wallet is encrypted, enter the wallet passphrase "
+"when prompted."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:705
+msgid "Migrate wallet confirmation"
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:707
+msgid ""
+"Before migrating, Dash Core creates a backup of the legacy wallet in the "
+"wallet's directory. The backup file name ends with ``.legacy.bak``. If the "
+"migration fails, Dash Core restores the original wallet. If the migration "
+"completes but the result is not what you expected, use **File -> Restore "
+"Wallet...** to restore the backup."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:713
+msgid ""
+"The migrated wallet keeps the same name as the original wallet. An HD wallet"
+" keeps the same HD seed and mnemonic. If the legacy wallet contains watch-"
+"only scripts, or solvable scripts that it does not watch, Dash Core moves "
+"them into additional wallets whose names end with ``_watchonly`` and "
+"``_solvables``, respectively. The message shown when migration completes "
+"lists any additional wallets that were created."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:722
+msgid ""
+"Create a new :ref:`backup <dashcore-backup>` after migrating. Earlier "
+"backups contain the legacy wallet, not the migrated descriptor wallet."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:725
+msgid ""
+"The ``migratewallet`` RPC provides the same function from the console or "
+"``dash-cli``."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/advanced.rst:729
 msgid "Alternative methods"
 msgstr "Metodi alternativi"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:668
+#: ../../docs/user/wallets/dashcore/advanced.rst:731
 msgid ""
 "It is also possible to select between different Dash wallets when starting "
 "Dash Core by specifying the ``wallet`` argument, or even run multiple "
@@ -749,7 +800,7 @@ msgstr ""
 "Core contemporaneamente specificando directory di dati separate utilizzando "
 "l'argomento ``datadir``."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:673
+#: ../../docs/user/wallets/dashcore/advanced.rst:736
 msgid ""
 "To begin, install the Dash Core wallet for your system according to the "
 ":ref:`installation instructions <dashcore-installation>`. When you get to "
@@ -768,11 +819,11 @@ msgstr ""
 "come ad es. ``C:\\Dash1`` (più semplice se vuoi eseguire i wallet "
 "contemporaneamente)."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:684
+#: ../../docs/user/wallets/dashcore/advanced.rst:747
 msgid "Separate wallet.dat files"
 msgstr "File wallet.dat separati"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:686
+#: ../../docs/user/wallets/dashcore/advanced.rst:749
 msgid ""
 "For this scenario, we will create two shortcuts on the desktop, each using a"
 " different wallet file. Navigate to the binary file used to start Dash Core "
@@ -786,11 +837,11 @@ msgstr ""
 "qt.exe`` o simile) e creare due collegamenti sul desktop. Quindi apri la "
 "finestra **Proprietà** per ciascuna di queste scorciatoie."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:695
+#: ../../docs/user/wallets/dashcore/advanced.rst:758
 msgid "Creating desktop shortcuts using Windows 10"
 msgstr "Creazione di collegamenti sul desktop utilizzando Windows 10"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:697
+#: ../../docs/user/wallets/dashcore/advanced.rst:760
 msgid ""
 "Modify the **Target** property of each shortcut to point to a different "
 "wallet file by specifying the ``wallet`` argument when starting the wallet. "
@@ -806,7 +857,7 @@ msgstr ""
 "verrà creato se non esiste. L'esempio seguente mostra due wallet denominati "
 "``workwallet.dat`` e ``homewallet.dat``:"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:704
+#: ../../docs/user/wallets/dashcore/advanced.rst:767
 msgid ""
 "Wallet Target 1: ``\"C:\\Program Files\\DashCore\\dash-qt.exe\" "
 "-wallet=workwallet.dat``"
@@ -814,7 +865,7 @@ msgstr ""
 "Destinazione portafoglio 1: ``\"C:\\Programmi\\DashCore\\dash-qt.exe\" "
 "-wallet=workwallet.dat``"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:705
+#: ../../docs/user/wallets/dashcore/advanced.rst:768
 msgid ""
 "Wallet Target 2: ``\"C:\\Program Files\\DashCore\\dash-qt.exe\" "
 "-wallet=homewallet.dat``"
@@ -822,11 +873,11 @@ msgstr ""
 "Portafoglio destinazione 2: ``\"C:\\Programmi\\DashCore\\dash-qt.exe\" "
 "-wallet=homewallet.dat``"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:710
+#: ../../docs/user/wallets/dashcore/advanced.rst:773
 msgid "Specifying separate wallet files"
 msgstr "Specificando file di wallet separati"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:712
+#: ../../docs/user/wallets/dashcore/advanced.rst:775
 msgid ""
 "You can now use the two icons to quickly and easily open different wallets "
 "from your desktop. Note that you cannot open both wallets simultaneously. To"
@@ -837,11 +888,11 @@ msgstr ""
 "wallet contemporaneamente. Per fare ciò, avrai bisogno di due directory dati"
 " separate, come descritto di seguito."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:719
+#: ../../docs/user/wallets/dashcore/advanced.rst:782
 msgid "Separate data directories"
 msgstr "Directory di dati separate"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:721
+#: ../../docs/user/wallets/dashcore/advanced.rst:784
 msgid ""
 "Start Dash Core and allow it to synchronize with the network, then close "
 "Dash Core again. You can now create two directories at e.g. ``C:\\Dash1`` "
@@ -860,7 +911,7 @@ msgstr ""
 " descritto sopra, quindi specifica gli argomenti per ``datadir`` come "
 "mostrato di seguito:"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:730
+#: ../../docs/user/wallets/dashcore/advanced.rst:793
 msgid ""
 "Datadir Target 1: ``\"C:\\Program Files\\DashCore\\dash-qt.exe\" "
 "-datadir=C:\\Dash1 -listen=0``"
@@ -868,7 +919,7 @@ msgstr ""
 "Destinazione datadir 1: ``\"C:\\Programmi\\DashCore\\dash-qt.exe\" "
 "-datadir=C:\\Dash1 -listen=0``"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:731
+#: ../../docs/user/wallets/dashcore/advanced.rst:794
 msgid ""
 "Datadir Target 2: ``\"C:\\Program Files\\DashCore\\dash-qt.exe\" "
 "-datadir=C:\\Dash2 -listen=0``"
@@ -876,11 +927,11 @@ msgstr ""
 "Datadir Target 2: ``\"C:\\Programmi\\DashCore\\dash-qt.exe\" "
 "-datadir=C:\\Dash2 -listen=0``"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:736
+#: ../../docs/user/wallets/dashcore/advanced.rst:799
 msgid "Specifying separate datadirs"
 msgstr "Specifica di directory dati separate"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:738
+#: ../../docs/user/wallets/dashcore/advanced.rst:801
 msgid ""
 "You can now use the two icons to quickly and easily open different wallets "
 "simultaneously from your desktop. Both wallets maintain separate and full "
@@ -897,15 +948,15 @@ msgstr ""
 "Electrum <dash-electrum-wallet>` per mantenere più wallet separati senza "
 "conservare una copia completa della blockchain."
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:748
+#: ../../docs/user/wallets/dashcore/advanced.rst:811
 msgid "Two instances of Dash Core running simultaneously"
 msgstr "Due istanze di Dash Core in esecuzione contemporaneamente"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:751
+#: ../../docs/user/wallets/dashcore/advanced.rst:814
 msgid "KeePass"
 msgstr "KeePass"
 
-#: ../../docs/user/wallets/dashcore/advanced.rst:754
+#: ../../docs/user/wallets/dashcore/advanced.rst:817
 msgid ""
 "KeePass support was removed in Dash Core 18.0.0. Details can still be found "
 "in `previous versions of this documentation "

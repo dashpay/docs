@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:55+0000\n"
 "Last-Translator: Dash Italia, 2024\n"
 "Language-Team: Italian (https://app.transifex.com/dash/teams/37570/it/)\n"
@@ -441,15 +441,27 @@ msgstr ""
 "e la password che hai appena creato per il tuo nuovo utente non root. Inizia"
 " installando le dipendenze di Dashmate::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:238
-msgid "Install dashmate::"
-msgstr "Installa dashmate::"
+#: ../../docs/user/masternodes/setup-testnet.rst:235
+msgid ""
+"On Debian and Ubuntu, install dashmate from the :ref:`Dash apt repository "
+"<dashmate-install-apt>`. If testnet requires a prerelease, :ref:`enable the "
+"testing suite <dashmate-install-testing>`."
+msgstr ""
 
-#: ../../docs/user/masternodes/setup-testnet.rst:242
+#: ../../docs/user/masternodes/setup-testnet.rst:239
+msgid ""
+"Alternatively, to use the npm package on testnet, install Node.js first::"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup-testnet.rst:245
+msgid "Then install the npm package::"
+msgstr ""
+
+#: ../../docs/user/masternodes/setup-testnet.rst:249
 msgid "Run the interactive setup wizard::"
 msgstr "Esegui la procedura guidata di configurazione interattiva::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:246
+#: ../../docs/user/masternodes/setup-testnet.rst:253
 msgid ""
 "You will be prompted to select a network, node type, IP address and BLS "
 "private key. Enter this information or accept the detected/generated "
@@ -459,7 +471,7 @@ msgstr ""
 " e una chiave privata BLS. Immettere queste informazioni o accettare le "
 "impostazioni predefinite rilevate/generate. Avvia il tuo nodo come segue::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:252
+#: ../../docs/user/masternodes/setup-testnet.rst:259
 msgid ""
 "You can manage your masternode status, configuration, and running state "
 "entirely from within dashmate. See the documentation `here "
@@ -471,19 +483,19 @@ msgstr ""
 "<https://github.com/dashpay/platform/blob/master/packages/dashmate/README.md>`__"
 " o utilizza il sistema di guida integrato per saperne di più:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:257
+#: ../../docs/user/masternodes/setup-testnet.rst:264
 msgid "``dashmate --help``"
 msgstr "``dashmate --help``"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:258
+#: ../../docs/user/masternodes/setup-testnet.rst:265
 msgid "``dashmate <command> --help``"
 msgstr "``dashmate <command> --help``"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:263
+#: ../../docs/user/masternodes/setup-testnet.rst:270
 msgid "dashmate displaying a range of status output"
 msgstr "Dashmate visualizza una gamma di output di stato"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:265
+#: ../../docs/user/masternodes/setup-testnet.rst:272
 msgid ""
 "You can check the status of your masternode using the various ``dashmate "
 "status`` commands as follows::"
@@ -491,7 +503,7 @@ msgstr ""
 "Puoi controllare lo stato del tuo masternode utilizzando i vari comandi "
 "``dashmate status`` come segue:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:275
+#: ../../docs/user/masternodes/setup-testnet.rst:282
 msgid ""
 "Continue with the :ref:`Registration step <testnet-register-masternode>` to "
 "setup the collateral, keys and construct the ProTx transaction required to "
@@ -501,40 +513,30 @@ msgstr ""
 "collaterale, le chiavi e costruire la transazione ProTx richiesta per "
 "abilitare il tuo masternode."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:282
+#: ../../docs/user/masternodes/setup-testnet.rst:289
 msgid "Masternode Update"
 msgstr "Aggiornamento Masternode"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:284
-msgid ""
-"You can use ``dashmate`` to update minor versions of the software on your "
-"masternode as follows::"
-msgstr ""
-"Puoi utilizzare ``dashmate`` per aggiornare le versioni minori del software "
-"sul tuo masternode come segue::"
-
 #: ../../docs/user/masternodes/setup-testnet.rst:291
 msgid ""
-"Adding the following ``git`` and ``npm`` commands optionally also ensures "
-"you are using the latest stable version of dashmate::"
+"Follow the :ref:`dashmate node update procedure <dashmate-node-update>` for "
+"your installation."
 msgstr ""
-"L'aggiunta facoltativa dei seguenti comandi ``git`` e ``npm`` garantisce "
-"inoltre l'utilizzo dell'ultima versione stabile di dashmate::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:299
+#: ../../docs/user/masternodes/setup-testnet.rst:293
 msgid ""
-"Adding the following command will drop all data from Dash Platform "
-"(necessary if Platform has been wiped) and restart with the latest version::"
+"If a testnet announcement calls for a Platform chain restart, use the "
+"release specified in the announcement and follow its update guide. See, for "
+"example, the `Platform chain restart instructions for v5.1.1 "
+"<https://github.com/dashpay/platform/blob/v5.1.1/packages/dashmate/docs/update.md#updates-"
+"after-a-platform-chain-restart>`__."
 msgstr ""
-"L'aggiunta del seguente comando eliminerà tutti i dati dalla Dash Platform "
-"(necessario se la Platform è stata cancellata) e si riavvierà con la "
-"versione più recente::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:312
+#: ../../docs/user/masternodes/setup-testnet.rst:300
 msgid "Masternode registration"
 msgstr "Registrazione del masternode"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:314
+#: ../../docs/user/masternodes/setup-testnet.rst:302
 msgid ""
 "The three keys required for the different masternode roles are described "
 "briefly under :ref:`mn-concepts` in this documentation."
@@ -542,11 +544,11 @@ msgstr ""
 "Le tre chiavi richieste per i diversi ruoli masternode sono descritte "
 "brevemente in :ref:`mn-concepts` in questa documentazione."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:318
+#: ../../docs/user/masternodes/setup-testnet.rst:306
 msgid "Option 1: Registering from a hardware wallet"
 msgstr "Opzione 1: registrazione da un wallet hardware"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:320
+#: ../../docs/user/masternodes/setup-testnet.rst:308
 msgid ""
 "Go back to DMT and ensure that all fields from the previous step are still "
 "filled out correctly.  Click **Generate new** for the three private keys "
@@ -556,26 +558,26 @@ msgstr ""
 "ancora compilati correttamente. Fai clic su **Genera nuovo** per le tre "
 "chiavi private richieste per un masternode:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:324
+#: ../../docs/user/masternodes/setup-testnet.rst:312
 msgid "Owner private key"
 msgstr "Chiave privata del proprietario"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:325
+#: ../../docs/user/masternodes/setup-testnet.rst:313
 msgid ""
 "Operator private key (generate new or use private key generated by dashmate)"
 msgstr ""
 "Chiave privata dell'operatore (genera una nuova o usa la chiave privata "
 "generata da dashmate)"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:326
+#: ../../docs/user/masternodes/setup-testnet.rst:314
 msgid "Voting private key"
 msgstr "Chiave privata di voto"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:331
+#: ../../docs/user/masternodes/setup-testnet.rst:319
 msgid "Dash Masternode Tool ready to register a new masternode"
 msgstr "Dash Masternode Tool pronto per registrare un nuovo masternode"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:333
+#: ../../docs/user/masternodes/setup-testnet.rst:321
 msgid ""
 "Then click **Register masternode**. Optionally specify a different **Payout "
 "address** and/or **Operator reward**, then click **Continue**. Select "
@@ -591,13 +593,13 @@ msgstr ""
 "tool/blob/master/doc/config-connection-direct.md>`__ per la documentazione "
 "sull'utilizzo del tuo nodo RPC locale.) e conferma i seguenti due messaggi:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:345
+#: ../../docs/user/masternodes/setup-testnet.rst:333
 msgid "Dash Masternode Tool confirmation dialogs to register a masternode"
 msgstr ""
 "Dash Masternode Tool finestre di dialogo di conferma per registrare un "
 "masternode"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:347
+#: ../../docs/user/masternodes/setup-testnet.rst:335
 msgid ""
 "The public key will be used in following steps. The private key must be "
 "entered in the configuration on the masternode. This allows the masternode "
@@ -618,8 +620,8 @@ msgstr ""
 "tua coppia di chiavi BLS, modifica la configurazione del dashmate come "
 "segue:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:359
-#: ../../docs/user/masternodes/setup-testnet.rst:601
+#: ../../docs/user/masternodes/setup-testnet.rst:347
+#: ../../docs/user/masternodes/setup-testnet.rst:596
 msgid ""
 "At this point you can go back to your terminal window and monitor your "
 "masternode by entering ``dashmate status`` or using the **Get status** "
@@ -629,7 +631,7 @@ msgstr ""
 "tuo masternode inserendo ``dashmate status`` o utilizzando la funzione **Get"
 " status** in DMT."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:363
+#: ../../docs/user/masternodes/setup-testnet.rst:351
 msgid ""
 "You can now safely log out of your server by typing ``exit``. "
 "Congratulations! Your masternode is now running."
@@ -637,15 +639,15 @@ msgstr ""
 "Ora puoi uscire in sicurezza dal tuo server digitando ``exit``. "
 "Congratulazioni! Il tuo masternode è ora in esecuzione."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:369
+#: ../../docs/user/masternodes/setup-testnet.rst:357
 msgid "Option 2: Registering from Dash Core wallet"
 msgstr "Opzione 2: registrazione dal wallet Dash Core"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:372
+#: ../../docs/user/masternodes/setup-testnet.rst:360
 msgid "Identify the funding transaction"
 msgstr "Identificare la transazione di finanziamento"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:374
+#: ../../docs/user/masternodes/setup-testnet.rst:362
 msgid ""
 "If you used an address in Dash Core wallet for your collateral transaction, "
 "you now need to find the txid of the transaction. Click **Window > Console**"
@@ -655,12 +657,12 @@ msgstr ""
 "collaterale, ora devi trovare il txid della transazione. Fai clic su "
 "**Finestra > Console** e inserisci il seguente comando::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:380
+#: ../../docs/user/masternodes/setup-testnet.rst:368
 msgid "This should return a string of characters similar to the following::"
 msgstr ""
 "Questo dovrebbe restituire una stringa di caratteri simile alla seguente::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:386
+#: ../../docs/user/masternodes/setup-testnet.rst:374
 msgid ""
 "The first long string is your ``collateralHash``, while the last number is "
 "the ``collateralIndex``."
@@ -668,11 +670,11 @@ msgstr ""
 "La prima stringa lunga è il tuo ``collateralHash``, mentre l'ultimo numero è"
 " il ``collateralIndex``."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:393
+#: ../../docs/user/masternodes/setup-testnet.rst:381
 msgid "Generate a BLS key pair"
 msgstr "Genera una coppia di chiavi BLS"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:395
+#: ../../docs/user/masternodes/setup-testnet.rst:383
 msgid ""
 "A public/private BLS key pair is required to operate a masternode. The "
 "private key is specified on the masternode itself, and allows it to be "
@@ -685,7 +687,7 @@ msgstr ""
 "creata una transazione di registrazione del provider con la corrispondente "
 "chiave pubblica."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:401
+#: ../../docs/user/masternodes/setup-testnet.rst:389
 msgid ""
 "If you are using a hosting service, they may provide you with their public "
 "key, and you can skip this step. If you are hosting your own masternode or "
@@ -702,7 +704,7 @@ msgstr ""
 " Core facendo clic su **Finestra > Console** e immettendo il seguente "
 "comando::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:417
+#: ../../docs/user/masternodes/setup-testnet.rst:405
 msgid ""
 "**These keys are NOT stored by the wallet or dashmate and must be kept "
 "secure, similar to the value provided in the past by the** ``masternode "
@@ -712,11 +714,11 @@ msgstr ""
 "essere mantenute al sicuro, in modo simile al valore fornito in passato "
 "dal** comando ``masternode genkey`` **.**"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:422
+#: ../../docs/user/masternodes/setup-testnet.rst:410
 msgid "Add the private key to your masternode configuration"
 msgstr "Aggiungi la chiave privata alla configurazione del tuo masternode"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:424
+#: ../../docs/user/masternodes/setup-testnet.rst:412
 msgid ""
 "The public key will be used in following steps. The private key must be "
 "entered in the ``dash.conf`` file on the masternode. This allows the "
@@ -737,7 +739,7 @@ msgstr ""
 "tua coppia di chiavi BLS, modifica la configurazione del dashmate come "
 "segue:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:436
+#: ../../docs/user/masternodes/setup-testnet.rst:424
 msgid ""
 "We will now prepare the transaction used to register the masternode on the "
 "network."
@@ -745,11 +747,11 @@ msgstr ""
 "Ora prepareremo la transazione utilizzata per registrare il masternode sulla"
 " rete."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:440
+#: ../../docs/user/masternodes/setup-testnet.rst:428
 msgid "Prepare a ProRegTx transaction"
 msgstr "Preparare una transazione ProRegTx"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:442
+#: ../../docs/user/masternodes/setup-testnet.rst:430
 msgid ""
 "A pair of BLS keys for the operator were already generated above, and the "
 "private key was entered on the masternode. The public key is used in this "
@@ -759,7 +761,7 @@ msgstr ""
 "e la chiave privata è stata inserita nel masternode. La chiave pubblica "
 "viene utilizzata in questa transazione come ``operatorPubKey``."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:446
+#: ../../docs/user/masternodes/setup-testnet.rst:434
 msgid ""
 "First, we need to get a new, unused address from the wallet to serve as the "
 "**owner key address** (``ownerKeyAddr``). This is not the same as the "
@@ -770,7 +772,7 @@ msgstr ""
 "(``ownerKeyAddr``). Questo non è lo stesso dell'indirizzo collaterale che "
 "contiene 1000 Dash. Genera un nuovo indirizzo come segue::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:455
+#: ../../docs/user/masternodes/setup-testnet.rst:443
 msgid ""
 "This address can also be used as the **voting key address** "
 "(``votingKeyAddr``). Alternatively, you can specify an address provided to "
@@ -782,7 +784,7 @@ msgstr ""
 "fornito dal delegato votante prescelto o semplicemente generare un nuovo "
 "indirizzo chiave di voto come segue::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:464
+#: ../../docs/user/masternodes/setup-testnet.rst:452
 msgid ""
 "Then either generate or choose an existing address to receive the **owner's "
 "masternode payouts** (``payoutAddress``). It is also possible to use an "
@@ -792,7 +794,7 @@ msgstr ""
 " masternode del proprietario** (``payoutAddress``). E' possibile utilizzare "
 "anche un indirizzo esterno al wallet::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:472
+#: ../../docs/user/masternodes/setup-testnet.rst:460
 msgid ""
 "You can also optionally generate and fund another address as the "
 "**transaction fee source** (``feeSourceAddress``). If you selected an "
@@ -803,7 +805,7 @@ msgstr ""
 "selezionato un indirizzo di pagamento esterno, devi specificare un indirizzo"
 " di origine della commissione."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:476
+#: ../../docs/user/masternodes/setup-testnet.rst:464
 msgid ""
 "Either the payout address or fee source address must have enough balance to "
 "pay the transaction fee, or the ``register_prepare`` transaction will fail."
@@ -812,7 +814,7 @@ msgstr ""
 "avere un saldo sufficiente per pagare la commissione di transazione, "
 "altrimenti la transazione \"register_prepare\" fallirà."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:480
+#: ../../docs/user/masternodes/setup-testnet.rst:468
 msgid ""
 "The private keys to the owner and fee source addresses must exist in the "
 "wallet submitting the transaction to the network. If your wallet is "
@@ -825,7 +827,7 @@ msgstr ""
 "sbloccato per eseguire i seguenti comandi. Sblocca il tuo portafoglio per 5 "
 "minuti::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:487
+#: ../../docs/user/masternodes/setup-testnet.rst:475
 msgid ""
 "We will now prepare an unsigned ProRegTx special transaction using the "
 "``protx register_prepare`` command. This command has the following syntax::"
@@ -834,7 +836,7 @@ msgstr ""
 " comando ``protx Register_prepare``. Questo comando ha la seguente "
 "sintassi::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:495
+#: ../../docs/user/masternodes/setup-testnet.rst:483
 msgid ""
 "Previously, ``protx register_prepare_legacy`` could be used to register a "
 "masternode with a legacy scheme BLS key. The legacy commands were deprecated"
@@ -843,7 +845,7 @@ msgid ""
 "BLS key pair <bls-generation>` instructions."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-testnet.rst:500
+#: ../../docs/user/masternodes/setup-testnet.rst:488
 msgid ""
 "Open a text editor such as notepad to prepare this command. Replace each "
 "argument to the command as follows:"
@@ -851,27 +853,29 @@ msgstr ""
 "Apri un editor di testo come Blocco note per preparare questo comando. "
 "Sostituisci ogni argomento del comando come segue:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:503
+#: ../../docs/user/masternodes/setup-testnet.rst:491
 msgid ""
 "``collateralHash``: The txid of the 1000 Dash collateral funding transaction"
 msgstr ""
 "``collateralHash``: il txid della transazione di finanziamento collaterale "
 "1000 Dash"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:504
+#: ../../docs/user/masternodes/setup-testnet.rst:492
 msgid ""
 "``collateralIndex``: The output index of the 1000 Dash funding transaction"
 msgstr ""
 "``collateralIndex``: l'indice di output della transazione di finanziamento "
 "1000 Dash"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:505
+#: ../../docs/user/masternodes/setup-testnet.rst:493
 msgid ""
 "``coreP2PAddrs``: Array of masternode address(es), in the format "
-"``x.x.x.x:yyyy``"
+"``x.x.x.x:yyyy``. Private (RFC 1918) addresses are rejected. Enter ``\"\"`` "
+"to register without an address and set it later with a :ref:`ProUpServTx "
+"<dip3-update-service>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-testnet.rst:506
+#: ../../docs/user/masternodes/setup-testnet.rst:496
 msgid ""
 "``ownerKeyAddr``: The new Dash address generated above for the owner/voting "
 "address"
@@ -879,7 +883,7 @@ msgstr ""
 "``ownerKeyAddr``: il nuovo indirizzo Dash generato sopra per l'indirizzo del"
 " proprietario/voto"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:507
+#: ../../docs/user/masternodes/setup-testnet.rst:497
 msgid ""
 "``operatorPubKey``: The BLS public key generated above (or provided by your "
 "hosting service)"
@@ -887,7 +891,7 @@ msgstr ""
 "``operatorPubKey``: la chiave pubblica BLS generata sopra (o fornita dal tuo"
 " servizio di hosting)"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:508
+#: ../../docs/user/masternodes/setup-testnet.rst:498
 msgid ""
 "``votingKeyAddr``: The new Dash address generated above, or the address of a"
 " delegate, used for proposal voting"
@@ -895,7 +899,7 @@ msgstr ""
 "``votingKeyAddr``: il nuovo indirizzo Dash generato sopra, o l'indirizzo di "
 "un delegato, utilizzato per la votazione della proposta"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:510
+#: ../../docs/user/masternodes/setup-testnet.rst:500
 msgid ""
 "``operatorReward``: The percentage of the block reward allocated to the "
 "operator as payment"
@@ -903,7 +907,7 @@ msgstr ""
 "``operatorReward``: La percentuale del premio in blocco assegnato "
 "all'operatore come pagamento"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:511
+#: ../../docs/user/masternodes/setup-testnet.rst:501
 msgid ""
 "``payoutAddress``: A new or existing Dash address to receive the owner's "
 "masternode rewards"
@@ -911,7 +915,7 @@ msgstr ""
 "``payoutAddress``: un indirizzo Dash nuovo o esistente per ricevere i premi "
 "masternode del proprietario"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:512
+#: ../../docs/user/masternodes/setup-testnet.rst:502
 msgid ""
 "``feeSourceAddress``: An (optional) address used to fund ProTx fee. "
 "``payoutAddress`` will be used if not specified."
@@ -919,7 +923,7 @@ msgstr ""
 "``feeSourceAddress``: un indirizzo (facoltativo) utilizzato per finanziare "
 "la tariffa ProTx. Se non specificato verrà utilizzato ``payoutAddress``."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:515
+#: ../../docs/user/masternodes/setup-testnet.rst:505
 msgid ""
 "Note that the operator is responsible for :ref:`specifying their own reward "
 "<dip3-update-service>` address in a separate ``update_service`` transaction "
@@ -932,17 +936,17 @@ msgstr ""
 "zero. Il proprietario della garanzia masternode non specifica l'indirizzo di"
 " pagamento dell'operatore."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:521
+#: ../../docs/user/masternodes/setup-testnet.rst:511
 msgid "Example (remove line breaks if copying)::"
 msgstr "Esempio (rimuovere le interruzioni di riga durante la copia)::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:534
-#: ../../docs/user/masternodes/setup-testnet.rst:563
-#: ../../docs/user/masternodes/setup-testnet.rst:590
+#: ../../docs/user/masternodes/setup-testnet.rst:529
+#: ../../docs/user/masternodes/setup-testnet.rst:558
+#: ../../docs/user/masternodes/setup-testnet.rst:585
 msgid "Output::"
 msgstr "Output::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:542
+#: ../../docs/user/masternodes/setup-testnet.rst:537
 msgid ""
 "Next we will use the ``collateralAddress`` and ``signMessage`` fields to "
 "sign the transaction, and the output of the ``tx`` field to submit the "
@@ -952,11 +956,11 @@ msgstr ""
 " per firmare la transazione e l'output del campo ``tx`` per inviare la "
 "transazione."
 
-#: ../../docs/user/masternodes/setup-testnet.rst:547
+#: ../../docs/user/masternodes/setup-testnet.rst:542
 msgid "Sign the ProRegTx transaction"
 msgstr "Firma la transazione ProRegTx"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:549
+#: ../../docs/user/masternodes/setup-testnet.rst:544
 msgid ""
 "We will now sign the content of the ``signMessage`` field using the private "
 "key for the collateral address as specified in ``collateralAddress``. Note "
@@ -975,16 +979,16 @@ msgstr ""
 "ugualmente possibile utilizzare la funzione di firma di un wallet hardware. "
 "Il comando assume la seguente sintassi::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:559
-#: ../../docs/user/masternodes/setup-testnet.rst:586
+#: ../../docs/user/masternodes/setup-testnet.rst:554
+#: ../../docs/user/masternodes/setup-testnet.rst:581
 msgid "Example::"
 msgstr "Esempio::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:569
+#: ../../docs/user/masternodes/setup-testnet.rst:564
 msgid "Submit the signed message"
 msgstr "Invia il messaggio firmato"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:571
+#: ../../docs/user/masternodes/setup-testnet.rst:566
 msgid ""
 "We will now submit the ProRegTx special transaction to the blockchain to "
 "register the masternode. This command must be sent from a Dash Core wallet "
@@ -998,11 +1002,11 @@ msgstr ""
 " poiché è coinvolta una commissione di transazione standard. Il comando "
 "assume la seguente sintassi::"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:579
+#: ../../docs/user/masternodes/setup-testnet.rst:574
 msgid "Where:"
 msgstr "Dove:"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:581
+#: ../../docs/user/masternodes/setup-testnet.rst:576
 msgid ""
 "``tx``: The serialized transaction previously returned in the ``tx`` output "
 "field from the ``protx register_prepare`` command"
@@ -1010,7 +1014,7 @@ msgstr ""
 "``tx``: La transazione serializzata precedentemente restituita nel campo di "
 "output ``tx`` dal comando ``protx Register_prepare``"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:583
+#: ../../docs/user/masternodes/setup-testnet.rst:578
 msgid ""
 "``sig``: The message signed with the collateral key from the ``signmessage``"
 " command"
@@ -1018,7 +1022,7 @@ msgstr ""
 "``sig``: il messaggio firmato con la chiave collaterale dal comando "
 "``signmessage``"
 
-#: ../../docs/user/masternodes/setup-testnet.rst:594
+#: ../../docs/user/masternodes/setup-testnet.rst:589
 msgid ""
 "Your masternode is now registered and will appear on the Deterministic "
 "Masternode List after the transaction is mined to a block. You can view this"

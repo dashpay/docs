@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:56+0000\n"
 "Last-Translator: VONCAN, 2023\n"
 "Language-Team: Russian (https://app.transifex.com/dash/teams/37570/ru/)\n"
@@ -208,19 +208,8 @@ msgid ""
 "access to your Dash funds. If you already have Dash Core installed, first "
 "ensure it has been updated to the latest version by clicking **Help > About "
 "Dash Core**. Compare this with the latest available version of `Dash Core on"
-" the website <https://www.dash.org/downloads/>`_ as follows:"
+" the website <https://www.dash.org/download/>`_ as follows:"
 msgstr ""
-"Одним из наиболее распространённых форматов резервного копирования кошельков"
-" является файл *wallet.dat* кошелька Dash Core. Прежде чем начать "
-"пользоваться кошельком, убедитесь, что у вас есть копия этого файла, "
-"хранящаяся в безопасном месте, на случай, если процесс восстановления "
-"случайно повредит ваш файл кошелька! В большинстве случаев резервные копии "
-"*wallet.dat* также будут защищены паролем, который нужно знать, чтобы "
-"восстановить доступ к вашим средствам DASH. Если у вас уже установлен Dash "
-"Core, сначала убедитесь, что он обновлён до последней версии, нажав **Помощь"
-" > О Dash Core**. Сравните версию вашего кошелька с последней доступной "
-"версией `Dash Core на сайте <https://www.dash.org/ru/downloads/>`_ как "
-"показано ниже:"
 
 #: ../../docs/user/wallets/recovery.rst:78
 msgid ""
@@ -379,31 +368,28 @@ msgstr ""
 #: ../../docs/user/wallets/recovery.rst:122
 msgid ""
 "Now open Dash Core and wait for blockchain synchronization to complete. Your"
-" wallet will be restored/upgraded and all balances should be displayed. You "
-"should ensure you have the correct password by trying to unlock your wallet "
-"from **Settings > Unlock Wallet** to make sure you can actually create "
+" wallet will be restored and all balances should be displayed. You should "
+"ensure you have the correct password by trying to unlock your wallet from "
+"**Settings > Unlock Wallet** to make sure you can actually create "
 "transactions using your balances. If you have any problems with your balance"
 " not appearing, try to force a rescan of the blockchain by going to **Window"
-" > Wallet Repair** and selecting **Rescan blockchain files**. **Rebuild "
-"index** may also help. Dash Core will restart and perform a full scan of the"
-" blockchain."
+" > Repair** and clicking **Rescan Chain (full)**. Dash Core will perform a "
+"full scan of the blockchain without restarting. **Rebuild Index** may also "
+"help, but it restarts Dash Core."
 msgstr ""
-"Теперь откройте кошелёк Dash Core и дождитесь завершения синхронизации с "
-"блокчейном. Ваш кошелёк будет восстановлен/обновлён, а все балансы должны "
-"отобразиться на экране. Вы должны убедиться, что имеете правильный пароль, "
-"попытавшись разблокировать кошелёк с помощью **Настройки» > Разблокировать "
-"кошелёк**, чтобы удостовериться, что вы действительно можете создавать "
-"транзакции, используя свои балансы. Если у вас возникли проблемы с "
-"отсутствием баланса, попробуйте принудительно выполнить повторное "
-"сканирование блокчейна, перейдя в **Инструменты > Ремонт кошелька** и выбрав"
-" **Пересканировать блокчейн**. Также может помочь опция **Перестроить "
-"индекс**. Dash Core перезапустится и выполнит полное сканирование блокчейна."
 
-#: ../../docs/user/wallets/recovery.rst:137
+#: ../../docs/user/wallets/recovery.rst:135
 msgid "Forcing Dash Core to rescan the blockchain"
 msgstr "Принуждение Dash Core к пересканированию блокчейна"
 
-#: ../../docs/user/wallets/recovery.rst:139
+#: ../../docs/user/wallets/recovery.rst:141
+msgid ""
+"If you restored a legacy wallet, such as a wallet created by an older "
+"version of Dash Core, you can convert it to a descriptor wallet by clicking "
+"**File > Migrate Wallet**. See :ref:`dashcore-migrate-wallet` for details."
+msgstr ""
+
+#: ../../docs/user/wallets/recovery.rst:146
 msgid ""
 "At this stage, recovery is complete and you should make another backup using"
 " **File > Backup Wallet** or following the instructions :ref:`here "
@@ -420,11 +406,11 @@ msgstr ""
 "`Reddit <https://www.reddit.com/r/dashpay/>`_ или на канале #help-desk в "
 "`Dash Discord <http://dashchat.org/>`_."
 
-#: ../../docs/user/wallets/recovery.rst:149
+#: ../../docs/user/wallets/recovery.rst:156
 msgid "Dash Android"
 msgstr "Dash на платформе Android"
 
-#: ../../docs/user/wallets/recovery.rst:151
+#: ../../docs/user/wallets/recovery.rst:158
 msgid ""
 "Similar to Dash Core wallet, Dash Wallet for Android can restore your wallet"
 " from a file. To restore this wallet on another device, simply copy the "
@@ -445,7 +431,7 @@ msgstr ""
 "внешний адрес, поскольку восстановление кошелька приведет к замене "
 "существующего кошелька!"
 
-#: ../../docs/user/wallets/recovery.rst:160
+#: ../../docs/user/wallets/recovery.rst:167
 msgid ""
 "Select **Restore from file** from the menu at the bottom of the main page, "
 "locate your file, and enter your file's password when prompted. This may "
@@ -456,7 +442,7 @@ msgstr ""
 " Это может занять некоторое время, по завершении которого будет отображен "
 "ваш баланс."
 
-#: ../../docs/user/wallets/recovery.rst:166
+#: ../../docs/user/wallets/recovery.rst:173
 msgid ""
 "For devices that already have an active wallet, first write down the "
 "existing recovery phrase as a backup. Click the menu button on the bottom "
@@ -472,17 +458,17 @@ msgstr ""
 "сбросьте кошелек, выбрав опцию **Security > Reset Wallet**, а затем "
 "приступайте к восстановлению файла резервной копии."
 
-#: ../../docs/user/wallets/recovery.rst:178
+#: ../../docs/user/wallets/recovery.rst:185
 msgid "*Restoring a file backup using Dash Wallet for Android*"
 msgstr ""
 "*Восстановление резервной копии из файла при помощи кошелька Dash для "
 "Android*"
 
-#: ../../docs/user/wallets/recovery.rst:181
+#: ../../docs/user/wallets/recovery.rst:188
 msgid "Recovery Phrases"
 msgstr "Фразы для восстановления"
 
-#: ../../docs/user/wallets/recovery.rst:183
+#: ../../docs/user/wallets/recovery.rst:190
 msgid ""
 "If you have a 12-word phrase and feel certain your backup was made on an iOS"
 " or Android mobile device, follow these instructions."
@@ -490,11 +476,11 @@ msgstr ""
 "Если у вас есть фраза из 12 слов и вы уверены, что сделали резервную копию "
 "на мобильном устройстве на базе iOS или Android - следуйте инструкциям ниже."
 
-#: ../../docs/user/wallets/recovery.rst:189
+#: ../../docs/user/wallets/recovery.rst:196
 msgid "12-word phrase on Android"
 msgstr "Фраза из 12 слов для устройств на Android"
 
-#: ../../docs/user/wallets/recovery.rst:191
+#: ../../docs/user/wallets/recovery.rst:198
 msgid ""
 "Ensure your Dash wallet is fully updated in the Play Store, then open Dash. "
 "If you have an existing balance, either view and write down your recovery "
@@ -506,7 +492,7 @@ msgstr ""
 "запишите фразу восстановления, либо переведите баланс на внешний адрес, "
 "поскольку восстановление кошелька приведет к замене существующего кошелька."
 
-#: ../../docs/user/wallets/recovery.rst:196
+#: ../../docs/user/wallets/recovery.rst:203
 msgid ""
 "Select **Restore from recovery phrase** from the menu at the bottom of the "
 "main page, and enter your 12-word phrase when prompted."
@@ -514,7 +500,7 @@ msgstr ""
 "Выберите пункт **Восстановить из фразы восстановления** в меню внизу главной"
 " страницы и введите фразу из 12 слов, когда появится запрос."
 
-#: ../../docs/user/wallets/recovery.rst:201
+#: ../../docs/user/wallets/recovery.rst:208
 msgid ""
 "For devices that already have an active wallet, first write down the "
 "existing recovery phrase as a backup. Click the menu button on the bottom "
@@ -530,17 +516,17 @@ msgstr ""
 "сбросьте кошелек, выбрав опцию **Security > Reset Wallet**, а затем "
 "приступайте к восстановлению фразы восстановления."
 
-#: ../../docs/user/wallets/recovery.rst:213
+#: ../../docs/user/wallets/recovery.rst:220
 msgid "*Restoring a 12-word recovery phrase using Dash wallet for Android*"
 msgstr ""
 "*Восстановление с помощью фразы для восстановления из 12 слов с "
 "использованием кошелька Dash для Android*"
 
-#: ../../docs/user/wallets/recovery.rst:218
+#: ../../docs/user/wallets/recovery.rst:225
 msgid "12-word phrase on iOS"
 msgstr "Фраза из 12 слов для iOS"
 
-#: ../../docs/user/wallets/recovery.rst:220
+#: ../../docs/user/wallets/recovery.rst:227
 msgid ""
 "Ensure your Dash wallet is fully updated in the App Store, then open Dash. "
 "If this is the first time you are opening the app, you can enter your "
@@ -557,7 +543,7 @@ msgstr ""
 "на какой-то внешний адрес, так как при восстановлении кошелька ваш "
 "существующий файл кошелька будет заменён новым!"
 
-#: ../../docs/user/wallets/recovery.rst:227
+#: ../../docs/user/wallets/recovery.rst:234
 msgid ""
 "Tap the menu button in the bottom right corner, select **Security > Reset "
 "wallet**. Tap **Continue** and enter your current wallet recovery phrase, "
@@ -569,17 +555,17 @@ msgstr ""
 "восстановления кошелька, после чего приложение перезагрузится и снова "
 "появится возможность **Восстановить кошелек**."
 
-#: ../../docs/user/wallets/recovery.rst:245
+#: ../../docs/user/wallets/recovery.rst:252
 msgid "*Restoring a 12-word recovery phrase using Dash wallet for iOS*"
 msgstr ""
 "*Восстановление с помощью фразы для восстановления из 12 слов с "
 "использованием кошелька Dash для iOS*"
 
-#: ../../docs/user/wallets/recovery.rst:250
+#: ../../docs/user/wallets/recovery.rst:257
 msgid "12/13-word phrase on Dash Electrum"
 msgstr "Фраза из 12/13 слов для кошелька Dash Electrum"
 
-#: ../../docs/user/wallets/recovery.rst:252
+#: ../../docs/user/wallets/recovery.rst:259
 msgid ""
 "Ensure you are using the latest version of Dash Electrum according to the "
 "installation instructions :ref:`here <electrum-installation>`. Dash Electrum"
@@ -600,17 +586,17 @@ msgstr ""
 "для своего кошелька и нажмите **Далее** для восстановления ваших адресов из "
 "фразы восстановления."
 
-#: ../../docs/user/wallets/recovery.rst:274
+#: ../../docs/user/wallets/recovery.rst:281
 msgid "*Restoring a 12-word recovery phrase using Dash Electrum*"
 msgstr ""
 "*Восстановление с помощью фразы для восстановления из 12 слов с "
 "использованием Dash Electrum*"
 
-#: ../../docs/user/wallets/recovery.rst:279
+#: ../../docs/user/wallets/recovery.rst:286
 msgid "Hardware wallet recovery phrases"
 msgstr "Фразы для восстановления аппаратного кошелька"
 
-#: ../../docs/user/wallets/recovery.rst:281
+#: ../../docs/user/wallets/recovery.rst:288
 msgid ""
 "If your 12, 18 or 24-word recovery phrase was generated by a hardware "
 "wallet, follow these instructions:"
@@ -618,7 +604,7 @@ msgstr ""
 "Если ваша фраза, состоящая из 12, 18 или 24 слов была сгенерирована "
 "аппаратным кошельком - следуйте инструкциям ниже:"
 
-#: ../../docs/user/wallets/recovery.rst:284
+#: ../../docs/user/wallets/recovery.rst:291
 msgid ""
 "`KeepKey <https://shapeshift.zendesk.com/hc/en-us/articles/360014555779-How-"
 "Do-I-Recover-On-My-KeepKey->`_"
@@ -626,7 +612,7 @@ msgstr ""
 "`KeepKey <https://shapeshift.zendesk.com/hc/en-us/articles/360014555779-How-"
 "Do-I-Recover-On-My-KeepKey->`_"
 
-#: ../../docs/user/wallets/recovery.rst:285
+#: ../../docs/user/wallets/recovery.rst:292
 msgid ""
 "`Ledger Nano S <https://support.ledger.com/hc/en-"
 "us/articles/4404382560913-Restore-your-Ledger-accounts-with-your-recovery-"
@@ -636,15 +622,15 @@ msgstr ""
 "us/articles/4404382560913-Restore-your-Ledger-accounts-with-your-recovery-"
 "phrase?support=true>`_"
 
-#: ../../docs/user/wallets/recovery.rst:286
+#: ../../docs/user/wallets/recovery.rst:293
 msgid "`Trezor <https://doc.satoshilabs.com/trezor-user/recovery.html>`_"
 msgstr "`Trezor <https://doc.satoshilabs.com/trezor-user/recovery.html>`_"
 
-#: ../../docs/user/wallets/recovery.rst:291
+#: ../../docs/user/wallets/recovery.rst:298
 msgid "Restoring an iOS wallet in Dash Electrum"
 msgstr "Восстановление кошелька iOS при помощи Dash Electrum"
 
-#: ../../docs/user/wallets/recovery.rst:293
+#: ../../docs/user/wallets/recovery.rst:300
 msgid ""
 "You can use your Dash iOS recovery phrase with Dash Electrum to recover "
 "funds if you lose access to your iOS device for any reason. However, since "
@@ -669,7 +655,7 @@ msgstr ""
 "чтобы убедиться, что стандартные процедуры резервного копирования работают "
 "должным образом."
 
-#: ../../docs/user/wallets/recovery.rst:304
+#: ../../docs/user/wallets/recovery.rst:311
 msgid ""
 "Recovery takes place in two steps. First, we will convert the Dash iOS "
 "recovery phrase into an xprv key. In the second step, we will import the "
@@ -679,11 +665,11 @@ msgstr ""
 "восстановления Dash iOS в ключ xprv. На втором шаге импортируем ключ xprv в "
 "кошелёк Dash Electrum."
 
-#: ../../docs/user/wallets/recovery.rst:309
+#: ../../docs/user/wallets/recovery.rst:316
 msgid "Retrieving the correct Dash iOS xprv key"
 msgstr "Получение правильного ключа xprv для Dash на iOS"
 
-#: ../../docs/user/wallets/recovery.rst:311
+#: ../../docs/user/wallets/recovery.rst:318
 msgid ""
 "Go to the `BIP39 Mnemonic Code Converter <https://iancoleman.io/bip39/>`_ "
 "page. This is a useful tool for manipulating/displaying BIP32/39 seed data. "
@@ -700,59 +686,59 @@ msgstr ""
 "<https://github.com/iancoleman/bip39#standalone-offline-version>`_. Как "
 "только инструмент будет загружен в ваш браузер, следуйте следующим шагам:"
 
-#: ../../docs/user/wallets/recovery.rst:319
+#: ../../docs/user/wallets/recovery.rst:326
 msgid "Enter your 12 word seed phrase in the **BIP39 Mnemonic** field."
 msgstr ""
 "Введите вашу сид-фразу, состоящую из 12 слов в поле **BIP39 Mnemonic**."
 
-#: ../../docs/user/wallets/recovery.rst:320
+#: ../../docs/user/wallets/recovery.rst:327
 msgid "Leave **BIP39 Passphrase** blank."
 msgstr "Покиньте вкладку **BIP39 Passphrase**."
 
-#: ../../docs/user/wallets/recovery.rst:321
+#: ../../docs/user/wallets/recovery.rst:328
 msgid "Set coin to **Dash**."
 msgstr "Переключите валюту на **Dash**."
 
-#: ../../docs/user/wallets/recovery.rst:322
+#: ../../docs/user/wallets/recovery.rst:329
 msgid "Under **Derivation Path**, click the **BIP44** tab."
 msgstr "Под **Derivation Path**, кликните на вкладку **BIP44**."
 
-#: ../../docs/user/wallets/recovery.rst:323
+#: ../../docs/user/wallets/recovery.rst:330
 msgid "Copy the value shown in **Account Extended Private Key**."
 msgstr ""
 "Скопируйте значение показанное в поле **Account Extended Private Key**."
 
-#: ../../docs/user/wallets/recovery.rst:326
+#: ../../docs/user/wallets/recovery.rst:333
 msgid "Importing the xprv key into Dash Electrum"
 msgstr "Импортируйте ключ xprv в кошелёк Dash Electrum"
 
-#: ../../docs/user/wallets/recovery.rst:328
+#: ../../docs/user/wallets/recovery.rst:335
 msgid "Open Dash Electrum and click **File** -> **New/Restore**."
 msgstr ""
 "Откройте кошелёк Dash Electrum и кликните **Файл** -> "
 "**Создать/Восстановить**."
 
-#: ../../docs/user/wallets/recovery.rst:329
+#: ../../docs/user/wallets/recovery.rst:336
 msgid "Type a name for your wallet."
 msgstr "Наберите имя вашего кошелька."
 
-#: ../../docs/user/wallets/recovery.rst:330
+#: ../../docs/user/wallets/recovery.rst:337
 msgid "Select **Standard wallet**."
 msgstr "Выберите **Стандартный кошелёк**"
 
-#: ../../docs/user/wallets/recovery.rst:331
+#: ../../docs/user/wallets/recovery.rst:338
 msgid "Select **Use public or private keys**."
 msgstr "Выберите **Use public or private keys**."
 
-#: ../../docs/user/wallets/recovery.rst:332
+#: ../../docs/user/wallets/recovery.rst:339
 msgid "Paste in your value from **Account Extended Private Key**."
 msgstr "Вставьте значение из поля **Account Extended Private Key**."
 
-#: ../../docs/user/wallets/recovery.rst:333
+#: ../../docs/user/wallets/recovery.rst:340
 msgid "Optionally enter a password."
 msgstr "При желании введите пароль."
 
-#: ../../docs/user/wallets/recovery.rst:335
+#: ../../docs/user/wallets/recovery.rst:342
 msgid ""
 "Dash Electrum should now detect your Dash iOS balance and you should have "
 "complete access to your funds. The seed phrase won't be available in Dash "
@@ -769,7 +755,7 @@ msgstr ""
 "новый кошелек Dash Electrum и следовать :ref:`стандартные шаги резервного "
 "копирования <electrum-backup>`."
 
-#: ../../docs/user/wallets/recovery.rst:342
+#: ../../docs/user/wallets/recovery.rst:349
 msgid ""
 "Older versions of the Dash iOS wallet used **BIP32** addresses under the "
 "``m/0'`` derivation path. The wallet should migrate these funds over to "
@@ -789,11 +775,11 @@ msgstr ""
 "electrum-dash-wallet-tested.8335/>`_ для дальнейшей дискуссии по этому "
 "процессу."
 
-#: ../../docs/user/wallets/recovery.rst:354
+#: ../../docs/user/wallets/recovery.rst:361
 msgid "Private Keys"
 msgstr "Приватные ключи"
 
-#: ../../docs/user/wallets/recovery.rst:356
+#: ../../docs/user/wallets/recovery.rst:363
 msgid ""
 "Most wallets offer a function to import an address from a private key, see "
 "the documentation for your wallet for specific instructions. While private "
@@ -815,33 +801,40 @@ msgstr ""
 " или для `iOS <https://app.apple.com/us/app/quick-scan-qr-code-"
 "reader/id483336864>`_), чтобы сначала прочитать код."
 
-#: ../../docs/user/wallets/recovery.rst:365
+#: ../../docs/user/wallets/recovery.rst:372
 msgid ""
 "First, start Dash Core and unlock your wallet by selecting **Settings > "
 "Unlock Wallet**. Enter your password, then open the debug console by "
 "selecting **Window > Console**. In the console, type the following, "
-"replacing the example private key with your key::"
+"replacing the example private key with your key, to calculate the checksum "
+"of a descriptor containing the key::"
 msgstr ""
-"Сначала, запустите Dash Core и разблокируйте свой кошелёк, нажав **Настройки"
-" > Разблокировать кошелек**. Введите свой пароль, затем откройте консоль "
-"отладки нажав **Окно> Консоль**. В консоли наберите следующее, заменив "
-"образец приватного ключа своим ключом::"
 
-#: ../../docs/user/wallets/recovery.rst:375
+#: ../../docs/user/wallets/recovery.rst:380
+msgid ""
+"Copy the value of the ``checksum`` field from the result. Then import the "
+"key by typing the following, replacing the example private key with your key"
+" and ``ywcdk0k6`` with your checksum::"
+msgstr ""
+
+#: ../../docs/user/wallets/recovery.rst:389
 msgid "Importing a private key using the debug console in Dash Core wallet"
 msgstr ""
 "Импорт приватного ключа с использованием консоли отладки в кошельке Dash "
 "Core"
 
-#: ../../docs/user/wallets/recovery.rst:377
+#: ../../docs/user/wallets/recovery.rst:395
 msgid ""
 "Dash Core will rescan the blockchain for transactions involving the public "
-"address of this key and enter the transactions and balance in your wallet."
+"address of this key and enter the transactions and balance in your wallet. A"
+" ``timestamp`` of ``0`` scans the entire blockchain, so this may take some "
+"time. The console keeps the commands you enter, including your private key, "
+"in its history until you close Dash Core, so restart Dash Core once the "
+"import finishes. If you are using a legacy wallet, import the key with "
+"``importprivkey <your private key in WIF>`` instead."
 msgstr ""
-"Dash Core пересканирует блокчейн для транзакций, использующих публичный "
-"адрес этого ключа и покажет транзакции и баланс в вашем кошельке."
 
-#: ../../docs/user/wallets/recovery.rst:381
+#: ../../docs/user/wallets/recovery.rst:403
 msgid ""
 "The private key must be in wallet import format (WIF). If your key is "
 "encrypted using BIP38 (key begins with 6P instead of 7), you must first "
@@ -860,18 +853,18 @@ msgstr ""
 "будут расшифрованы. Найдите ключ, который называется **Private Key WIF** и "
 "импортируйте его в свой кошелёк."
 
-#: ../../docs/user/wallets/recovery.rst:396
+#: ../../docs/user/wallets/recovery.rst:418
 msgid ""
 "*Decrypting a BIP38 encrypted key to WIF for import in Dash Core wallet*"
 msgstr ""
 "*Расшифровка закондированного в BIP38 ключа в формат WIF для импорта в "
 "кошелёк Dash Core*"
 
-#: ../../docs/user/wallets/recovery.rst:399
+#: ../../docs/user/wallets/recovery.rst:421
 msgid "Forgotten Passwords"
 msgstr "Забытые пароли"
 
-#: ../../docs/user/wallets/recovery.rst:401
+#: ../../docs/user/wallets/recovery.rst:423
 msgid ""
 "In most cases, if you selected a strong password and have forgotten or lost "
 "it, there is practically no hope of recovery. The encryption used by the "
@@ -895,11 +888,11 @@ msgstr ""
 "Bitcoin Core, большинство подходов к применению полного перебора для взлома "
 "Биткойн-кошелька также будут работать и для кошельков Dash."
 
-#: ../../docs/user/wallets/recovery.rst:412
+#: ../../docs/user/wallets/recovery.rst:434
 msgid "`Wallet Recovery Services <https://www.walletrecoveryservices.com/>`_"
 msgstr ""
 "Сервисы восстановления кошельков <https://www.walletrecoveryservices.com/>`_"
 
-#: ../../docs/user/wallets/recovery.rst:413
+#: ../../docs/user/wallets/recovery.rst:435
 msgid "`BTCRecover <https://github.com/gurnec/btcrecover>`_"
 msgstr "`BTCRecover <https://github.com/gurnec/btcrecover>`_"
