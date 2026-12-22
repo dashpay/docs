@@ -56,6 +56,54 @@ Note that the following commands have been modified to support InstantSend:
    - :ref:`listtransactions <api-rpc-wallet-listtransactions>`
    - :ref:`listsinceblock <api-rpc-wallet-listsinceblock>`
 
+.. versionadded:: v24.1.0
+
+  JSON-RPC 2.0 is supported for requests that include ``"jsonrpc": "2.0"``.
+  Responses to these requests contain either ``result`` or ``error``, but not
+  both, and RPC errors are returned with HTTP status 200. Requests without an
+  ``id`` are notifications and receive an empty response with HTTP status 204.
+  Responses to all other requests are unchanged, so existing integrations do not
+  need to be updated.
+
+.. _integration-fees:
+
+Transaction Fees
+----------------
+
+The default minimum relay fee is 1 duff per byte. Dash Core 24.1.0 raises it to
+100 duffs per byte once masternodes have signalled the change on the blockchain.
+Software that pays a fixed fee of 1 duff per byte should be updated to pay 100
+duffs per byte.
+
+After the change takes effect, a transaction that pays less is only relayed if
+the coins it spends are old enough to earn a discount. For example, a wallet
+that holds 1 DASH in a single coin can make about one payment per day at 1 duff
+per byte, because change starts without a discount. This also applies to asset
+lock transactions. The discount is intended to give wallets time to update and
+may be removed in a future release, so do not rely on it.
+
+To use the current fee rate instead of a fixed value, read ``relayfee`` from
+:ref:`getnetworkinfo <api-rpc-network-getnetworkinfo>`, or ``minrelaytxfee`` and
+``mempoolminfee`` from :ref:`getmempoolinfo <api-rpc-blockchain-getmempoolinfo>`.
+These fields show the rate before any discount, in DASH per kB. The
+``agedcoinrelayfee`` field shows the lowest discounted rate.
+
+Non-Standard Outputs
+--------------------
+
+.. versionchanged:: v24.1.0
+
+  Nodes no longer relay transactions that create pay-to-public-key (P2PK) or
+  bare multisig outputs by default.
+
+Use P2PKH or P2SH outputs instead. Submitting a transaction that creates one of
+these outputs using ``sendrawtransaction`` fails with error code -26 and the
+reason ``p2pk`` or ``bare-multisig``. Masternodes also do not lock these
+transactions with InstantSend before they are mined. Nodes that set
+``permitbaremultisig=1`` accept bare multisig outputs. There is no option to
+accept P2PK outputs on mainnet. Spending existing outputs of either type is not
+affected.
+
 Platform Addresses
 ------------------
 
