@@ -60,11 +60,16 @@ Note that the following commands have been modified to support InstantSend:
 
   JSON-RPC 2.0 is supported for requests that include ``"jsonrpc": "2.0"``.
   Responses to these requests contain either ``result`` or ``error``, but not
-  both, and RPC errors are returned with HTTP status 200. JSON-RPC 2.0 requests
-  without an ``id`` are notifications and receive an empty response with HTTP
-  status 204.
-  Responses to all other requests are unchanged, so existing integrations do not
-  need to be updated.
+  both, and errors from RPC commands are returned with HTTP status 200. JSON-RPC
+  2.0 requests without an ``id`` are notifications and receive an empty response
+  with HTTP status 204.
+
+  Earlier versions ignored the ``jsonrpc`` field, so check integrations that
+  already send ``"jsonrpc": "2.0"``. They now receive the new response format and
+  HTTP status codes. Requests with any value other than the string ``"1.0"`` or
+  ``"2.0"`` are rejected with error code -32600. All other requests keep the
+  previous response format, except that the response no longer contains an ``id``
+  if the request had none.
 
 .. _integration-fees:
 

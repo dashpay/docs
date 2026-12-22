@@ -1106,9 +1106,12 @@ shared_register_prepare`` command:
 #. Click **Copy Approval** and send the approval to the person collecting them.
    To add approvals from other participants, including those created with the
    ``protx shared_sign`` command, click **Paste**.
-#. When all participants have approved, click **Sign Funding** to sign your
-   inputs. Then click **Copy Transaction** to pass the transaction on to the next
-   signer, or click **Broadcast** if all inputs are signed.
+#. When all participants have approved, the person collecting the approvals
+   clicks **Copy Transaction** and sends the transaction to the other
+   participants, who click **Paste** to load it.
+#. Click **Sign Funding** to sign your inputs. Then click **Copy Transaction** to
+   pass the transaction on to the next signer, or click **Broadcast** if all
+   inputs are signed.
 
 After the registration
 ----------------------
