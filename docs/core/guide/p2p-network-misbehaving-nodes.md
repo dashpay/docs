@@ -58,7 +58,6 @@ Furthermore, a few additional changes are introduced to how discouraged addresse
 | LLMQ ChainLock | Invalid | 10 | Invalid ChainLock message (`clsig` message)
 | LLMQ ChainLock | Unrequested | 10 | Peer sent a ChainLock that was not requested from it ([`clsig` message](../reference/p2p-network-instantsend-messages.md#clsig))
 | LLMQ Commitment | Unrequested | 10 | Peer sent a final commitment that was not requested from it ([`qfcommit` message](../reference/p2p-network-quorum-messages.md#qfcommit))
-| LLMQ Commitment | Stale Commitment | **100** | Peer with protocol version 70239 or higher relayed a commitment for a quorum more than one DKG interval old (`qfcommit` message)
 | LLMQ Commitment | Null QcTx | **100** | Peer relayed a block with a null commitment
 | LLMQ Commitment | Invalid LLMQ Type | **100** | Peer relayed a block containing an invalid LLMQ Type
 | LLMQ Commitment | Invalid Height | **100** | Peer relayed a block that is not the first block in the DKG interval
@@ -97,7 +96,7 @@ Furthermore, a few additional changes are introduced to how discouraged addresse
 | CoinJoin | Signature  | 10 | Peer relayed a message with an invalid signature (`dsq` message)
 | CoinJoin | Invalid DSTX | 10 | Peer relayed a CoinJoin broadcast transaction with an invalid structure or signature ([`dstx` message](../reference/p2p-network-privatesend-messages.md#dstx))
 | CoinJoin | Unverifiable DSTX | 1 | Peer relayed a CoinJoin broadcast transaction from an unknown masternode, or one that is only valid under rules activating at the next block (`dstx` message)
-| Spork | Invalid Time | **100** | Peer relayed a spork with a timestamp too far in the future (`spork` message)
+| Spork | Invalid Time | **100** | Peer relayed a spork with a timestamp too far in the future (`spork` message). As of Dash Core 24.1.0, spork penalties only apply on test networks since mainnet nodes ignore `spork` messages
 | Spork | Signature  | **100** | Peer relayed a spork with an invalid signature (`spork` message)
 | Spork | Malformed | **100** | Peer relayed a spork that could not be deserialized ([`spork` message](../reference/p2p-network-control-messages.md#spork))
 | Platform | Unknown Masternode | 1 | Ban message references a ProTx hash not in the masternode list ([`platformban` message](../reference/p2p-network-masternode-messages.md#platformban))
