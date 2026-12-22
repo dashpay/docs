@@ -312,7 +312,9 @@ options in ``dash.conf``, make sure they match:
 - ``maxuploadtarget=0``, so uploads are not limited
 - No transaction relay or mempool limit stricter than the default, such as a
   smaller ``maxmempool``, a shorter ``mempoolexpiry`` or a higher
-  ``minrelaytxfee``
+  ``minrelaytxfee`` or ``agedcoinrelayfee``. Do not set ``minrelaytxfee`` to
+  follow the :ref:`relay fee increase <integration-fees>` in Dash Core 24.1.0.
+  The default changes automatically.
 
 Press **Ctrl + X** to close the editor and **Y** and **Enter** save the
 file. You can now start running Dash on the masternode to begin
@@ -744,6 +746,26 @@ Console** and entering the following command::
 similar to the value provided in the past by the** ``masternode genkey``
 **command.**
 
+Starting with Dash Core 24.1.0, you can generate the key pair from your wallet's
+recovery phrase instead, so that the phrase also backs up the operator key. This
+requires a descriptor wallet with a recovery phrase. Unlock the wallet if it is
+encrypted, then enter the following command::
+
+  getnewoperatorkey
+
+  {
+    "index": 0,
+    "secret": "0be5a0201aa5aa1ba8490fb56aff3805ec79c4e17f1d6b25659528a7d9cb4cd0",
+    "public": "b8d1eaf89f13d0789732181a2c606b0b61a0c190ff6bf761f3404ae528518cb652de9d0128fb97a8c04a27fc99ca6e98",
+    "scheme": "basic"
+  }
+
+Each call returns the next key. Record the ``index`` so you can display the key
+again using ``getoperatorkey <index>``. If you restored the wallet from a
+recovery phrase that was used before, run ``rescanblockchain`` and wait for it to
+finish before requesting a new key. See the :doc:`wallet RPC reference
+</docs/core/api/remote-procedure-calls-wallet>` for details.
+
 Add the private key to your masternode configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -989,9 +1011,7 @@ contributions, after any operator reward has been paid.
 
 .. note::
 
-  Shared masternodes require the v24 hard fork. The **Shared Masternode…**
-  button is disabled until the hard fork is active on the network. Evonodes
-  cannot use shared collateral yet.
+  Evonodes cannot use shared collateral yet.
 
 One person acts as the **coordinator** and enters the participants, masternode
 settings and exit terms. Everyone else is a **participant** who pastes the
@@ -1070,6 +1090,25 @@ Participant steps
 If you need to withdraw before the registration is broadcast, click **Release
 my coins** to release the coins reserved for your share. Reserved coins are
 released automatically after the registration is broadcast.
+
+Registrations prepared in the console
+-------------------------------------
+
+Starting with Dash Core 24.1.0, participants can also use the wizard to review
+and sign a registration that was prepared using the ``protx
+shared_register_prepare`` command:
+
+#. Copy the raw transaction hex you received, click **Shared Masternode…** on
+   the **Masternodes** tab and then click **Paste From Clipboard**. The **Shared
+   Masternode Registration** window opens.
+#. Check all terms, especially the amount and addresses of your share, then
+   click **Approve**.
+#. Click **Copy Approval** and send the approval to the person collecting them.
+   To add approvals from other participants, including those created with the
+   ``protx shared_sign`` command, click **Paste**.
+#. When all participants have approved, click **Sign Funding** to sign your
+   inputs. Then click **Copy Transaction** to pass the transaction on to the next
+   signer, or click **Broadcast** if all inputs are signed.
 
 After the registration
 ----------------------
