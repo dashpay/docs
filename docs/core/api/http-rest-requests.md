@@ -721,6 +721,10 @@ Result (whitespace added):
 
 The `GET deploymentinfo` operation returns an object containing various state info regarding deployments of consensus changes, either at the current chain tip or at a specified block.  The output is the same as the [`getdeploymentinfo` RPC](../api/remote-procedure-calls-blockchain.md#getdeploymentinfo).  Supports only `json` as output format.
 
+:::{versionchanged} 24.1.0
+`v24` is now a `buried` deployment, returned with only `type`, `active` and `height`.
+:::
+
 *Request*
 
 ``` text
@@ -743,7 +747,7 @@ Name | Type | Presence | Description
 →<br>`height` | number (int) | Required<br>(exactly 1) | The requested block height (or tip)
 →<br>`deployments` | object | Required<br>(exactly 1) | Deployments, keyed by name
 
-*Examples from Dash Core 24.0.0*
+*Examples from Dash Core 24.1.0*
 
 Get deployment info at the current chain tip in JSON:
 
@@ -754,14 +758,14 @@ curl http://localhost:19898/rest/deploymentinfo.json
 Get deployment info at a specific block in JSON:
 
 ``` bash
-curl http://localhost:19898/rest/deploymentinfo/7eb869708e039232262c452bf6c6789f81a78de39c2dc5171b4b52a82e068b79.json
+curl http://localhost:19898/rest/deploymentinfo/0dcc7afdef233593e9acefb676a082cf8f77ba5bc78121b39fab7fa13d1c8984.json
 ```
 
 Result for the specific block (whitespace added, truncated):
 
 ``` json
 {
-  "hash": "7eb869708e039232262c452bf6c6789f81a78de39c2dc5171b4b52a82e068b79",
+  "hash": "0dcc7afdef233593e9acefb676a082cf8f77ba5bc78121b39fab7fa13d1c8984",
   "height": 606,
   "deployments": {
     "bip34": {
@@ -780,6 +784,11 @@ Result for the specific block (whitespace added, truncated):
       "height": 600
     },
     "v24": {
+      "type": "buried",
+      "active": true,
+      "height": 432
+    },
+    "evo_shares": {
       "type": "bip9",
       "active": false,
       "bip9": {
@@ -1212,19 +1221,22 @@ GET /mempool/info.json
 Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | A object containing information about the memory pool
-→<br>`loaded` | bool | Required<br>(exactly 1) | True if the mempool is fully loaded
+→<br>`loaded` | bool | Required<br>(exactly 1) | True if the initial attempt to load the saved mempool finished
 →<br>`size` | number (int) | Required<br>(exactly 1) | The number of transactions currently in the memory pool
 →<br>`bytes` | number (int) | Required<br>(exactly 1) | The total number of bytes in the transactions in the memory pool
 →<br>`usage` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>Total memory usage for the mempool in bytes
 →<br>`total_fee` | number (Dash) | Required<br>(exactly 1) | Total fees for the mempool in DASH, ignoring fees modified through the [`prioritisetransaction` RPC](../api/remote-procedure-calls-mining.md#prioritisetransaction)
 →<br>`maxmempool` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.12.0*<br><br>Maximum memory usage for the mempool in bytes
-→<br>`mempoolminfee` | number (Dash) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.12.0*<br><br>Minimum fee rate in DASH/kB for a transaction to be accepted.  This is the maximum of `minrelaytxfee` and the minimum mempool fee
-→<br>`minrelaytxfee` | number (Dash) | Required<br>(exactly 1) | Current minimum relay fee rate for transactions, in DASH/kB
+→<br>`mempoolminfee` | number (Dash) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.12.0*<br><br>Minimum fee rate in DASH/kB for a transaction to be accepted, before the coin age discount (see `agedcoinrelayfee`).  This is the maximum of `minrelaytxfee` and the minimum mempool fee
+→<br>`minrelaytxfee` | number (Dash) | Required<br>(exactly 1) | Current minimum relay fee rate for transactions, in DASH/kB, before the coin age discount (see `agedcoinrelayfee`).  See the [`getmempoolinfo` RPC](../api/remote-procedure-calls-blockchain.md#getmempoolinfo) for how the default changes in Dash Core 24.1.0
+→<br>`agedcoinrelayfee` | number (Dash) | Required<br>(exactly 1) | *Added in Dash Core 24.1.0*<br><br>Lowest relay fee rate that the coin age discount can reduce `minrelaytxfee` to, in DASH/kB
+→<br>`incrementalrelayfee` | number (Dash) | Required<br>(exactly 1) | *Added in Dash Core 24.1.0*<br><br>Minimum fee rate increment for mempool limiting, in DASH/kB
+→<br>`instantsendminfee` | number (Dash) | Required<br>(exactly 1) | *Added in Dash Core 24.0.5*<br><br>Minimum fee rate in DASH/kB for a masternode with this mempool to sign an InstantSend lock for an unconfirmed transaction
 →<br>`instantsendlocks` | number (int) | Required<br>(exactly 1) | Number of unconfirmed InstantSend locks
 →<br>`unbroadcastcount` | number (int) | Required<br>(exactly 1) | Current number of transactions that haven't passed initial broadcast yet
 →<br>`pendingassetunlocks` | number (Dash) | Required<br>(exactly 1) | *Added in Dash Core 24.0.0*<br><br>Sum of the withdrawal amounts (outputs plus fee) of the Asset Unlock transactions in the mempool in DASH
 
-*Examples from Dash Core 24.0.0*
+*Examples from Dash Core 24.1.0*
 
 Get memory pool info in JSON:
 
@@ -1239,11 +1251,14 @@ Result (whitespace added):
   "loaded": true,
   "size": 2,
   "bytes": 450,
-  "usage": 2176,
+  "usage": 2208,
   "total_fee": 0.00002000,
-  "maxmempool": 300000000,
+  "maxmempool": 500000000,
   "mempoolminfee": 0.00001000,
   "minrelaytxfee": 0.00001000,
+  "agedcoinrelayfee": 0.00001000,
+  "incrementalrelayfee": 0.00001000,
+  "instantsendminfee": 0.00001000,
   "instantsendlocks": 0,
   "unbroadcastcount": 2,
   "pendingassetunlocks": 0.00000000
