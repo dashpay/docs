@@ -47,7 +47,7 @@ Disable governance mode is enabled by setting `disablegovernance=1` in the `dash
 As of Dash Core 24.1.0, full nodes that use block pruning (`-prune`) or disable the transaction index (`-txindex=0`) can also validate governance data, so neither option requires disable governance mode or turns it on. Proposal collateral transactions are looked up in a dedicated governance collateral index (`govcollateralindex` in the [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo)) that is always enabled. Nodes build this index once by reading every block the first time they start after upgrading, and governance sync waits until it is complete. Pruning still turns off the transaction index, and pruning with `-txindex=1` is a startup error.
 
 :::{note}
-A node that pruned blocks before upgrading to Dash Core 24.1.0 cannot build the index, so it starts with governance disabled and shows a warning. To enable governance, restart it once with `-reindex`, which downloads the block chain again. Earlier versions of Dash-Qt may also have saved `disablegovernance=1` in [`settings.json`](../dashcore/wallet-configuration-file.md#settingsjson) when pruning was turned on. Remove that setting to enable governance.
+A node that pruned blocks before upgrading to Dash Core 24.1.0 cannot build the index, so it starts with governance disabled and shows a warning. To enable governance, restart it once with `-reindex`, which downloads the block chain again.
 :::
 
 ```{toctree}
