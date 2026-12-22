@@ -16,6 +16,8 @@ _Added in Bitcoin Core 0.12.0_
 
 The [`abandontransaction` RPC](../api/remote-procedure-calls-wallet.md#abandontransaction) marks an in-wallet transaction and all its in-wallet descendants as abandoned. This allows their inputs to be respent.
 
+As of Dash Core 24.1.0, a transaction that conflicts with a mempool transaction does not have to be abandoned first. The wallet can respend its inputs, except those already spent by the mempool transaction. The `mempoolconflicts` field of the [`gettransaction` RPC](../api/remote-procedure-calls-wallet.md#gettransaction) lists such conflicts.
+
 _Parameter #1---a transaction identifier (TXID)_
 
 | Name | Type         | Presence                | Description                                                                                              |
@@ -809,6 +811,117 @@ _See also_
 * [GetRawChangeAddress](../api/remote-procedure-calls-wallet.md#getrawchangeaddress): returns a new Dash address for receiving change. This is for use with raw transactions, not normal use.
 * [GetBalance](../api/remote-procedure-calls-wallet.md#getbalance): gets the balance in decimal dash across all accounts or for a particular account.
 
+## GetNewOperatorKey
+
+:::{versionadded} 24.1.0
+:::
+
+:::{note}
+Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**). Wallet must be unlocked.
+:::
+
+The [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) issues the next masternode operator key of the wallet. Unlike the random key returned by the [`bls generate` RPC](../api/remote-procedure-calls-evo.md#bls-generate), the key is derived from the wallet's recovery phrase (mnemonic) at `m/9'/coin'/3'/3'/index`. The DashPay mobile wallets derive the same keys from the same phrase, so the recovery phrase (and mnemonic passphrase, if one was set) is the only backup needed.
+
+The wallet must be a descriptor wallet with private keys and a mnemonic. A wallet unlocked only for mixing cannot issue keys.
+
+Each call issues a new key, starting from index `0`. Indexes are skipped if their key, or the key of a higher index within the next 1000, is in the masternode list at the chain tip. Keys that were assigned to a masternode and later replaced are only skipped if the wallet has seen the transaction that assigned them, either in a new block or during a rescan.
+
+:::{attention}
+After restoring a wallet from a recovery phrase that was used before, complete a [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain) before the first `getnewoperatorkey` call. Otherwise, a key that was already used and replaced may be issued again. If the rescan fails or is aborted, run it again first.
+
+* While a wallet is locked, it only recognizes the next 1000 operator keys. If the recovery phrase has more operator keys than that and the wallet was scanned while locked, unlock it and rescan again.
+* A pruned node cannot rescan the blocks it has discarded. Issue the key on a node with full blocks, or change the operator key after registering the masternode.
+:::
+
+No key is issued while the wallet is rescanning. The call fails with error `-4` until the rescan finishes or is aborted.
+
+_Parameters: none_
+
+_Result---the operator key_
+
+| Name                | Type         | Presence                | Description |
+| ------------------- | ------------ | ----------------------- | ----------- |
+| `result`            | object       | Required<br>(exactly 1) | An object containing the operator key |
+| →<br>`index`        | number (int) | Required<br>(exactly 1) | The derivation index of the key. Use it with the [`getoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getoperatorkey) to read the key again |
+| →<br>`secret`       | string (hex) | Required<br>(exactly 1) | The BLS secret key |
+| →<br>`public`       | string (hex) | Required<br>(exactly 1) | The BLS public key |
+| →<br>`scheme`       | string       | Required<br>(exactly 1) | The BLS scheme of the public key. Always `basic`. Use the [`bls fromsecret` RPC](../api/remote-procedure-calls-evo.md#bls-fromsecret) to get the public key in the legacy scheme |
+| →<br>`warnings`     | array        | Optional<br>(0 or 1)    | Why the key may have been used before. Only returned if the node has pruned blocks |
+| → →<br>Warning      | string       | Required<br>(1 or more) | A warning message |
+
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -testnet getnewoperatorkey
+```
+
+Result:
+
+```json
+{
+  "index": 0,
+  "secret": "60a5ae2824bf8dcd7b37b751b73ba419d0ebfe6f6f58aaf6a26eaa9ec43fd686",
+  "public": "a5776ac29c3f02a57157d05303248615ce4676a8fc06e61602ecc5cf3d6c0ecbf6a438edd5b6f3d51941cea51894065b",
+  "scheme": "basic"
+}
+```
+
+_See also_
+
+* [GetOperatorKey](../api/remote-procedure-calls-wallet.md#getoperatorkey): returns an operator key that the wallet issued earlier.
+* [BLS Generate](../api/remote-procedure-calls-evo.md#bls-generate): generates a random BLS secret/public key pair.
+* [RescanBlockChain](../api/remote-procedure-calls-wallet.md#rescanblockchain): rescans the local blockchain for wallet related transactions.
+* [UpgradeToHD](../api/remote-procedure-calls-wallet.md#upgradetohd): restores a recovery phrase into a wallet.
+
+## GetOperatorKey
+
+:::{versionadded} 24.1.0
+:::
+
+:::{note}
+Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**). Wallet must be unlocked.
+:::
+
+The [`getoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getoperatorkey) returns a masternode operator key that the wallet has already issued with the [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) or skipped because it was in use. It has the same wallet requirements as `getnewoperatorkey`.
+
+_Parameter #1---the key index_
+
+| Name    | Type         | Presence                | Description |
+| ------- | ------------ | ----------------------- | ----------- |
+| `index` | number (int) | Required<br>(exactly 1) | The derivation index of the key. The call fails with error `-8` if the wallet has not reached this index yet |
+
+_Result---the operator key_
+
+| Name                | Type         | Presence                | Description |
+| ------------------- | ------------ | ----------------------- | ----------- |
+| `result`            | object       | Required<br>(exactly 1) | An object containing the operator key |
+| →<br>`index`        | number (int) | Required<br>(exactly 1) | The derivation index of the key |
+| →<br>`secret`       | string (hex) | Required<br>(exactly 1) | The BLS secret key |
+| →<br>`public`       | string (hex) | Required<br>(exactly 1) | The BLS public key |
+| →<br>`scheme`       | string       | Required<br>(exactly 1) | The BLS scheme of the public key. Always `basic` |
+
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -testnet getoperatorkey 0
+```
+
+Result:
+
+```json
+{
+  "index": 0,
+  "secret": "60a5ae2824bf8dcd7b37b751b73ba419d0ebfe6f6f58aaf6a26eaa9ec43fd686",
+  "public": "a5776ac29c3f02a57157d05303248615ce4676a8fc06e61602ecc5cf3d6c0ecbf6a438edd5b6f3d51941cea51894065b",
+  "scheme": "basic"
+}
+```
+
+_See also_
+
+* [GetNewOperatorKey](../api/remote-procedure-calls-wallet.md#getnewoperatorkey): issues the next masternode operator key of the wallet.
+* [BLS FromSecret](../api/remote-procedure-calls-evo.md#bls-fromsecret): parses a BLS secret key and returns the secret/public key pair.
+
 ## GetRawChangeAddress
 
 :::{note}
@@ -1024,6 +1137,8 @@ _Result---a description of the transaction_
 | → <br>`txid`                 | string (hex)    | Required<br>(exactly 1)     | The TXID of the transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                                 |
 | → <br>`walletconflicts`      | array           | Required<br>(exactly 1)     | An array containing the TXIDs of other transactions that spend the same inputs (UTXOs) as this transaction.  Array may be empty                                                                                                                                                                                                                                                               |
 | → →<br>TXID                  | string (hex)    | Optional<br>(0 or more)     | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                       |
+| → <br>`mempoolconflicts`     | array           | Required<br>(exactly 1)     | **Added in Dash Core 24.1.0**<br>An array containing the TXIDs of mempool transactions that directly conflict with this transaction or one of its ancestors. Array may be empty                                                                                                                                                                                                               |
+| → →<br>TXID                  | string (hex)    | Optional<br>(0 or more)     | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                       |
 | → <br>`time`                 | number (int)    | Required<br>(exactly 1)     | A Unix epoch time when the transaction was added to the wallet                                                                                                                                                                                                                                                                                                                                |
 | → <br>`timereceived`         | number (int)    | Required<br>(exactly 1)     | A Unix epoch time when the transaction was detected by the local node, or the time of the block on the local best block chain that included the transaction                                                                                                                                                                                                                                   |
 | → <br>`comment`              | string          | Optional<br>(0 or 1)        | For transaction originating with this wallet, a locally-stored comment added to the transaction.  Only returned if a comment was added                                                                                                                                                                                                                                                        |
@@ -1165,6 +1280,8 @@ _Result---information about the wallet_
 | →<br>`private_keys_enabled`    | boolean          | Required<br>(exactly 1) | `false` if private keys are disabled for this wallet (enforced watch-only wallet) |
 | →<br>`descriptors`             | boolean          | Required<br>(exactly 1) | Whether this wallet uses descriptors for scriptPubKey management |
 | →<br>`external_signer`         | boolean          | Required<br>(exactly 1) | Whether this wallet is configured to use an external signer such as a hardware wallet |
+| →<br>`blank`                   | boolean          | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Whether this wallet intentionally does not contain any keys, scripts, or descriptors |
+| →<br>`birthtime`               | number (int)     | Optional<br>(0 or 1)    | **Added in Dash Core 24.1.0**<br>The start time for block scanning, as a Unix epoch time. It may move earlier if a descriptor with an earlier timestamp is imported |
 | →<br>`lastprocessedblock`      | object           | Required<br>(exactly 1) | Hash and height of the block this information was generated on |
 | → →<br>`hash`                  | string (hex)     | Required<br>(exactly 1) | Hash of the block this information was generated on |
 | → →<br>`height`                | number (int)     | Required<br>(exactly 1) | Height of the block this information was generated on |
@@ -1423,6 +1540,8 @@ _Parameter #1---the addresses/scripts to import_
 | → →<br>`keypool`      | bool                  | Optional<br>(0 or 1)    | Stating whether imported public keys should be added to the keypool for when users request new addresses. Only allowed when wallet private keys are disabled. The default is `false`                                                                                                                                                                                                                                             |
 
 _Parameter #2---options regarding the import_
+
+As of Dash Core 24.1.0, these options can also be passed directly as named arguments (for example, `dash-cli -named importmulti requests='[...]' rescan=false`).
 
 | Name           | Type   | Presence             | Description                                                                                                                                                                                                                                                                                       |
 | -------------- | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2217,6 +2336,8 @@ _Parameter #6---label_
 | → → →<br>`txid`                 | string (hex)    | Required<br>(exactly 1)     | The TXID of the transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                                 |
 | → → →<br>`walletconflicts`      | array           | Required<br>(exactly 1)     | An array containing the TXIDs of other transactions that spend the same inputs (UTXOs) as this transaction.  Array may be empty                                                                                                                                                                                                                                                               |
 | → → → →<br>TXID                  | string (hex)    | Optional<br>(0 or more)     | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                       |
+| → → →<br>`mempoolconflicts`     | array           | Required<br>(exactly 1)     | **Added in Dash Core 24.1.0**<br>An array containing the TXIDs of mempool transactions that directly conflict with this transaction or one of its ancestors. Array may be empty                                                                                                                                                                                                               |
+| → → → →<br>TXID                 | string (hex)    | Optional<br>(0 or more)     | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                       |
 | → → →<br>`time`                 | number (int)    | Required<br>(exactly 1)     | A Unix epoch time when the transaction was added to the wallet                                                                                                                                                                                                                                                                                                                                |
 | → → →<br>`timereceived`         | number (int)    | Required<br>(exactly 1)     | A Unix epoch time when the transaction was detected by the local node, or the time of the block on the local best block chain that included the transaction                                                                                                                                                                                                                                   |
 | → → →<br>`abandoned`            | bool            | Required<br>(exactly 1)     | `true` if the transaction has been abandoned (inputs are respendable).                                                                                                                                                                                                                                                                                                                        |
@@ -2358,6 +2479,8 @@ _Result---payment details_
 | → →<br>`txid`               | string (hex)    | Optional<br>(0 or 1)    | The TXID of the transaction, encoded as hex in RPC byte order.  Not returned for _move_ category payments                                                                                                                                                                                                                                                                          |
 | → →<br>`walletconflicts`    | array           | Optional<br>(0 or 1)    | An array containing the TXIDs of other transactions that spend the same inputs (UTXOs) as this transaction.  Array may be empty.  Not returned for _move_ category payments                                                                                                                                                                                                        |
 | → → →<br>TXID               | string (hex)    | Optional<br>(0 or more) | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                            |
+| → →<br>`mempoolconflicts`   | array           | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>An array containing the TXIDs of mempool transactions that directly conflict with this transaction or one of its ancestors. Array may be empty                                                                                                                                                                                                    |
+| → → →<br>TXID               | string (hex)    | Optional<br>(0 or more) | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                            |
 | → →<br>`time`               | number (int)    | Required<br>(exactly 1) | A Unix epoch time when the transaction was added to the wallet                                                                                                                                                                                                                                                                                                                     |
 | → →<br>`timereceived`       | number (int)    | Optional<br>(0 or 1)    | A Unix epoch time when the transaction was detected by the local node, or the time of the block on the local best block chain that included the transaction.  Not returned for _move_ category payments                                                                                                                                                                            |
 | → →<br>`comment`            | string          | Optional<br>(0 or 1)    | For transaction originating with this wallet, a locally-stored comment added to the transaction.  Only returned in regular payments if a comment was added.  Always returned in _move_ category payments.  May be an empty string                                                                                                                                                  |
@@ -2443,6 +2566,8 @@ _Parameter #4---include unsafe outputs_
 | Include Unsafe | bool | Optional<br>(0 or 1)        | Include outputs that are not safe to spend . See description of `safe` attribute below.  Default is `true` |
 
 _Parameter #5---query options_
+
+As of Dash Core 24.1.0, these options can also be passed directly as named arguments (for example, `dash-cli -named listunspent minimumAmount=1`).
 
 | Name          | Type | Presence | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ------------- | ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2797,15 +2922,13 @@ _See also_
 :::{versionadded} 24.0.0
 :::
 
-:::{attention}
-EXPERIMENTAL warning: This call may not work as expected and may be changed in future releases.
-:::
-
 :::{note}
 Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**).
 :::
 
 The [`migratewallet` RPC](../api/remote-procedure-calls-wallet.md#migratewallet) migrates a legacy (non-descriptor) wallet to a descriptor wallet. A new wallet backup will need to be made after migration.
+
+This call may take a long time to complete, so increasing the RPC client timeout (`dash-cli -rpcclienttimeout`) is recommended.
 
 The migrated wallet has the same name as the original wallet and contains all of its addresses and private keys. Because descriptor wallets cannot hold both private keys and watch-only scripts, up to two additional wallets may be created:
 
@@ -2930,6 +3053,8 @@ As of Dash Core 24.0.0, an encrypted wallet must first be unlocked with the [`wa
 
 As of Dash Core 24.0.0, the rescan is significantly faster when used on a descriptor wallet and block filters are available (using startup option `-blockfilterindex=1`).
 
+As of Dash Core 24.1.0, a wallet that follows its masternode operator keys always rescans full blocks instead of using block filters. A wallet starts following these keys when a recovery phrase is restored into it or when [`getnewoperatorkey`](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) is first called.
+
 _Parameter #1---the start block height_
 
 | Name         | Type    | Presence             | Description                                    |
@@ -3053,7 +3178,7 @@ _Result---The unspent and total amount_
 | `result`                | object       | Required<br>(exactly 1) | An object containing the the unspent and total amounts.                                                |
 | →<br>`success`          | bool         | Required<br>(exactly 1) | Whether the scan was completed                                                                         |
 | →<br>`txouts`           | number (int) | Required<br>(exactly 1) | The number of unspent transaction outputs scanned                                                      |
-| →<br>`height`           | number (int) | Required<br>(exactly 1) | The current block height (index)                                                                       |
+| →<br>`height`           | number (int) | Required<br>(exactly 1) | The block height at which the scan was done                                                            |
 | →<br>`bestblock`        | string (hex) | Required<br>(exactly 1) | The hash of the block at the tip of the chain                                                          |
 | →<br>`unspents`         | array        | Required<br>(exactly 1) | An array containing unspent output objects                                                             |
 | → →<br>Unspent output   | array        | Required<br>(1 or more) | An object containing unspent output information                                                        |
@@ -3064,6 +3189,8 @@ _Result---The unspent and total amount_
 | → → →<br>`amount`       | number (int) | Required<br>(exactly 1) | The total amount in DASH of the unspent output                                                         |
 | → → →<br>`coinbase`     | bool         | Required<br>(exactly 1) | **Added in Dash Core 23.0.0**<br>Whether this is a coinbase output                                     |
 | → → →<br>`height`       | number (int) | Required<br>(exactly 1) | The height of the unspent transaction output                                                           |
+| → → →<br>`blockhash`    | string (hex) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>The hash of the block containing the unspent transaction output       |
+| → → →<br>`confirmations` | number (int) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>The number of confirmations of the unspent transaction output when the scan was done |
 | →<br>`total_amount`     | numeric      | Required<br>(exactly 1) | The total amount of all found unspent outputs in DASH                                                  |
 
 _Example from Dash Core 18.0.0_
@@ -3147,6 +3274,8 @@ _Parameter #4---Fee rate_
 
 _Parameter #5---Options_
 
+As of Dash Core 24.1.0, these options can also be passed directly as named arguments (for example, `dash-cli -named send outputs='[...]' add_to_wallet=false`).
+
 | Name                        | Type               | Presence                | Description                                         |
 | --------------------------- | ------------------ | ----------------------- | --------------------------------------------------- |
 | options                     | json object        | Optional<br>(0 or 1)    | Additional configuration settings for the transaction. |
@@ -3220,7 +3349,7 @@ EXPERIMENTAL warning: This call may be changed in future releases.
 Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**).
 :::
 
-The [`sendall` RPC](../api/remote-procedure-calls-wallet.md#sendall) spends the value of all (or specific) confirmed UTXOs in the wallet to one or more recipients without creating change. Unconfirmed inbound UTXOs and locked UTXOs are not spent. `sendall` respects the `avoid_reuse` wallet flag. As of Dash Core 24.0.0, a wallet unlocked only for mixing cannot sign the transaction; an incomplete PSBT is returned until the wallet is fully unlocked.
+The [`sendall` RPC](../api/remote-procedure-calls-wallet.md#sendall) spends the value of all (or specific) confirmed UTXOs and unconfirmed change in the wallet to one or more recipients without creating change. Unconfirmed inbound UTXOs and locked UTXOs are not spent. `sendall` respects the `avoid_reuse` wallet flag. As of Dash Core 24.0.0, a wallet unlocked only for mixing cannot sign the transaction; an incomplete PSBT is returned until the wallet is fully unlocked.
 
 `sendall` is useful for emptying a wallet or creating a changeless payment from selected UTXOs. To make a payment of a specific amount where the recipient pays the transaction fee, use the fee-subtraction option of the [`send`](#send) (`subtract_fee_from_outputs`), [`sendtoaddress`](#sendtoaddress) (`subtractfeefromamount`), or [`sendmany`](#sendmany) (`subtractfeefrom`) RPCs instead.
 
@@ -3254,6 +3383,8 @@ _Parameter #4---fee rate_
 | `fee_rate` | number or string | Optional<br>(0 or 1) | Specify a fee rate in duff/B. Default: not set, falls back to wallet fee estimation |
 
 _Parameter #5---options_
+
+As of Dash Core 24.1.0, these options can also be passed directly as named arguments (for example, `dash-cli -named sendall recipients='[...]' send_max=true`).
 
 | Name | Type | Presence | Description |
 | ---- | ---- | -------- | ----------- |
@@ -3294,6 +3425,8 @@ _Result---transaction details_
 | →<br>`psbt` | string (base64) | Optional<br>(0 or 1) | The base64-encoded (partially) signed transaction. Returned if more signatures are needed, if `add_to_wallet` is `false`, or if `psbt` is `true` |
 
 _Examples from Dash Core 24.0.0_
+
+These examples use fee rates below 100 duffs/B. As of Dash Core 24.1.0, such rates are refused by default once the minimum relay fee has risen. See the [`settxfee` RPC](../api/remote-procedure-calls-wallet.md#settxfee) for details.
 
 Spend all UTXOs from the wallet with a fee rate of 1 duff/B using named arguments:
 
@@ -3355,7 +3488,7 @@ _Parameter #2---the addresses and amounts to pay_
 | Name | Type | Presence | Description |
 | ---- | ---- | -------- | ----------- |
 | Outputs             | object                          | Required<br>(exactly 1) | An object containing key/value pairs corresponding to the addresses and amounts to pay                                                               |
-| →<br>Address/Amount | string : number (dash) | Required<br>(1 or more) | **Updated in Dash Core 24.0.0**<br>A key/value pair with a base58check-encoded P2PKH or P2SH address (or a DIP-18 Dash Platform address) to pay as the key, and an amount of dash to pay as the value. A DIP-18 Dash Platform address makes this an asset lock transaction (version 2 payload). Paying a Platform address is refused before the `v24` hard fork activates, and a Platform recipient cannot be listed in `subtractfeefrom`. Version 2 asset locks are currently non-standard, so under default policy the send fails with `Transaction is non-standard (assetlocktx-version-2)` (on testnet, devnets and regtest, `-acceptnonstdtxn=1` allows them) |
+| →<br>Address/Amount | string : number (dash) | Required<br>(1 or more) | **Updated in Dash Core 24.0.0**<br>A key/value pair with a base58check-encoded P2PKH or P2SH address (or a DIP-18 Dash Platform address) to pay as the key, and an amount of dash to pay as the value. A DIP-18 Dash Platform address makes this an asset lock transaction (version 2 payload). A Platform recipient cannot be listed in `subtractfeefrom`. Version 2 asset locks are currently non-standard, so under default policy the send fails with `Transaction is non-standard (assetlocktx-version-2)` (on testnet, devnets and regtest, `-acceptnonstdtxn=1` allows them) |
 
 _Parameter #3---minimum confirmations_
 
@@ -3502,7 +3635,7 @@ _Parameter #1---to address_
 
 | Name       | Type   | Presence                | Description                                              |
 | ---------- | ------ | ----------------------- | -------------------------------------------------------- |
-| To Address | string | Required<br>(exactly 1) | **Updated in Dash Core 24.0.0**<br>A P2PKH or P2SH address to which the dash should be sent. A DIP-18 Dash Platform address makes this an asset lock transaction (version 2 payload). Paying a Platform address is refused before the `v24` hard fork activates, and `subtractfeefromamount` is not supported for it. Version 2 asset locks are currently non-standard, so under default policy the send fails with `Transaction is non-standard (assetlocktx-version-2)` (on testnet, devnets and regtest, `-acceptnonstdtxn=1` allows them). |
+| To Address | string | Required<br>(exactly 1) | **Updated in Dash Core 24.0.0**<br>A P2PKH or P2SH address to which the dash should be sent. A DIP-18 Dash Platform address makes this an asset lock transaction (version 2 payload). `subtractfeefromamount` is not supported for a Platform address. Version 2 asset locks are currently non-standard, so under default policy the send fails with `Transaction is non-standard (assetlocktx-version-2)` (on testnet, devnets and regtest, `-acceptnonstdtxn=1` allows them). |
 
 _Parameter #2---amount to spend_
 
@@ -3804,11 +3937,13 @@ Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on mas
 
 The [`settxfee` RPC](../api/remote-procedure-calls-wallet.md#settxfee) sets the transaction fee per kilobyte paid by transactions created by this wallet.
 
+The fee cannot be lower than the node's current minimum relay fee (`relayfee` in the [`getnetworkinfo` RPC](../api/remote-procedure-calls-network.md#getnetworkinfo) result). As of Dash Core 24.1.0, the default minimum relay fee rises from 0.00001000 DASH/kB (1 duff/B) to 0.00100000 DASH/kB (100 duffs/B) once masternodes have signalled the change on chain. After that, lower values such as the one in the example below fail with error `-8`, unless the node sets a lower `-minrelaytxfee`.
+
 _Parameter #1---the transaction fee amount per kilobyte_
 
 | Name                         | Type          | Presence                | Description                                                                                                                                                                  |
 | ---------------------------- | ------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Transaction Fee Per Kilobyte | number (dash) | Required<br>(exactly 1) | The transaction fee to pay, in dash, for each kilobyte of transaction data.  Be careful setting the fee too low---your transactions may not be relayed or included in blocks |
+| Transaction Fee Per Kilobyte | number (dash) | Required<br>(exactly 1) | The transaction fee to pay, in dash, for each kilobyte of transaction data.  Set to `0` to use automatic fee selection. Be careful setting the fee too low---your transactions may not be relayed or included in blocks |
 
 _Result: `true` on success_
 
@@ -4016,6 +4151,8 @@ _Parameter #1---raw transactions_
 
 _Parameter #2---options_
 
+As of Dash Core 24.1.0, these options can also be passed directly as named arguments (for example, `dash-cli -named simulaterawtransaction rawtxs='[...]' include_watchonly=true`).
+
 | Name                      | Type    | Presence             | Description                                                        |
 | ------------------------- | ------- | -------------------- | ------------------------------------------------------------------ |
 | `options`                 | object  | Optional<br>(0 or 1) | Options                                                            |
@@ -4207,6 +4344,8 @@ _Parameter #3---locktime_
 | Locktime | numeric (int) | Optional<br>(0 or 1) | Indicates the earliest time a transaction can be added to the block chain (default=`0`). Non-0 value also locktime-activates inputs. |
 
 _Parameter #4---Additional options_
+
+As of Dash Core 24.1.0, these options can also be passed directly as named arguments (for example, `dash-cli -named walletcreatefundedpsbt outputs='[...]' lockUnspents=true`).
 
 | Name                           | Type              | Presence                | Description |
 | ------------------------------ | ----------------- | ----------------------- | ----------- |
