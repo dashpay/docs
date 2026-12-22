@@ -60,8 +60,9 @@ Note that the following commands have been modified to support InstantSend:
 
   JSON-RPC 2.0 is supported for requests that include ``"jsonrpc": "2.0"``.
   Responses to these requests contain either ``result`` or ``error``, but not
-  both, and RPC errors are returned with HTTP status 200. Requests without an
-  ``id`` are notifications and receive an empty response with HTTP status 204.
+  both, and RPC errors are returned with HTTP status 200. JSON-RPC 2.0 requests
+  without an ``id`` are notifications and receive an empty response with HTTP
+  status 204.
   Responses to all other requests are unchanged, so existing integrations do not
   need to be updated.
 
@@ -79,9 +80,9 @@ After the change takes effect, a transaction that pays less is only relayed if
 the coins it spends are old enough to earn a discount. For example, a wallet
 that holds 1 DASH in a single coin can make about one payment per day at 1 duff
 per byte, because change starts without a discount. Outputs below 0.001 DASH are
-not fully discounted, regardless of coin age. This also applies to asset lock
-transactions. The discount is intended to give wallets time to update and
-may be removed in a future release, so do not rely on it.
+not fully discounted, regardless of coin age. The same rules apply to asset lock
+transactions. The discount is intended to give wallets time to update and may be
+removed in a future release, so do not rely on it.
 
 To use the current fee rate instead of a fixed value, read ``relayfee`` from the
 ``getnetworkinfo`` RPC, or ``minrelaytxfee`` and ``mempoolminfee`` from the
