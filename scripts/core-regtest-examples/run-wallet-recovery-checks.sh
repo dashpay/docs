@@ -227,7 +227,8 @@ addresses() {
 ismine() { [[ "$(cli -rpcwallet="$1" getaddressinfo "$2" | jq_py 'd["ismine"]')" == True ]]; }
 mine() { cli generatetoaddress "$1" "$MINER_ADDR" >/dev/null; }
 
-"$DASHD" -version | head -n 1 > "$OUT_DIR/version.txt"
+# Without -datadir, even -version writes settings.json to the default data directory
+"$DASHD" -datadir="$DATADIR" -version | head -n 1 > "$OUT_DIR/version.txt"
 echo "dashd: $(cat "$OUT_DIR/version.txt")"
 echo "datadir: $DATADIR"
 echo "output: $OUT_DIR"
