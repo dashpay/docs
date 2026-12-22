@@ -1874,7 +1874,48 @@ _Result---mempool acceptance test results_
 | → → →<br>TXID | string (hex) | Optional<br>(0 or more) | Transaction txid in hex |
 | →<br>`reject-reason` | string       | Optional<br>(0 or 1)    | A rejection string that is only present when 'allowed' is false. |
 
+_Example from Dash Core 24.1.0_
+
+Test a package of two transactions, where the second one spends an output of the first:
+
+```bash
+dash-cli -regtest testmempoolaccept '["0200000001fdd454572780af673f0c39335cf2f6...00000000","0200000001789cfc6b5380fa629ad6ad0711e027...00000000"]'
+```
+
+Result (the transactions in the command are truncated):
+
+```json
+[
+  {
+    "txid": "3ce005a638553e676acff5ecda998fc66827e01107add69a62fa80536bfc9c78",
+    "allowed": true,
+    "vsize": 225,
+    "fees": {
+      "base": 0.00000300,
+      "effective-feerate": 0.00001333,
+      "effective-includes": [
+        "3ce005a638553e676acff5ecda998fc66827e01107add69a62fa80536bfc9c78"
+      ]
+    }
+  },
+  {
+    "txid": "a73332313752856f5c56283490d4bd4809a2b026f29b1d4da7473091ccc2f227",
+    "allowed": true,
+    "vsize": 225,
+    "fees": {
+      "base": 0.00010000,
+      "effective-feerate": 0.00044444,
+      "effective-includes": [
+        "a73332313752856f5c56283490d4bd4809a2b026f29b1d4da7473091ccc2f227"
+      ]
+    }
+  }
+]
+```
+
 _Example from Dash Core 18.0.0_
+
+Test a transaction that is already in the mempool:
 
 ```bash
 dash-cli -testnet testmempoolaccept [\"020000000234a2863f9781a7200330e700e684804bb2407d225c4e940c9cfb772f22fc0748000000006a47304402203b5a7899b6be2f33d30c1a71940c51f38074f4224a1ad6dee03dcc65f8646072022050d711115cd7291c2f094e3a3cfda14441721b1438e406b963b5660274ba4475012103e2fe477e31365d784d98514c7c9294283620d4a9775f01da5d3ba52f4c7286f5feffffff34a2863f9781a7200330e700e684804bb2407d225c4e940c9cfb772f22fc0748010000006a473044022018901985d2c94492111a45ed51bac88e02f1bb4a8382eacf5f474d70878c19f4022046e309e548f95a64b05e8ef70fae0ff86bf83cbed3055591580e0b5f5597c3a2012103109325a92f9e6d31d2ebd0595d471275ae8d635db2a0c42358f387e1af69c14dfeffffff020f530f00000000001976a9145799a5df43d34b05cdf03347af9102b67a6d154a88ac00e1f505000000001976a91464d51a27c8b8434458bac0193039bae55ca023c388ac151c0900\"]

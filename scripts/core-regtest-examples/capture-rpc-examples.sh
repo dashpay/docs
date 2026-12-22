@@ -135,8 +135,9 @@ show_command() {
 
 STEP=0
 # capture <name> <node> <ok|fail> <args>... - run an RPC and save it with its
-# output. "fail" is for examples of error messages; any other result than the
-# expected one stops the script.
+# output. Any other result than the expected one stops the script. Some "fail"
+# captures are not shown in the docs. They check that an RPC still refuses what
+# the docs say it refuses; compare their messages by hand.
 capture() {
   local name="$1" node="$2" expect="$3" status=0 file; shift 3
   STEP=$((STEP + 1))
@@ -153,7 +154,8 @@ capture() {
   fi
 }
 
-"$DASHD" -version | head -n 1 > "$OUT_DIR/version.txt"
+# Without -datadir, even -version writes settings.json to the default data directory
+"$DASHD" -datadir="$DATADIR/source" -version | head -n 1 > "$OUT_DIR/version.txt"
 echo "dashd: $(cat "$OUT_DIR/version.txt")"
 echo "output: $OUT_DIR"
 
@@ -216,7 +218,7 @@ capture submitpackage-single source fail submitpackage "[\"$PARENT\"]"
 
 # Prioritisation
 PRIORITISED="$(src sendrawtransaction "$(sign_spend "$CB2" 0 "$(value_of "$CB2")" 1 0.00001000)")"
-capture prioritisetransaction source ok prioritisetransaction "$PRIORITISED" 10000
+src prioritisetransaction "$PRIORITISED" 10000 >/dev/null
 capture getprioritisedtransactions source ok getprioritisedtransactions
 
 # Burn limit: an OP_RETURN output with a nonzero value
@@ -243,11 +245,10 @@ capture descriptorprocesspsbt source ok descriptorprocesspsbt "$PSBT" "[\"$MINER
 
 # ---- Indexes and address manager ---------------------------------------------
 wait_until "indexes to sync" eval '! src getindexinfo | grep -q "\"synced\": false"'
-capture getdeploymentinfo source ok getdeploymentinfo
-# testdummy (regtest-only) is still signalling at this height
+# testdummy (regtest-only) is still signalling at this height. The docs show the
+# chain tip on testnet, because regtest activation heights could be misleading.
 capture getdeploymentinfo-block source ok getdeploymentinfo "$(src getblockhash 200)"
 capture getindexinfo source ok getindexinfo
-capture scanblocks source ok scanblocks start "[\"addr($RECIPIENT_ADDR)\"]" 1
 capture scanblocks-options source ok -named scanblocks action=start "scanobjects=[\"addr($MINER_ADDR)\"]" \
   start_height=$((TIP_HEIGHT - 1)) filter_false_positives=true
 src addpeeraddress 1.2.3.4 19999 >/dev/null
@@ -277,9 +278,6 @@ tgt addnode "127.0.0.1:${P2P[source]}" onetry
 chainstates_done() { [[ "$(tgt getchainstates | json_get chainstates | grep -c "'validated': False")" == 0 && "$(tgt getblockcount)" == "$TIP_HEIGHT" ]]; }
 wait_until "background validation" chainstates_done
 capture getchainstates-validated target ok getchainstates
-address_index_ready() { tgt getaddressbalance "{\"addresses\":[\"$MINER_ADDR\"]}" >/dev/null 2>&1; }
-wait_until "address index" address_index_ready
-capture getaddressbalance target ok getaddressbalance "{\"addresses\":[\"$MINER_ADDR\"]}"
 
 # Import the source node's mempool
 cp "$DATADIR/source/regtest/mempool.dat" "$DATADIR/target/regtest/mempool-backup.dat"
