@@ -122,10 +122,11 @@ wait_until() {
   exit 1
 }
 
-# show_command <args>... - print a dash-cli command, quoting only where needed
+# show_command <args>... - print a command as the docs show it, with -regtest so
+# that readers don't take the output for mainnet's; quote only where needed
 show_command() {
   local arg
-  printf 'dash-cli'
+  printf 'dash-cli -regtest'
   for arg in "$@"; do
     if [[ "$arg" =~ ^[A-Za-z0-9_./=:,+-]+$ ]]; then printf ' %s' "$arg"; else printf " '%s'" "$arg"; fi
   done

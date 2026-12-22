@@ -294,7 +294,7 @@ Name | Type | Presence | Description
 *Example from Dash Core 24.1.0*
 
 ```bash
-dash-cli getprioritisedtransactions
+dash-cli -regtest getprioritisedtransactions
 ```
 
 Result:

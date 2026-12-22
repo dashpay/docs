@@ -779,7 +779,7 @@ _Result---the processed PSBT_
 _Example from Dash Core 24.1.0_
 
 ```bash
-dash-cli descriptorprocesspsbt cHNidP8BAFUCAAAAAUEv0L+8Dgic5Y2ttwSG+bmpzYSg99ANd2wDA/Uc7H4AAAAAAAD/////ARhwO6QLAAAAGXapFNuRNH2h4/wlYItEGZQCeEf0iRkbiKwAAAAAAAAA '["pkh(cMvdAragzPXRBtuZ1bLqYP3gSMmYddKyXPA24hxjRSChpd7hk9JV)"]'
+dash-cli -regtest descriptorprocesspsbt cHNidP8BAFUCAAAAAUEv0L+8Dgic5Y2ttwSG+bmpzYSg99ANd2wDA/Uc7H4AAAAAAAD/////ARhwO6QLAAAAGXapFNuRNH2h4/wlYItEGZQCeEf0iRkbiKwAAAAAAAAA '["pkh(cMvdAragzPXRBtuZ1bLqYP3gSMmYddKyXPA24hxjRSChpd7hk9JV)"]'
 ```
 
 Result:
@@ -1639,7 +1639,7 @@ _Examples from Dash Core 24.1.0_
 Broadcast a transaction that has an `OP_RETURN` output worth 0.1 DASH:
 
 ```bash
-dash-cli -named sendrawtransaction hexstring=\
+dash-cli -regtest -named sendrawtransaction hexstring=\
 0200000001e2128bb8fd44525a36de14f8ce9cd41aa5d5330553dbedea0c497a\
 2daefd633d000000006a47304402206dbb969305068d1ac34cb17937f91ddcdc\
 ee52ae5c4e5e2919a22e41518300020220050e73f4269b5c926018d8f48edf44\
@@ -1660,7 +1660,7 @@ Unspendable output exceeds maximum configured by user (maxburnamount)
 Broadcast the same transaction and allow it to burn up to 0.1 DASH:
 
 ```bash
-dash-cli -named sendrawtransaction hexstring=\
+dash-cli -regtest -named sendrawtransaction hexstring=\
 0200000001e2128bb8fd44525a36de14f8ce9cd41aa5d5330553dbedea0c497a\
 2daefd633d000000006a47304402206dbb969305068d1ac34cb17937f91ddcdc\
 ee52ae5c4e5e2919a22e41518300020220050e73f4269b5c926018d8f48edf44\
@@ -1802,7 +1802,7 @@ If a transaction is rejected, the RPC returns an error with its TXID and the rea
 _Example from Dash Core 24.1.0_
 
 ```bash
-dash-cli submitpackage '["0200000001fdd454572780af673f0c39335cf2f6...00000000","0200000001789cfc6b5380fa629ad6ad0711e027...00000000"]'
+dash-cli -regtest submitpackage '["0200000001fdd454572780af673f0c39335cf2f6...00000000","0200000001789cfc6b5380fa629ad6ad0711e027...00000000"]'
 ```
 
 Result (the transactions in the command are truncated):

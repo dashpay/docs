@@ -255,7 +255,7 @@ Name | Type | Presence | Description
 Get index information:
 
 ``` bash
-dash-cli getindexinfo
+dash-cli -regtest getindexinfo
 ```
 
 Result:

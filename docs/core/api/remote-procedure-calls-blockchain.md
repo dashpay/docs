@@ -87,7 +87,7 @@ Name | Type | Presence | Description
 *Example from Dash Core 24.1.0*
 
 ``` bash
-dash-cli dumptxoutset utxo.dat
+dash-cli -regtest dumptxoutset utxo.dat
 ```
 
 Result (truncated to two quorum types):
@@ -1244,7 +1244,7 @@ Name | Type | Presence | Description
 Check a node that just loaded a snapshot at block 610:
 
 ``` bash
-dash-cli getchainstates
+dash-cli -regtest getchainstates
 ```
 
 Result:
@@ -1279,7 +1279,7 @@ Result:
 Check the same node after background validation completed:
 
 ``` bash
-dash-cli getchainstates
+dash-cli -regtest getchainstates
 ```
 
 Result:
@@ -1533,46 +1533,62 @@ The `status` field reflects the status of the requested block, not the next bloc
 | → → → → →<br>`possible` | bool | Optional<br>(0 or 1) | `false` if there are not enough blocks left in this period to pass activation threshold (only for `started` status) |
 | → → → →<br>`signalling` | string | Optional<br>(0 or 1) | Indicates blocks that signalled with a `#` and blocks that did not with a `-` |
 
-*Examples from Dash Core 24.1.0*
-
-Get deployment info at the current chain tip:
+*Example from Dash Core 24.0.0*
 
 ```bash
-dash-cli getdeploymentinfo
+dash-cli -testnet getdeploymentinfo
 ```
 
 Result (truncated):
 
 ```json
 {
-  "hash": "10d6add4cd231a2881cb59a4a0fbc5dee083a3f5be3dfc5b6041edf32fc44bbb",
-  "height": 620,
+  "hash": "0000006daabb2da6ded3fa872b2940d7916d5dc5dab63937487c2be759a02c4c",
+  "height": 1571714,
   "deployments": {
     "bip34": {
       "type": "buried",
       "active": true,
-      "height": 1
+      "height": 76
     },
     "dip0003": {
       "type": "buried",
       "active": true,
-      "height": 432
+      "height": 7000
     },
     "withdrawals": {
       "type": "buried",
       "active": true,
-      "height": 600
+      "height": 1148500
     },
     "v24": {
-      "type": "buried",
-      "active": true,
-      "height": 432
+      "type": "bip9",
+      "active": false,
+      "bip9": {
+        "bit": 13,
+        "start_time": 1790208000,
+        "timeout": 9223372036854775807,
+        "ehf": true,
+        "ehf_height": 1565132,
+        "min_activation_height": 0,
+        "status": "started",
+        "since": 1565200,
+        "status_next": "started",
+        "statistics": {
+          "period": 100,
+          "elapsed": 15,
+          "count": 0,
+          "threshold": 60,
+          "possible": true
+        },
+        "signalling": "---------------"
+      }
     },
     "evo_shares": {
       "type": "bip9",
       "active": false,
       "bip9": {
-        "start_time": 0,
+        "start_time": 1790208000,
         "timeout": 9223372036854775807,
         "ehf": true,
         "min_activation_height": 0,
@@ -1585,10 +1601,12 @@ Result (truncated):
 }
 ```
 
+*Example from Dash Core 24.1.0*
+
 Get deployment info at a block where a deployment is still signalling:
 
 ```bash
-dash-cli getdeploymentinfo 32c3d77d58ed7b46664d0ac539079041a516dc1f0d82f51092c48957d9e5e47b
+dash-cli -regtest getdeploymentinfo 32c3d77d58ed7b46664d0ac539079041a516dc1f0d82f51092c48957d9e5e47b
 ```
 
 Result (truncated to one deployment, `testdummy`, which only exists on regtest):
@@ -1984,7 +2002,7 @@ Name | Type | Presence | Description
 *Example from Dash Core 24.1.0*
 
 ``` bash
-dash-cli getmempoolinfo
+dash-cli -regtest getmempoolinfo
 ```
 
 Result:
@@ -2605,7 +2623,7 @@ Name | Type | Presence | Description
 *Example from Dash Core 24.1.0*
 
 ``` bash
-dash-cli gettxoutsetinfo
+dash-cli -regtest gettxoutsetinfo
 ```
 
 Result:
@@ -2665,7 +2683,7 @@ Name | Type | Presence | Description
 *Example from Dash Core 24.1.0*
 
 ``` bash
-dash-cli importmempool /home/user/.dashcore/regtest/mempool-backup.dat
+dash-cli -regtest importmempool /home/user/.dashcore/regtest/mempool-backup.dat
 ```
 
 Result:
@@ -2731,7 +2749,7 @@ Name | Type | Presence | Description
 *Examples from Dash Core 24.1.0*
 
 ``` bash
-dash-cli loadtxoutset utxo.dat
+dash-cli -regtest loadtxoutset utxo.dat
 ```
 
 Result:
@@ -2748,7 +2766,7 @@ Result:
 Load the same file before the node has the headers up to the base block:
 
 ``` bash
-dash-cli loadtxoutset utxo.dat
+dash-cli -regtest loadtxoutset utxo.dat
 ```
 
 Result:
@@ -2944,7 +2962,7 @@ The RPC only returns after the scan completes or is aborted. An aborted scan ret
 Scan from block 619 to the chain tip and leave out false positives:
 
 ```bash
-dash-cli -named scanblocks action=start 'scanobjects=["addr(yQwRoAN7nzz1rbjq5oyt3d5gpyqChMEn3x)"]' start_height=619 filter_false_positives=true
+dash-cli -regtest -named scanblocks action=start 'scanobjects=["addr(yQwRoAN7nzz1rbjq5oyt3d5gpyqChMEn3x)"]' start_height=619 filter_false_positives=true
 ```
 
 Result:

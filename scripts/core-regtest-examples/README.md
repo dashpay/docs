@@ -116,7 +116,7 @@ DASH_BIN="$HOME/code/dash/src" OUT_DIR=/tmp/rpc-examples ./capture-rpc-examples.
 2. The `target` node gets the block headers, loads the snapshot with `loadtxoutset`, and captures `getchainstates` and the errors of RPCs that are unavailable during background validation.
 3. The `target` node connects to the `source` node, finishes validation, and imports the `source` node's mempool.
 
-Each command and its output go to a numbered file (`NN-<name>.txt`) whose first line is the command. The script fails if a command returns an error where the example needs a result, or the other way around. It takes the same `DASH_BIN`, `OUT_DIR`, `DATADIR`, and `KEEP_DATADIR` variables as `capture-rest-examples.sh`, but `OUT_DIR` must be empty or not exist. `BASE_PORT` (default `26721`) is the first of the four consecutive ports it uses.
+Each command and its output go to a numbered file (`NN-<name>.txt`) whose first line is the command. It includes `-regtest`; keep that flag in the docs so that readers don't take the output for mainnet's. The script fails if a command returns an error where the example needs a result, or the other way around. It takes the same `DASH_BIN`, `OUT_DIR`, `DATADIR`, and `KEEP_DATADIR` variables as `capture-rest-examples.sh`, but `OUT_DIR` must be empty or not exist. `BASE_PORT` (default `26721`) is the first of the four consecutive ports it uses.
 
 * Regtest nodes only accept the snapshots they are told about, so the script passes the values that `dumptxoutset` printed to the `target` node with `-assumeutxodata`, a regtest-only option.
 * The data directory in the output is replaced with `/home/user/.dashcore`.

@@ -280,7 +280,7 @@ The [`getaddrmaninfo` RPC](../api/remote-procedure-calls-network.md#getaddrmanin
 *Example from Dash Core 24.1.0*
 
 ```bash
-dash-cli getaddrmaninfo
+dash-cli -regtest getaddrmaninfo
 ```
 
 Result:
