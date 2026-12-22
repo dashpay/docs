@@ -39,6 +39,12 @@ on the network and serve functions as described below:
   setting them. Sporks continue to be valuable for testing on other networks; however, on mainnet,
   the risks of maintaining them now outweigh the benefits of retaining them.
 
+.. versionchanged:: v24.1.0
+
+  Mainnet nodes no longer request, process or relay sporks, and the ``sporkupdate`` command returns
+  an error on mainnet. On devnets, all nodes and the spork signer must run Dash Core 24.1.0 or later
+  together, because spork signatures are not compatible with earlier versions.
+
 SPORK_2_INSTANTSEND_ENABLED
   Governs the ability of Dash clients to use InstantSend functionality.
   InstantSend is described in `DIP0010 LLMQ-based InstantSend

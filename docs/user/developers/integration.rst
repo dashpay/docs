@@ -82,11 +82,10 @@ per byte, because change starts without a discount. This also applies to asset
 lock transactions. The discount is intended to give wallets time to update and
 may be removed in a future release, so do not rely on it.
 
-To use the current fee rate instead of a fixed value, read ``relayfee`` from
-:ref:`getnetworkinfo <api-rpc-network-getnetworkinfo>`, or ``minrelaytxfee`` and
-``mempoolminfee`` from :ref:`getmempoolinfo <api-rpc-blockchain-getmempoolinfo>`.
-These fields show the rate before any discount, in DASH per kB. The
-``agedcoinrelayfee`` field shows the lowest discounted rate.
+To use the current fee rate instead of a fixed value, read ``relayfee`` from the
+``getnetworkinfo`` RPC, or ``minrelaytxfee`` and ``mempoolminfee`` from the
+``getmempoolinfo`` RPC. These fields show the rate before any discount, in DASH
+per kB. The ``agedcoinrelayfee`` field shows the lowest discounted rate.
 
 Non-Standard Outputs
 --------------------
