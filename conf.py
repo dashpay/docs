@@ -90,6 +90,7 @@ exclude_patterns = [
     'venv/*',
     'dash-core-src',
     # Docs related files to exclude
+    'AGENTS.md',
     'CLAUDE.md',
     'README.md',
     'docs/core/api/ai-prompt.md',
