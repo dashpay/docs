@@ -493,7 +493,8 @@ Warn if the wallet is running out of keys
   have automatic backups enabled. Descriptor wallets do not need
   automatic backups for CoinJoin and do not show this warning. However,
   if automatic backups are disabled (``-createwalletbackups=0`` or
-  ``-maxwalletbackups=0``), Dash Core disables CoinJoin on the Overview tab for all wallets.
+  ``-maxwalletbackups=0``), Dash Core disables CoinJoin on the Overview tab
+  for all wallets.
 
 Enable multi-session
   Normally CoinJoin processing is completed in several consecutive

@@ -78,8 +78,9 @@ duffs per byte.
 After the change takes effect, a transaction that pays less is only relayed if
 the coins it spends are old enough to earn a discount. For example, a wallet
 that holds 1 DASH in a single coin can make about one payment per day at 1 duff
-per byte, because change starts without a discount. This also applies to asset
-lock transactions. The discount is intended to give wallets time to update and
+per byte, because change starts without a discount. Outputs below 0.001 DASH are
+not fully discounted, regardless of coin age. This also applies to asset lock
+transactions. The discount is intended to give wallets time to update and
 may be removed in a future release, so do not rely on it.
 
 To use the current fee rate instead of a fixed value, read ``relayfee`` from the
