@@ -24,8 +24,10 @@ Standard transactions must also meet the following conditions:
 
 * Each of the transaction's signature scripts must be smaller than 1,650 bytes. That's large enough to allow 15-of-15 multisig transactions in P2SH using compressed [public keys](../resources/glossary.md#public-key).
 
-* Bare (non-P2SH) multisig transactions which require more than 3 public keys are currently non-standard.
+* The transaction must not create bare (non-P2SH) multisig outputs, unless the node sets `-permitbaremultisig=1`. Even then, outputs with more than 3 public keys are non-standard. *Bare multisig outputs with up to 3 public keys were standard by default before Dash Core 24.1.0.*
+
+* The transaction must not create [pubkey](../guide/transactions-standard-transactions.md#pubkey) (P2PK) outputs. *Added in Dash Core 24.1.0.*
 
 * The transaction's [signature script](../resources/glossary.md#signature-script) must only push data to the script evaluation stack. It cannot push new opcodes, with the exception of opcodes which solely push data to the stack.
 
-* The transaction must not include any dust [outputs](../resources/glossary.md#output). An output is dust if spending it in a typical [input](../resources/glossary.md#input) would cost more in fees than its value at the dust relay fee (`-dustrelayfee`, default 0.00003 DASH/kB). This is three times the default minimum relay fee, so an output is dust if spending it would cost more than 1/3 of its value at the minimum relay fee. That's currently 546 [duffs](../resources/glossary.md#duffs) for a P2PKH output (540 duffs for a P2SH output) on a Dash Core node with the default settings. **Exception: standard null data outputs must receive zero duffs.**
+* The transaction must not include any dust [outputs](../resources/glossary.md#output). An output is dust if spending it in a typical [input](../resources/glossary.md#input) would cost more in fees than its value at the dust relay fee (`-dustrelayfee`, default 0.00003 DASH/kB). This is three times a fee rate of 1 duff per byte, so an output is dust if spending it would cost more than 1/3 of its value at that rate. That's currently 546 [duffs](../resources/glossary.md#duffs) for a P2PKH output (540 duffs for a P2SH output) on a Dash Core node with the default settings. The [minimum relay fee increase](../guide/transactions-transaction-fees-and-change.md#minimum-relay-fee-increase) in Dash Core 24.1.0 does not change the dust threshold. **Exception: standard null data outputs must receive zero duffs.**

@@ -376,6 +376,14 @@ outdated protocol version, or whose connections to other masternodes don't
 relay transactions or serve compact block filters. This counts as a failure to
 participate.
 
+Starting with Dash Core 24.1.0, quorum members also vote against a masternode
+that repeatedly fails to sign the final commitments of its quorums. This applies
+if the masternode was a valid member in at least 6 commitments from the last 4032
+blocks (about 1 week) and signed no more than a quarter of them. The votes
+can continue until the masternode is PoSe banned, even after you fix the cause.
+Reviving the masternode with a :ref:`ProUpServTx <dip3-update-service>` clears
+this history.
+
 Quorum selection
 ================
 

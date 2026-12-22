@@ -122,7 +122,7 @@ The Dash Core RPC service listens for HTTP `POST` requests on port 9998 in [main
 
 ## Data Formats
 
-The format of the request body and response data is based on [version 1.0 of the JSON-RPC specification](http://json-rpc.org/wiki/specification).
+The format of the request body and response data depends on the JSON-RPC version of the request. By default, it is based on [version 1.0 of the JSON-RPC specification](http://json-rpc.org/wiki/specification). Since Dash Core 24.1.0, requests that contain `"jsonrpc": "2.0"` are handled according to [version 2.0 of the specification](https://www.jsonrpc.org/specification). See [JSON-RPC 2.0](#json-rpc-20) for the differences.
 
 ### Request Format
 
@@ -131,8 +131,8 @@ Specifically, the HTTP `POST` data of a request must be a JSON object with the f
 | Name                 | Type            | Presence                    | Description
 |----------------------|-----------------|-----------------------------|----------------
 | Request              | object          | Required<br>(exactly 1)     | The JSON-RPC request object
-| → <br>`jsonrpc`      | number (real)   | Optional<br>(0 or 1)        | Version indicator for the JSON-RPC request. Currently ignored by Dash Core.
-| → <br>`id`           | string          | Optional<br>(0 or 1)        | An arbitrary string that will be returned with the response.  May be omitted or set to an empty string ("")
+| → <br>`jsonrpc`      | string          | Optional<br>(0 or 1)        | **Updated in Dash Core 24.1.0**<br>Version of the JSON-RPC request, either `"2.0"` or `"1.0"`. Default: `"1.0"`. Any other value, including a number, returns an error. Previously, this field was ignored.
+| → <br>`id`           | string          | Optional<br>(0 or 1)        | An arbitrary string that will be returned with the response.  May be omitted or set to an empty string (""). A JSON-RPC 2.0 request without an `id` gets no response
 | → <br>`method`       | string          | Required<br>(exactly 1)     | The RPC method name (e.g. `getblock`).  See the RPC section for a list of available methods.
 | → <br>`params`       | array           | Optional<br>(0 or 1)        | An array containing positional parameter values for the RPC.  May be an empty array or omitted for RPC calls that don't have any required parameters.
 | → <br>`params`       | object           | Optional<br>(0 or 1)        | Starting from Dash Core 0.12.3 / Bitcoin Core 0.14.0 (replaces the params array above) An object containing named parameter values for the RPC. May be an empty object or omitted for RPC calls that don’t have any required parameters.
@@ -164,7 +164,7 @@ These rules apply only to values that are passed. An optional boolean or numeric
 
 ### Response Format
 
-The HTTP response data for a RPC request is a JSON object with the following format:
+The HTTP response data for a RPC request is a JSON object with the following format. The response to a JSON-RPC 2.0 request [differs](#json-rpc-20).
 
 | Name                 | Type            | Presence                    | Description
 |----------------------|-----------------|-----------------------------|----------------
@@ -173,7 +173,47 @@ The HTTP response data for a RPC request is a JSON object with the following for
 | → <br>`error`        | null/object     | Required<br>(exactly 1)     | An object describing the error if one occurred, otherwise `null`.
 | → → <br>`code`        | number (int)    | Required<br>(exactly 1)     | The error code returned by the RPC function call. See [rpcprotocol.h](https://github.com/dashpay/dash/blob/v0.15.x/src/rpc/protocol.h) for a full list of error codes and their meanings.
 | → → <br>`message`     | string          | Required<br>(exactly 1)     | A text description of the error.  May be an empty string ("").
-| → <br>`id`           | string          | Required<br>(exactly 1)     | The value of `id` provided with the request. Has value `null` if the `id` field was omitted in the request.
+| → <br>`id`           | string          | Optional<br>(0 or 1)        | **Updated in Dash Core 24.1.0**<br>The value of `id` provided with the request. Not returned if the `id` field was omitted in the request (previously returned as `null`).
+
+### JSON-RPC 2.0
+
+:::{versionadded} 24.1.0
+:::
+
+To use JSON-RPC 2.0, add `"jsonrpc": "2.0"` to the request:
+
+```shell Shell
+curl --user 'my_username:my_secret_password' --data-binary '''
+  {
+      "jsonrpc": "2.0",
+      "method": "getblockhash",
+      "params": [0],
+      "id": "foo"
+  }''' \
+  --header 'Content-Type: text/plain;' localhost:19898
+```
+
+The response contains either `result` or `error`, but not both (whitespace added):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": "000008ca1832a4baf228eb1553c03d3a2c8e02399550dd6ea8d65cec3ef23d2e",
+    "id": "foo"
+}
+```
+
+The two versions differ as follows:
+
+| | Version 1.0 (default) | Version 2.0
+|-|-----------------------|-------------
+| Response fields | `result` and `error`, one of them `null` | `jsonrpc`, and either `result` or `error`
+| HTTP status if the RPC returns an error | 500, or 404 if the method does not exist | 200
+| HTTP status if the request object is invalid (for example, `method` is missing) | 400 | 400
+| Request without an `id` | Returns a normal response without an `id` | Is a notification. The RPC runs, but the response has HTTP status 204 and no content, even if there was an error
+
+In both versions, HTTP status 401 means that authentication failed, and 403 that the [RPC whitelist](#rpc-whitelist) does not allow the method. A request that is not valid JSON always gets a version 1.0 response with HTTP status 500.
+
 
 ## Example
 
@@ -238,6 +278,22 @@ Continuing with the example above, the output from the `dash-cli` command would 
 ```text
 00000bafbc94add76cb75e2ec92894837288a481e5c005f6563d91623bf8bc2c
 ```
+
+### Named Options
+
+:::{versionadded} 24.1.0
+:::
+
+Some RPCs have an `options` parameter (`query_options` for `listunspent`), which is a JSON object. When you use named parameters, you can pass its fields directly, as if they were parameters of the RPC. For example, these commands do the same:
+
+```shell
+dash-cli -named listunspent query_options='{"coinType": 1}'
+dash-cli -named listunspent coinType=1
+```
+
+This also works for the named parameters of JSON-RPC requests. An RPC returns an error if a request contains both the JSON object and one of its fields.
+
+The following RPCs support this: [`fundrawtransaction`](../api/remote-procedure-calls-raw-transactions.md#fundrawtransaction), [`importmempool`](../api/remote-procedure-calls-blockchain.md#importmempool), [`importmulti`](../api/remote-procedure-calls-wallet.md#importmulti), [`listunspent`](../api/remote-procedure-calls-wallet.md#listunspent), [`scanblocks`](../api/remote-procedure-calls-blockchain.md#scanblocks), [`send`](../api/remote-procedure-calls-wallet.md#send), [`sendall`](../api/remote-procedure-calls-wallet.md#sendall), [`simulaterawtransaction`](../api/remote-procedure-calls-wallet.md#simulaterawtransaction) and [`walletcreatefundedpsbt`](../api/remote-procedure-calls-wallet.md#walletcreatefundedpsbt).
 
 ```{eval-rst}
 .. _api-rpc-multi-wallet-support:
@@ -311,7 +367,7 @@ curl --user 'my_username:my_secret_password' --data-binary '''
 
 ### Error Handling
 
-If there's an error processing a request, Dash Core sets the `result` field to `null` and provides information about the error in the  `error` field. For example, a request for the block hash at block height -1 would be met with the following response (again, whitespace added for clarity):
+If there's an error processing a request, Dash Core sets the `result` field to `null` (or omits it for [JSON-RPC 2.0](#json-rpc-20) requests) and provides information about the error in the  `error` field. For example, a request for the block hash at block height -1 would be met with the following response (again, whitespace added for clarity):
 
 ```json
 {
@@ -352,6 +408,8 @@ curl --user 'my_username:my_secret_password' --data-binary '''
   ]''' \
   --header 'Content-Type: text/plain;' localhost:9998
 ```
+
+The HTTP status of a batch response is 200, even if some requests in it return an error. A batch can contain requests of both JSON-RPC versions. JSON-RPC 2.0 requests without an `id` are left out of the response array. If the batch contains nothing else, the response has HTTP status 204 and no content.
 
 To keep this documentation compact and readable, the examples for each of the available RPC calls will be given as `dash-cli` commands:
 

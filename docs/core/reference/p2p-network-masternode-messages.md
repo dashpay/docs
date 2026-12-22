@@ -80,7 +80,7 @@ A node only processes the message once its blockchain is synced. The message is 
 
 * `protx_hash` identifies an EvoNode in the current masternode list
 * `requested_height` is no more than 576 blocks below the current chain tip and not above it
-* `quorum_hash` identifies an existing quorum of the network's Platform LLMQ type
+* `quorum_hash` identifies an existing quorum of the network's Platform LLMQ type. As of Dash Core 24.1.0, it must be one of the quorums eligible to sign for Platform at `requested_height`
 * `signature` is a valid threshold signature by that quorum, where the request ID is `hash("PlatformPoSeBan" + protx_hash + requested_height)` and the message hash is `hash(protx_hash + requested_height)`
 
 Valid messages are relayed using an [`inv` message](../reference/p2p-network-data-messages.md#inv) of type `MSG_PLATFORM_BAN` (33). The inventory hash is the hash of the message excluding the `signature` field. Peers request the message with a [`getdata` message](../reference/p2p-network-data-messages.md#getdata) and receive the `platformban` message in response. As of protocol version 70240, the message can use the BIP324 short message ID 168.

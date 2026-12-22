@@ -17,6 +17,146 @@ required deterministic builds can typically follow the `generic build notes
 <https://github.com/dashpay/dash/tree/develop/doc#building>`__ available
 on GitHub to compile or cross-compile Dash for any platform.
 
+.. _cmake-build:
+
+CMake
+=====
+
+.. versionchanged:: v24.1.0
+
+  Dash Core is built with `CMake <https://cmake.org/>`__. The Autotools build
+  system (``autogen.sh`` and ``configure``) has been removed.
+
+This section describes how to build Dash Core on Ubuntu or Debian Linux. See the
+build notes on GitHub for `other Unix systems
+<https://github.com/dashpay/dash/blob/develop/doc/build-unix.md>`__, `macOS
+<https://github.com/dashpay/dash/blob/develop/doc/build-osx.md>`__ and `Windows
+<https://github.com/dashpay/dash/blob/develop/doc/build-windows.md>`__. Windows
+binaries are cross-compiled using MinGW-w64. Building with MSVC is not
+supported.
+
+Install dependencies
+--------------------
+
+The build requires CMake 3.22 or newer and either GCC 11.1 or Clang 16 or newer.
+See the `dependency list
+<https://github.com/dashpay/dash/blob/develop/doc/dependencies.md>`__ for the
+minimum version of each library.
+
+Install the build tools and required libraries::
+
+  sudo apt install build-essential cmake pkg-config python3
+  sudo apt install libbacktrace-dev libevent-dev libboost-dev libzstd-dev libsqlite3-dev
+
+The ``libbacktrace-dev`` package is only available in Ubuntu 25.04, Debian 13 and
+newer versions. On older systems, :ref:`build the dependencies from source
+<cmake-build-depends>` or leave the package out and turn off stack traces with
+``-DENABLE_STACKTRACES=OFF``.
+
+Install the packages for any optional features you want to use:
+
+- ZMQ notifications: ``libzmq3-dev``
+- Graphical wallet: ``qtbase5-dev qttools5-dev qttools5-dev-tools
+  libqrencode-dev``. Qt 5.15 or newer is required.
+
+Dash Core no longer uses the miniupnpc and libnatpmp libraries.
+
+Build Dash Core
+---------------
+
+Download the source code and check out the version to build::
+
+  git clone https://github.com/dashpay/dash.git
+  cd dash
+  git checkout v24.1.0
+
+Configure and compile Dash Core. Replace ``4`` with the number of parallel jobs
+to run::
+
+  cmake -B build
+  cmake --build build -j 4
+
+The binaries are located in the ``build/src`` directory, for example
+``build/src/dashd`` and ``build/src/dash-cli``. If you enabled the graphical
+wallet, it is located at ``build/src/qt/dash-qt``.
+
+Optionally, run the unit tests and install the binaries::
+
+  ctest --test-dir build
+  sudo cmake --install build
+
+Build options
+-------------
+
+Set options when configuring the build. For example, to build the graphical
+wallet with ZMQ notifications::
+
+  cmake -B build -DBUILD_GUI=ON -DWITH_ZMQ=ON
+
+The following table shows the CMake options that replace common ``configure``
+options. Run ``cmake -B build -LH`` to list all options.
+
++-----------------------------+---------------------------------+----------------+
+| Autotools option            | CMake option                    | CMake default  |
++=============================+=================================+================+
+| ``--with-gui``              | ``-DBUILD_GUI=ON``              | OFF            |
++-----------------------------+---------------------------------+----------------+
+| ``--disable-wallet``        | ``-DENABLE_WALLET=OFF``         | ON             |
++-----------------------------+---------------------------------+----------------+
+| ``--with-bdb``              | ``-DWITH_BDB=ON``               | OFF            |
++-----------------------------+---------------------------------+----------------+
+| ``--with-incompatible-bdb`` | ``-DWARN_INCOMPATIBLE_BDB=OFF`` | ON             |
++-----------------------------+---------------------------------+----------------+
+| ``--enable-zmq``            | ``-DWITH_ZMQ=ON``               | OFF            |
++-----------------------------+---------------------------------+----------------+
+| ``--enable-usdt``           | ``-DWITH_USDT=ON``              | OFF            |
++-----------------------------+---------------------------------+----------------+
+| ``--disable-stacktraces``   | ``-DENABLE_STACKTRACES=OFF``    | ON             |
++-----------------------------+---------------------------------+----------------+
+| ``--disable-tests``         | ``-DBUILD_TESTS=OFF``           | ON             |
++-----------------------------+---------------------------------+----------------+
+| ``--enable-debug``          | ``-DCMAKE_BUILD_TYPE=Debug``    | RelWithDebInfo |
++-----------------------------+---------------------------------+----------------+
+
+.. note::
+
+  Unlike ``configure``, CMake does not enable the graphical wallet, ZMQ
+  notifications or Berkeley DB unless you turn them on. Berkeley DB is only
+  needed for legacy wallets. Descriptor wallets use SQLite.
+
+Dash Core also uses zstd to compress block files. A build with
+``-DWITH_ZSTD=OFF`` can't read block files that contain compressed data.
+
+.. _cmake-build-depends:
+
+Build dependencies from source
+------------------------------
+
+Dash Core includes a ``depends`` system that downloads and compiles the
+dependencies. Install the tools it needs::
+
+  sudo apt install automake bison cmake curl libtool make patch pkg-config python3 xz-utils
+
+Build the dependencies, then specify the generated toolchain file when
+configuring Dash Core::
+
+  make -C depends -j 4
+  cmake -B build --toolchain depends/x86_64-pc-linux-gnu/toolchain.cmake
+  cmake --build build -j 4
+
+The directory name depends on your platform. CMake ignores the ``depends`` output
+unless you specify the toolchain file. The toolchain file replaces the
+``--prefix`` option used with ``configure``, and turns on the features whose
+dependencies were built, including the graphical wallet, Berkeley DB and ZMQ.
+
+To cross-compile, set ``HOST`` to the target platform. For example, use the
+following commands to build for Windows::
+
+  sudo apt install g++-mingw-w64-x86-64-posix
+  make -C depends HOST=x86_64-w64-mingw32 -j 4
+  cmake -B build --toolchain depends/x86_64-w64-mingw32/toolchain.cmake
+  cmake --build build -j 4
+
 
 .. _guix-build:
 

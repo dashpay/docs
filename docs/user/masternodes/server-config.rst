@@ -178,6 +178,22 @@ repository::
 The system will show a list of upgradable packages. Press **Y** and **Enter** to
 install the packages. 
 
+.. _server-system-clock:
+
+Check the system clock
+----------------------
+
+Starting with Dash Core 24.1.0, governance, CoinJoin and quorum status rely on
+the system clock instead of a time adjusted to match other nodes, so the clock
+must stay accurate. Check that it is synchronized::
+
+  timedatectl
+
+The output should include ``System clock synchronized: yes``. If not, enable
+automatic time synchronization::
+
+  timedatectl set-ntp true
+
 Disable IPv6
 ------------
 

@@ -16,6 +16,10 @@ Requires `-addressindex` Dash Core command-line/configuration-file parameter to 
 The address index is now built in the background. While it is syncing, this RPC returns an `Address index is syncing` error. Use the [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo) to check its progress.
 :::
 
+:::{versionchanged} 24.1.0
+If the node loaded a UTXO snapshot with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), this RPC returns an `Address index is unavailable until assumeutxo background validation completes` error until then.
+:::
+
 The [`getaddressbalance` RPC](../api/remote-procedure-calls-address-index.md#getaddressbalance) returns the balance for address(es).
 
 *Parameter #1---an array of [addresses](../resources/glossary.md#address)*
@@ -68,6 +72,10 @@ Requires `-addressindex` Dash Core command-line/configuration-file parameter to 
 
 :::{versionchanged} 24.0.0
 The address index is now built in the background. While it is syncing, this RPC returns an `Address index is syncing` error. Use the [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo) to check its progress.
+:::
+
+:::{versionchanged} 24.1.0
+If the node loaded a UTXO snapshot with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), this RPC returns an `Address index is unavailable until assumeutxo background validation completes` error until then.
 :::
 
 The [`getaddressdeltas` RPC](../api/remote-procedure-calls-address-index.md#getaddressdeltas) returns all changes for an address.
@@ -188,6 +196,10 @@ Requires `-addressindex` Dash Core command-line/configuration-file parameter to 
 The address index is now built in the background. While it is syncing, this RPC returns an `Address index is syncing` error. Use the [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo) to check its progress.
 :::
 
+:::{versionchanged} 24.1.0
+If the node loaded a UTXO snapshot with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), this RPC returns an `Address index is unavailable until assumeutxo background validation completes` error until then.
+:::
+
 The [`getaddresstxids` RPC](../api/remote-procedure-calls-address-index.md#getaddresstxids) returns the txids for an address(es).
 
 *Parameter #1---an array of addresses and an optional block height range*
@@ -232,6 +244,10 @@ Requires `-addressindex` Dash Core command-line/configuration-file parameter to 
 
 :::{versionchanged} 24.0.0
 The address index is now built in the background. While it is syncing, this RPC returns an `Address index is syncing` error. Use the [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo) to check its progress.
+:::
+
+:::{versionchanged} 24.1.0
+If the node loaded a UTXO snapshot with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), this RPC returns an `Address index is unavailable until assumeutxo background validation completes` error until then.
 :::
 
 The [`getaddressutxos` RPC](../api/remote-procedure-calls-address-index.md#getaddressutxos) returns all unspent outputs for an address.

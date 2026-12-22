@@ -3,6 +3,7 @@
 This directory contains tools that run Dash Core examples from the docs on a real regtest node:
 
 * `capture-rest-examples.sh` regenerates the examples on the [HTTP REST requests](../../docs/core/api/http-rest-requests.md) page.
+* `capture-rpc-examples.sh` regenerates the RPC reference examples that need several setup steps, such as UTXO snapshots and packages (see [RPC Examples](#rpc-examples)).
 * `run-transaction-tutorials.sh` runs the [transaction tutorials](../../docs/core/examples/transaction-tutorial.md) end to end (see [Transaction Tutorials](#transaction-tutorials)).
 * `capture-multisig-example.sh` regenerates the multisig example in the [Dash Core advanced topics](../../docs/user/wallets/dashcore/advanced.rst) page (see [Multisig Example](#multisig-example)).
 * `run-wallet-recovery-checks.sh` checks that the wallet backup, restore, and recovery commands in the user docs still work (see [Wallet Recovery Checks](#wallet-recovery-checks)).
@@ -59,7 +60,7 @@ All coins are mined to and spent from a fixed, hard-coded **regtest-only** key. 
 
 | Height | Contents |
 |--------|----------|
-| 1-605 | Coinbase-only blocks paying the miner address. DIP0003, v20, and MN_RR activate at 432 and withdrawals at 600 (regtest `CRegTestParams` in `src/chainparams.cpp`), so later blocks carry a version 3 CbTx (`cbTx` in the JSON) |
+| 1-605 | Coinbase-only blocks paying the miner address. DIP0003, v20, and MN_RR activate at 432 and withdrawals at 600 (regtest `CRegTestParams` in `src/chainparams.cpp`), so later blocks carry a version 3 CbTx (`cbTx` in the JSON). Since Dash Core 24.1, v24 also activates at 432, so they carry a version 4 CbTx, and every block hash after that differs from the 24.0 output |
 | 606 | Coinbase plus one confirmed transaction: spends the block 1 coinbase, pays 10 DASH to the recipient address and the change to the miner address. Used for the Block, Block/NoTxDetails, BlockFilter, BlockFilterHeaders, BlockHashByHeight, Headers, DeploymentInfo, Tx, and GetUtxos examples |
 | 607-610 | Coinbase-only blocks (tip is 610, so block 606 has 5 confirmations) |
 | Mempool | Parent: spends the block 2 coinbase, pays 5 DASH to the recipient address. Child: spends the parent's change output, pays 1 DASH to the recipient address. The child depends on the parent, so `depends` and `spentby` are populated |
@@ -102,6 +103,24 @@ Other files:
 * Two consecutive runs on the same machine produced byte-identical output, including `size_on_disk` (ChainInfo) and `usage` (MemPool/Info).
 * `size_on_disk` and `usage` depend on on-disk and in-memory layout, so they may differ between platforms or Dash Core builds even when everything else matches.
 * Any change to the chain layout constants at the top of the script (start time, spacing, heights, fee, keys) changes every hash in the output. Change them only on purpose, and then regenerate every example on the page.
+
+## RPC Examples
+
+`capture-rpc-examples.sh` starts two fresh, isolated regtest nodes and captures examples for the [RPC reference](../../docs/core/api/remote-procedure-calls.md) pages. It takes about 10 seconds.
+
+```bash
+DASH_BIN="$HOME/code/dash/src" OUT_DIR=/tmp/rpc-examples ./capture-rpc-examples.sh
+```
+
+1. The `source` node mines 610 blocks and writes a UTXO snapshot with `dumptxoutset`. It then mines 10 more blocks and captures the package, prioritisation, burn limit, mempool, PSBT, deployment, index, `scanblocks`, and address manager examples.
+2. The `target` node gets the block headers, loads the snapshot with `loadtxoutset`, and captures `getchainstates` and the errors of RPCs that are unavailable during background validation.
+3. The `target` node connects to the `source` node, finishes validation, and imports the `source` node's mempool.
+
+Each command and its output go to a numbered file (`NN-<name>.txt`) whose first line is the command. It includes `-regtest`; keep that flag in the docs so that readers don't take the output for mainnet's. The script fails if a command returns an error where the example needs a result, or the other way around. It takes the same `DASH_BIN`, `OUT_DIR`, `DATADIR`, and `KEEP_DATADIR` variables as `capture-rest-examples.sh`, but `OUT_DIR` must be empty or not exist. `BASE_PORT` (default `26721`) is the first of the four consecutive ports it uses.
+
+* Regtest nodes only accept the snapshots they are told about, so the script passes the values that `dumptxoutset` printed to the `target` node with `-assumeutxodata`, a regtest-only option.
+* The data directory in the output is replaced with `/home/user/.dashcore`.
+* The chain uses the same keys, start time, and block spacing as `capture-rest-examples.sh`, and repeated runs with the same Dash Core build produce identical output.
 
 ## Transaction Tutorials
 

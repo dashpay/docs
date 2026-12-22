@@ -406,6 +406,26 @@ command::
 secure, similar to the value provided in the past by the** ``masternode
 genkey`` **command.**
 
+Starting with Dash Core 24.1.0, you can generate the key pair from your wallet's
+recovery phrase instead, so that the phrase also backs up the operator key. This
+requires a descriptor wallet with a recovery phrase. Unlock the wallet if it is
+encrypted, then enter the following command::
+
+  getnewoperatorkey
+
+  {
+    "index": 0,
+    "secret": "0be5a0201aa5aa1ba8490fb56aff3805ec79c4e17f1d6b25659528a7d9cb4cd0",
+    "public": "b8d1eaf89f13d0789732181a2c606b0b61a0c190ff6bf761f3404ae528518cb652de9d0128fb97a8c04a27fc99ca6e98",
+    "scheme": "basic"
+  }
+
+Each call returns the next key. Record the ``index`` so you can display the key
+again using ``getoperatorkey <index>``. If you restored the wallet from a
+recovery phrase that was used before, run ``rescanblockchain`` and wait for it to
+finish before requesting a new key. See the :doc:`wallet RPC reference
+</docs/core/api/remote-procedure-calls-wallet>` for details.
+
 Add the private key to your masternode configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

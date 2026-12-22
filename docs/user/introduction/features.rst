@@ -634,6 +634,19 @@ US$100 per DASH, the fee falls in the range of $0.0002 - $0.0004, or
 1/50th of a cent. InstantSend locking will be attempted without any extra
 charge.
 
+.. versionchanged:: v24.1.0
+
+  Dash Core 24.1.0 includes an increase of the default minimum relay fee from 1
+  to 100 duffs per byte (0.00001 to 0.001 DASH per kB). The increase only takes
+  effect once masternodes have signalled it on the blockchain. The fees above
+  apply until then. Afterwards, the Dash Core wallet pays at least 100 duffs per
+  byte, so a typical 226 byte payment costs 22,600 duffs (0.000226 DASH).
+
+  Transactions that pay less are still relayed if the coins they spend are old
+  enough. The required fee decreases as coins age, down to 1 duff per byte. For a
+  payment with one input and two outputs, this takes about 1 day when spending 1
+  DASH, 10 days when spending 0.1 DASH and 100 days when spending 0.01 DASH.
+
 :ref:`CoinJoin` works by creating denominations of 10, 1, 0.1, 0.01
 and 0.001 DASH and then creating CoinJoin transactions with other users
 using these denominations. Creation of the denominations is charged at

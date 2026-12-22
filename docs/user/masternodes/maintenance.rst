@@ -143,11 +143,14 @@ transaction has been sent.
 
 .. note::
 
-  The operator key is entered manually and is not stored in the wallet. The
-  wallet sending the transaction only needs to be able to sign transactions to
-  pay the fee, except for **Update Registrar…**, which also requires the owner
-  key. The payout address of a masternode with multiple payouts cannot be
-  changed from this dialog. Use the ``protx update_registrar`` command instead.
+  The operator key is entered manually and is not stored in the wallet, unless
+  you generated it with ``getnewoperatorkey``. In that case, unlock the wallet and
+  use ``getoperatorkey <index>`` to display it. If you restored the wallet from
+  its recovery phrase, run ``rescanblockchain`` first. The wallet sending the
+  transaction only needs to be able to sign transactions to pay the fee, except
+  for **Update Registrar…**, which also requires the owner key. The payout
+  address of a masternode with multiple payouts cannot be changed from this
+  dialog. Use the ``protx update_registrar`` command instead.
 
 .. _shared-masternode-maintenance:
 
@@ -378,6 +381,11 @@ the following settings are configured correctly:
 - Ensure your masternode relays transactions (``blocksonly`` is not enabled)
   and serves compact block filters to other masternodes. See the
   :ref:`masternode requirements <masternode-config-requirements>`.
+- Ensure your masternode stays online and connected. Starting with Dash Core
+  24.1.0, quorum members also vote against a masternode that rarely signs the
+  final commitments of its quorums.
+- Ensure the masternode's :ref:`system clock is synchronized
+  <server-system-clock>`.
 - Ensure your masternode has sufficient memory, swap, processing power 
   and hard drive space
 - Ensure you are fully synced to the `correct blockheight <https://insight.dash.org/insight/>`__, 

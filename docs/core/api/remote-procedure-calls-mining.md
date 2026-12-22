@@ -19,6 +19,11 @@ information, please see the following resources:
 On mainnet, if the next block is a superblock, this RPC returns a `Dash Core is syncing with network...` error until the node has fully synced, including governance data. This check no longer depends on a spork and is skipped on testnet, devnets and regtest.
 :::
 
+:::{versionchanged} 24.1.0
+* `rules` no longer lists `v24`, because the deployment is now buried.
+* If the node's best ChainLock is for a block that its current tip can't build on, this RPC returns a `Dash Core is waiting for the ChainLocked block...` error.
+:::
+
 *Parameter #1---a JSON request object*
 
 Name | Type | Presence | Description
@@ -267,6 +272,48 @@ Result:
 * [GetDifficulty](../api/remote-procedure-calls-blockchain.md#getdifficulty): returns the proof-of-work difficulty as a multiple of the minimum difficulty.
 * [GetBlock](../api/remote-procedure-calls-blockchain.md#getblock): gets a block with a particular header hash from the local block database either as a JSON object or as a serialized block.
 
+## GetPrioritisedTransactions
+
+:::{versionadded} 24.1.0
+:::
+
+The [`getprioritisedtransactions` RPC](../api/remote-procedure-calls-mining.md#getprioritisedtransactions) returns all fee deltas set with the [`prioritisetransaction` RPC](../api/remote-procedure-calls-mining.md#prioritisetransaction), and whether each transaction is in the mempool.
+
+*Parameters: none*
+
+*Result---the fee deltas, keyed by TXID*
+
+Name | Type | Presence | Description
+--- | --- | --- | ---
+`result` | object | Required<br>(exactly 1) | The prioritised transactions, keyed by TXID. Empty if there are none
+→<br>TXID | object | Optional<br>(0 or more) | A prioritised transaction
+→ →<br>`fee_delta` | number (int) | Required<br>(exactly 1) | The fee delta of the transaction in duffs
+→ →<br>`in_mempool` | bool | Required<br>(exactly 1) | Whether the transaction is in the mempool
+→ →<br>`modified_fee` | number (int) | Optional<br>(0 or 1) | The fee of the transaction including the delta, in duffs. Only returned if `in_mempool` is `true`
+
+*Example from Dash Core 24.1.0*
+
+```bash
+dash-cli -regtest getprioritisedtransactions
+```
+
+Result:
+
+```json
+{
+  "a59edea395dec566d51b91aa0ed3dc9c4b9d0cbb14d8974ecb6f79fe39f6941b": {
+    "fee_delta": 10000,
+    "in_mempool": true,
+    "modified_fee": 11000
+  }
+}
+```
+
+*See also*
+
+* [ImportMemPool](../api/remote-procedure-calls-blockchain.md#importmempool): loads the transactions of a saved mempool file into the mempool.
+* [PrioritiseTransaction](../api/remote-procedure-calls-mining.md#prioritisetransaction): adds virtual priority or fee to a transaction.
+
 ## PrioritiseTransaction
 
 The [`prioritisetransaction` RPC](../api/remote-procedure-calls-mining.md#prioritisetransaction) adds virtual priority or fee to a transaction, allowing it to be accepted into blocks mined by this node (or miners which use this node) with a lower priority or fee. (It can also remove virtual priority or fee, requiring the transaction have a higher priority or fee to be accepted into a locally-mined block.)
@@ -305,6 +352,7 @@ true
 
 *See also*
 
+* [GetPrioritisedTransactions](../api/remote-procedure-calls-mining.md#getprioritisedtransactions): returns the fee deltas set by this RPC.
 * [GetRawMemPool](../api/remote-procedure-calls-blockchain.md#getrawmempool): returns all transaction identifiers (TXIDs) in the memory pool as a JSON array, or detailed information about each transaction in the memory pool as a JSON object.
 * [GetBlockTemplate](../api/remote-procedure-calls-mining.md#getblocktemplate): gets a block template or proposal for use with mining software.
 

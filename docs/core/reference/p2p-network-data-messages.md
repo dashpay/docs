@@ -406,6 +406,8 @@ The [`getmnlistd` message](../reference/p2p-network-data-messages.md#getmnlistd)
 
 As of Dash Core 24.0.0, a node that cannot build the response because the required block data is unavailable (for example, a pruned node) ignores the request.
 
+As of Dash Core 24.1.0, nodes limit how many masternode list diffs they build for each peer in response to `getmnlistd` and [`getqrinfo`](#getqrinfo) messages. A peer can request up to 100 diffs in a burst, and this allowance refills by one diff every 10 seconds. A `getmnlistd` message uses one diff, and a `getqrinfo` message uses one for each diff in the response. Nodes silently ignore requests over the limit without increasing the peer's ban score, so clients should wait and retry. Peers with the `noban` permission are not limited.
+
 | Bytes | Name | Data type | Required | Description |
 | ---------- | ----------- | --------- | -------- | -------- |
 | 32 | baseBlockHash | uint256 | Required | Hash of a block the requester already has a valid masternode list of.<br>_Note: Can be all-zero to indicate that a full masternode list is requested._
@@ -425,7 +427,7 @@ db3fe368976296fd3b6d73fdaf898cc0 ........... Block hash
 
 _Added in protocol version 70222 of Dash Core._
 
-The `getqrinfo` message requests a [`qrinfo` message](../reference/p2p-network-data-messages.md#qrinfo) that provides the information required to verify quorum details for quorums formed using the quorum rotation process. As of Dash Core 24.0.0, a node that cannot build the response because the required block data is unavailable (for example, a pruned node) ignores the request.
+The `getqrinfo` message requests a [`qrinfo` message](../reference/p2p-network-data-messages.md#qrinfo) that provides the information required to verify quorum details for quorums formed using the quorum rotation process. As of Dash Core 24.0.0, a node that cannot build the response because the required block data is unavailable (for example, a pruned node) ignores the request. As of Dash Core 24.1.0, requests also count toward the limit described for the [`getmnlistd` message](#getmnlistd).
 
 | Bytes | Name | Data type | Required | Description
 | ---------- | ----------- | --------- | -------- | --------
@@ -904,7 +906,7 @@ Note: All fields are required
 
 | Bytes | Name | Data type | Description |
 | ---------- | ----------- | --------- | -------- |
-| 4 | mnSkipListMode | int32_t |  Mode of the skip list
+| 4 | mnSkipListMode | int32_t |  Mode of the skip list (see [skip list modes](#skip-list-modes))
 | 1-9 | activeQuorum<br>MembersSize | compactSize uint | Number of elements in `activeQuorumMembers`
 | (`activeQuorum`<br>`MembersSize`) + 7)/8 | activeQuorumMembers | cbitset |  The bitset of nodes already in quarters at the start of cycle at height n
 | 1-9 | mnSkipListSize | compactSize uint |  Number of elements in mnSkipList
@@ -987,6 +989,27 @@ Last quorum hash per index
 00 ......................................... Quorum snapshot list size: 0
 00 ......................................... Masternode list diff list size: 0
 ```
+
+### Skip list modes
+
+| Mode | Name | Description |
+| :--: | ---- | ----------- |
+| 0 | `MODE_NO_SKIPPING` | No masternodes were skipped, so `mnSkipList` is empty
+| 1 | `MODE_SKIPPING_ENTRIES` | `mnSkipList` contains the positions to skip, in the order they are reached. Entries up to and including the first nonzero one are absolute positions. Later entries are relative to that first nonzero entry and can be negative
+| 2 | `MODE_NO_SKIPPING_ENTRIES` | Not used by Dash Core
+| 3 | `MODE_ALL_SKIPPED` | Not used by Dash Core
+| 4 | `MODE_SHORT_QUARTERS` | *Added in Dash Core 24.1.0*<br>At least one quarter of the cycle may be short or empty. `mnSkipList` contains the steps at which a masternode was skipped. The first entry is an absolute step and later entries are the difference from the previous entry
+
+Nodes only use `MODE_SHORT_QUARTERS` for cycles that modes 0 and 1 cannot represent, mainly when too few masternodes are eligible to fill every quarter. The serialization format is unchanged and there is no activation height, so clients that rebuild quorums from `qrinfo` must support this mode before such a cycle occurs. To rebuild the quarters:
+
+1. Take the masternodes that are valid at the work block (8 blocks before the cycle's first block) and have a non-null `confirmedHash`, sorted by score, highest first. The first bits of `activeQuorumMembers` correspond to these masternodes in order. It can have more bits than that because it is sized for all registered masternodes, including PoSe-banned ones. Ignore the extra bits. The candidate list is all masternodes whose bit is not set, followed by all masternodes whose bit is set, with each group in sorted order.
+2. Start a step counter `t` at 0. It increases by one for each candidate visited and is not reset between quorum indexes.
+3. For each quorum index in order, visit the candidate at position `t % candidate list size`. Skip it if `t` is one of the steps in `mnSkipList`; otherwise add it to the quarter.
+4. Move on to the next quorum index when the quarter has a quarter of the quorum size, or when as many candidates in a row have been skipped as the candidate list contains. If the candidate list is empty, all quarters are empty.
+
+The snapshot is malformed if the first entry is negative, a later entry is not positive, a listed step is never reached, or a quarter would contain the same candidate twice. In all modes, it is also malformed if `activeQuorumMembers` has fewer bits than there are masternodes in the sorted list.
+
+A `qrinfo` message has no snapshot for the requested cycle itself. Clients that select the newest quarter from the masternode list must use the same steps, skipping each candidate that is already a member of the same quorum (in one of its three earlier quarters or the new one), and keep a short quarter instead of discarding it.
 
 ## tx
 

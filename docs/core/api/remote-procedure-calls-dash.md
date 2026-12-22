@@ -895,6 +895,10 @@ Result (truncated):
 
 The `gobject prepare` RPC prepares a governance object by signing and creating a collateral transaction. Dash Core v18.0.0 added support for directing proposal payouts to P2SH addresses such as multisig.
 
+As of Dash Core 24.1.0, `gobject prepare` and `gobject submit` work on pruned nodes and no longer need `-txindex`. The collateral is looked up in the governance collateral index instead, which every node maintains. The call fails with error `-1` if governance is disabled on the node or while this index is still being built. A node that had already pruned blocks before it was upgraded has governance disabled until it is restarted once with `-reindex`. The [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo) shows the state of the index as `govcollateralindex`.
+
+`gobject prepare` checks this before it spends the proposal fee.
+
 *Parameter #1---parent hash*
 
 | Name          | Type         | Presence                | Description                                                            |
@@ -1070,6 +1074,8 @@ Result (Collateral Transaction ID):
 ### GObject Submit
 
 The `gobject submit` RPC submits a governance object to network (objects must first be prepared via `gobject prepare`).
+
+As of Dash Core 24.1.0, the node needs governance enabled and a synced governance collateral index. See [GObject Prepare](#gobject-prepare) for details.
 
 Note: Parameters 1-4 should be the same values as the ones used for `gobject
 prepare`.
@@ -1259,6 +1265,12 @@ Numeric and boolean arguments must be JSON numbers and booleans. See [Request Fo
 ### Masternode Connect
 
 The [`masternode connect` RPC](#masternode-connect) initiates a connection to a specified masternode address, with optional support for the BIP324 v2 transport protocol.
+
+:::{versionchanged} 24.1.0
+The RPC opens a lasting masternode connection again. When called on a masternode, both ends authenticate the connection. Since Dash Core 18.1.0, it only opened a short-lived probe that was dropped once the peer had authenticated itself.
+:::
+
+Like other masternode connections, the connection is closed once the node has enough other peers, unless the masternode is one of its quorum or quorum relay peers.
 
 _Parameter #1---the address of the masternode_
 
@@ -1526,7 +1538,7 @@ The `masternode status` RPC prints masternode status information.
 | → →<br>`operatorPayoutAddress` | string       | Optional<br>(0 or 1)    | The operator payout address                                                                                                                                                                       |
 | →<br>`state`                   | string       | Required<br>(exactly 1) | The masternode's state. Valid states are:<br>• `WAITING_FOR_PROTX`<br>• `POSE_BANNED`<br>• `REMOVED`<br>• `OPERATOR_KEY_CHANGED`<br>• `PROTX_IP_CHANGED`<br>• `READY`<br>• `ERROR`<br>• `UNKNOWN` |
 | →<br>`status`                  | string       | Required<br>(exactly 1) | The masternode's status (description based on current state)                                                                                                                                      |
-| →<br>`quorumParticipation`     | bool         | Required<br>(exactly 1) | **Added in Dash Core 24.0.0**<br>Whether DKG participation and quorum signing are enabled |
+| →<br>`quorumParticipation`     | bool         | Optional<br>(0 or 1)    | **Removed in Dash Core 24.1.0** (added in Dash Core 24.0.0)<br>Whether DKG participation and quorum signing are enabled |
 
 *Example from Dash Core 19.2.0*
 
@@ -1567,7 +1579,7 @@ Result:
 }
 ```
 
-% TODO: Refresh this example for Dash Core 24. Current versions report this masternode type as `Evo` and return `dmnState.addresses` (added in Dash Core 23.0.0). Dash Core 24.0.0 also returns `quorumParticipation`, and only returns `dmnState.service`, `platformP2PPort` and `platformHTTPPort` with `-deprecatedrpc=service`.
+% TODO: Refresh this example for Dash Core 24. Current versions report this masternode type as `Evo` and return `dmnState.addresses` (added in Dash Core 23.0.0). Dash Core 24.0.0 only returns `dmnState.service`, `platformP2PPort` and `platformHTTPPort` with `-deprecatedrpc=service`.
 
 ### Masternode Winners
 
@@ -1928,6 +1940,8 @@ To display the status of sporks, use the `show` or `active` syntax.
 
 For an unrecognized command, the result is `null`.
 
+As of Dash Core 24.1.0, mainnet nodes no longer request, process, or relay sporks. The RPC still returns the spork values, which are fixed on mainnet.
+
 :::{versionchanged} 24.0.0
 `SPORK_3_INSTANTSEND_BLOCK_FILTERING` and `SPORK_9_SUPERBLOCKS_ENABLED` were removed and are no longer returned.
 :::
@@ -2004,6 +2018,10 @@ The [`sporkupdate` RPC](#sporkupdate) updates the value of the provided spork.
 
 :::{note}
 Signing spork update messages requires `-sporkkey` to be set via the command line or dash.conf file.
+:::
+
+:::{versionchanged} 24.1.0
+Sporks can no longer be updated on mainnet; the RPC fails with error `-1` (`Sporks are not used on mainnet`). On devnets and regtest, the format of the signed spork message changed, so all nodes and the spork signer must run Dash Core 24.1.0 or later.
 :::
 
 To update the state of a spork activation, use the `<name> [value]` syntax.

@@ -344,6 +344,12 @@ https://codebeautify.org/string-hex-converter provide an easy way to do this::
 Prepare the fee transaction
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+.. versionchanged:: v24.1.0
+
+  If governance is disabled on your node or it is still building the
+  :ref:`governance collateral index <governance-pruned-nodes>`, ``gobject
+  prepare`` returns an error before burning the proposal fee.
+
 Finally, open your Dash Core wallet console and use the ``gobject prepare``
 command to complete the proposal preparation and submit the fee
 transaction (a 1 DASH coin burn). See the :ref:`Core developer documentation
@@ -400,6 +406,32 @@ The command will respond with the governance object hash,
 which can be used to track voting on the proposal::
   
   3108b76c8735132a0b6de856b434a40d75924ba0a535c4a61be4dba0bf83263f
+
+.. _governance-pruned-nodes:
+
+Governance on pruned nodes
+==========================
+
+.. versionadded:: v24.1.0
+
+Dash Core nodes that prune old blocks can take part in governance. They sync
+proposals and votes, and can create and submit proposals. Earlier versions
+disable governance when pruning is enabled.
+
+Dash Core looks up proposal fee transactions in a governance collateral index.
+Every node builds this index once, the first time it starts after upgrading to
+24.1.0. Governance data is not synchronized until the index is complete. Use the
+``getindexinfo`` command to check the progress of ``govcollateralindex``.
+
+A node that already pruned blocks before upgrading can't build the index, so it
+displays a warning and starts with governance disabled. To enable governance,
+restart the node once with ``-reindex``. This downloads the blockchain again,
+but the node stays pruned.
+
+.. note::
+
+   Masternodes can't use pruning. See the :ref:`masternode requirements
+   <masternode-config-requirements>`.
 
 Voting on proposals
 ===================
@@ -476,6 +508,9 @@ superblock cycle above the list of proposals, for example **Voting deadline: ~3
 days left (1728 blocks, block 2345678)**. The estimate is based on the remaining
 blocks and the target block time. Votes cast after the deadline are still
 relayed, but may not affect the payment for the current cycle.
+
+The **Payments Left** column shows the estimated number of superblocks left in
+each proposal's payment window.
 
 The **My Votes** column summarizes the current votes cast on each proposal by
 the masternodes whose voting keys are in your wallet. Votes are counted by

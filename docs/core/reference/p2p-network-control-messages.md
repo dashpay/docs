@@ -267,7 +267,7 @@ There is no payload in a [`getaddr` message](../reference/p2p-network-control-me
 
 The [`getsporks` message](../reference/p2p-network-control-messages.md#getsporks) requests [`spork` messages](../reference/p2p-network-control-messages.md#spork) from the receiving node.
 
-As of Dash Core 24.0.0, nodes no longer send `getsporks` messages during masternode sync (see the [`spork` message](../reference/p2p-network-control-messages.md#spork) for how sporks are shared on test networks instead). Nodes still respond to `getsporks` messages from older peers, but ignore repeated requests from a peer while their set of active sporks is unchanged.
+As of Dash Core 24.0.0, nodes no longer send `getsporks` messages during masternode sync (see the [`spork` message](../reference/p2p-network-control-messages.md#spork) for how sporks are shared on test networks instead). Nodes still respond to `getsporks` messages from older peers, but ignore repeated requests from a peer while their set of active sporks is unchanged. As of Dash Core 24.1.0, mainnet nodes ignore `getsporks` messages.
 
 There is no payload in a [`getsporks` message](../reference/p2p-network-control-messages.md#getsporks).  See the [message header section](../reference/p2p-network-message-headers.md) for an example of a message without a payload.
 
@@ -371,6 +371,8 @@ A [`spork` message](../reference/p2p-network-control-messages.md#spork) may be s
 
 As of Dash Core 24.0.0, on test networks (testnet, devnets, and regtest), a node announces each of its active sporks to a new peer with an [`inv` message](../reference/p2p-network-data-messages.md#inv) (`MSG_SPORK`) once the handshake completes. The peer then requests any sporks it does not have with a [`getdata` message](../reference/p2p-network-data-messages.md#getdata).
 
+As of Dash Core 24.1.0, mainnet nodes do not request, process, or relay sporks and ignore any [`spork` message](../reference/p2p-network-control-messages.md#spork) they receive. Clients that read spork values from mainnet peers no longer receive them from these nodes and should use the fixed values listed in the [active sporks section](#active-sporks).
+
 The [`spork` message](../reference/p2p-network-control-messages.md#spork) tells the receiving peer the status of the spork defined by the SporkID field. Upon receiving a [spork](../resources/glossary.md#spork) message, the client must verify the [signature](../resources/glossary.md#signature) before accepting the spork message as valid.
 
 | Bytes | Name | Data type | Required | Description |
@@ -399,7 +401,7 @@ d32020c827a89f8128a00acd210f4ea4
 ### Active sporks
 
 :::{note}
-Dash Core 21.0.0 [hardened all spork values on mainnet](https://github.com/dashpay/dash/blob/v21.0.0/doc/release-notes.md#mainnet-spork-hardening). Spork values can only be updated dynamically on test networks.
+Dash Core 21.0.0 [hardened all spork values on mainnet](https://github.com/dashpay/dash/blob/v21.0.0/doc/release-notes.md#mainnet-spork-hardening). Spork values can only be updated dynamically on test networks. On mainnet, Spork 21 has the value `1` and all other active sporks have the value `0`.
 :::
 
 The list of all active sporks can be found in
@@ -457,10 +459,11 @@ The following sporks were used in the past but are no longer necessary and have 
 
 To verify `vchSig`, recover the public key from the [`spork` message](../reference/p2p-network-control-messages.md#spork)'s signature hash and `vchSig` value (implementation details for Dash Core can be found in `CPubKey::RecoverCompact`) and compare its key ID with the hard-coded spork address (`strSporkAddress` from [`src/chainparams.cpp`](https://github.com/dashpay/dash/blob/v24.0.0/src/chainparams.cpp#L304)). As of Dash Core 24.0.0, each network has a single spork address; support for multiple spork signers (the `-minsporkkeys` option) has been removed.
 
-The signature hash is a double SHA-256 hash of:
+The signature hash is a double SHA-256 hash of the serialized nSporkID, nValue, and nTimeSigned fields.
 
-* Testnet: the serialized nSporkID, nValue, and nTimeSigned fields
-* All other networks: the spork magic message (`"DarkCoin Signed Message:\n"`) followed by a string containing the decimal values of nSporkID, nValue, and nTimeSigned concatenated together (the same format used for signed messages)
+:::{versionchanged} 24.1.0
+All networks use this signature hash. Previously, only testnet did. Other networks used the spork magic message (`"DarkCoin Signed Message:\n"`) followed by a string containing the decimal values of nSporkID, nValue, and nTimeSigned concatenated together. Spork messages signed in one format are rejected by nodes that expect the other, and the peer that sent them is penalized, so all nodes on a devnet and its spork signer must use the same format.
+:::
 
 | Network | Spork Address |
 | ---------- | ---------- |
@@ -487,7 +490,7 @@ Protocol version 70214 added a [masternode](../resources/glossary.md#masternode)
 |----------|-----------------------|------------------|------------------------------------------|-------------
 | 4        | version               | int32_t          | Required | The highest protocol version understood by the transmitting node.  See the [protocol version section](../reference/p2p-network-protocol-versions.md).
 | 8        | services              | uint64_t         | Required | The services supported by the transmitting node encoded as a bitfield.  See the list of service codes below.
-| 8        | timestamp             | int64_t          | Required | The current Unix epoch time according to the transmitting node's clock.  Because nodes will reject blocks with timestamps more than two hours in the future, this field can help other nodes to determine that their clock is wrong.
+| 8        | timestamp             | int64_t          | Required | The current Unix epoch time according to the transmitting node's clock.  Because nodes will reject blocks with timestamps more than two hours in the future, this field can help other nodes to determine that their clock is wrong.<br><br>As of Dash Core 24.1.0, nodes only use the timestamps of outbound peers to warn that their own clock may be wrong (when the median offset is more than 10 minutes). They no longer adjust their own time based on peers.
 | 8        | addr_recv services    | uint64_t         | Required | *Added in protocol version 106.* <br><br>The services supported by the receiving node as perceived by the transmitting node.  Same format as the 'services' field above. Dash Core will attempt to provide accurate information.
 | 16       | addr_recv IP address  | char             | Required | *Added in protocol version 106.* <br><br>The IPv6 address of the receiving node as perceived by the transmitting node in **big endian byte order**. IPv4 addresses can be provided as [IPv4-mapped IPv6 addresses](http://en.wikipedia.org/wiki/IPv6#IPv4-mapped_IPv6_addresses). Dash Core will attempt to provide accurate information.
 | 2        | addr_recv port        | uint16_t         | Required | *Added in protocol version 106.* <br><br>The port number of the receiving node as perceived by the transmitting node in **big endian byte order**.

@@ -111,6 +111,9 @@ address to receive your payout. To do this in Dash Core wallet, see
    template lists them. See :doc:`Block Prototypes
    </docs/core/guide/mining-block-prototypes>` for details.
 
+   Payout software that pays a fixed fee of 1 duff per byte should be updated.
+   See :ref:`Transaction Fees <integration-fees>` for details.
+
 .. toctree::
    :hidden:
    :includehidden:
