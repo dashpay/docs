@@ -9,7 +9,14 @@
 :::{note}
 **Updated in Dash Core 24.1.0**
 
-After a UTXO snapshot is loaded with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), some history is missing until the node has validated the blocks before the snapshot in the background. Until then, the RPCs on this page that need this history fail with error `-1` and a message ending in `is unavailable until assumeutxo background validation completes`. This affects requests for masternodes or quorums at or below the snapshot height, lists of more than the active quorums, `getchainlockbyheight`, and the verification of quorum signatures, ChainLocks, and InstantSend locks at or below the snapshot height.
+After a UTXO snapshot is loaded with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), some history is missing until the node has validated the blocks before the snapshot in the background. Until then, these requests fail with error `-1` and a message ending in `is unavailable until assumeutxo background validation completes`:
+
+* `protx list`, `protx info`, and `quorum listextended` for a block at or below the snapshot height
+* `quorum list` and `quorum memberof` for more than the active quorums
+* `verifyislock` for a lock at or below the snapshot height
+* `quorum verify`, `verifychainlock`, and `getchainlockbyheight` at any height
+
+`protx diff`, `protx listdiff`, `quorum info`, and `quorum rotationinfo` fail with a different message if they need data from at or below the snapshot height. After validation completes, restart the node to make the older masternode lists available to the `protx` RPCs.
 :::
 
 ## BLS

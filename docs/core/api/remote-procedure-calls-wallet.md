@@ -824,11 +824,14 @@ The [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoper
 
 The wallet must be a descriptor wallet with private keys and a mnemonic. A wallet unlocked only for mixing cannot issue keys.
 
-Each call issues a new key, starting from index `0`. Indexes are skipped if their key, or the key of a higher index within the next 1000, is in the masternode list at the chain tip. Keys that were assigned to a masternode and later replaced are only skipped if the wallet has seen the transaction that assigned them, either in a new block or during a rescan.
+Each call issues a new key, starting from index `0`. Indexes are skipped if their key, or the key of a higher index within the next 1000, is in the masternode list at the chain tip. Keys that were assigned to a masternode and later replaced are only skipped if the wallet saw the transaction that assigned them, either in a new block or during a rescan, while it was already following its operator keys (see [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain)).
 
 :::{attention}
-After restoring a wallet from a recovery phrase that was used before, complete a [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain) before the first `getnewoperatorkey` call. Otherwise, a key that was already used and replaced may be issued again. If the rescan fails or is aborted, run it again first.
+After restoring a wallet from a recovery phrase that was used before, the wallet must rescan the blockchain before you use a key from `getnewoperatorkey`. Otherwise, a key that was already used and replaced may be issued again.
 
+* If the phrase was restored with Dash Core 24.1.0 or later, complete a rescan before the first `getnewoperatorkey` call. The [`upgradetohd` RPC](../api/remote-procedure-calls-wallet.md#upgradetohd) rescans by default. Otherwise, use [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain).
+* If the phrase was restored with an earlier version, call `getnewoperatorkey` once and do not use the key it returns. Then complete a `rescanblockchain` and call `getnewoperatorkey` again.
+* If the rescan fails or is aborted, run it again first.
 * While a wallet is locked, it only recognizes the next 1000 operator keys. If the recovery phrase has more operator keys than that and the wallet was scanned while locked, unlock it and rescan again.
 * A pruned node cannot rescan the blocks it has discarded. Issue the key on a node with full blocks, or change the operator key after registering the masternode.
 :::
@@ -1421,7 +1424,7 @@ _See also_
 :::{note}
 Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**). Wallet must be unlocked.
 
-Note: Importing descriptors can take a significant amount of time if a rescan is triggered, particularly if a timestamp far back in the past is used. During this time, other RPC calls may report that the imported keys, addresses, or scripts exist but related transactions are still missing. As of Dash Core 24.0.0, the rescan is significantly faster if block filters are available (using startup option `-blockfilterindex=1`).
+Note: Importing descriptors can take a significant amount of time if a rescan is triggered, particularly if a timestamp far back in the past is used. During this time, other RPC calls may report that the imported keys, addresses, or scripts exist but related transactions are still missing. As of Dash Core 24.0.0, the rescan is significantly faster if block filters are available (using startup option `-blockfilterindex=1`). As of Dash Core 24.1.0, this does not apply to a wallet that follows its masternode operator keys (see [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain)).
 :::
 
 _Added in Dash Core 21.0.0_
@@ -3053,7 +3056,7 @@ As of Dash Core 24.0.0, an encrypted wallet must first be unlocked with the [`wa
 
 As of Dash Core 24.0.0, the rescan is significantly faster when used on a descriptor wallet and block filters are available (using startup option `-blockfilterindex=1`).
 
-As of Dash Core 24.1.0, a wallet that follows its masternode operator keys always rescans full blocks instead of using block filters. A wallet starts following these keys when a recovery phrase is restored into it or when [`getnewoperatorkey`](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) is first called.
+As of Dash Core 24.1.0, a wallet that follows its masternode operator keys always rescans full blocks instead of using block filters. A wallet starts following these keys when a recovery phrase is restored into it with Dash Core 24.1.0 or later, or when [`getnewoperatorkey`](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) is first called.
 
 _Parameter #1---the start block height_
 
@@ -3105,7 +3108,7 @@ Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on mas
 
 The [`restorewallet` RPC](../api/remote-procedure-calls-wallet.md#restorewallet) restores and loads a wallet from a backup file. The backup file is copied into a new wallet named `wallet_name` in the wallet directory, and the wallet is then loaded. The call fails if the backup file does not exist or if a wallet database already exists at the target path. As of Dash Core 24.0.0, an existing wallet directory that does not contain a `wallet.dat` file is accepted.
 
-As of Dash Core 24.0.0, the rescan is significantly faster if a descriptor wallet is restored and block filters are available (using startup option `-blockfilterindex=1`).
+As of Dash Core 24.0.0, the rescan is significantly faster if a descriptor wallet is restored and block filters are available (using startup option `-blockfilterindex=1`). As of Dash Core 24.1.0, this does not apply to a wallet that follows its masternode operator keys (see [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain)).
 
 _Parameter #1---wallet name_
 
@@ -3321,6 +3324,8 @@ _Result---transaction details_
 | → `psbt`      | string             | Optional<br>(0 or 1)    | If more signatures are needed, or if `add_to_wallet` is false, the base64-encoded (partially) signed transaction. |
 
 _Examples from Dash Core 24.0.0_
+
+The first example uses a fee rate below 100 duffs/B. As of Dash Core 24.1.0, such rates are refused by default once the minimum relay fee has risen. See the [`settxfee` RPC](../api/remote-procedure-calls-wallet.md#settxfee) for details.
 
 ```bash
 # Send with a fee rate of 1 duff/B
