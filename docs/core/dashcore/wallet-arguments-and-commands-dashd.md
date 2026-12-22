@@ -44,6 +44,11 @@ The following sections show all available options including debug options that a
        devnet:
        0000000000000000000000000000000000000000000000000000000000000000)
 
+  -blockcompression=<level>
+       zstd compression level for newly written block and undo files, 0 to
+       store them uncompressed; builds without zstd support accept 0
+       only (default: 0)
+
   -blockfilterindex=<type>
        Maintain an index of compact filters by block (default: 0, values:
        basic). If <type> is not supplied or if <type> = 1, indexes for
@@ -111,7 +116,9 @@ The following sections show all available options including debug options that a
        Imports blocks from external file on startup
 
   -maxmempool=<n>
-       Keep the transaction memory pool below <n> megabytes (default: 300)
+       Keep the transaction memory pool below <n> megabytes, except for
+       transactions with an InstantSend lock, which are always kept
+       (default: 500)
 
   -maxorphantxsize=<n>
        Maximum total size of all orphan transactions in megabytes (default: 10)
@@ -132,12 +139,12 @@ The following sections show all available options including debug options that a
        0000000000000000000000000000000000000000000000000000000000000000)
 
   -par=<n>
-       Set the number of script verification threads (0 = auto, <0 = leave that
-       many cores free, max: 15, default: 0)
+       Set the number of script verification threads (0 = auto, up to 15, <0 =
+       leave that many cores free, default: 0)
 
   -parbls=<n>
-       Set the number of BLS verification threads (0 = auto, <0 = leave that
-       many cores free, max: 33, default: 0)
+       Set the number of BLS verification threads (0 = auto, up to 33, <0 =
+       leave that many cores free, default: 0)
 
   -persistmempool
        Whether to save the mempool on shutdown and load on restart (default: 1)
@@ -151,12 +158,11 @@ The following sections show all available options including debug options that a
        blocks. This allows the pruneblockchain RPC to be called to
        delete specific blocks, and enables automatic pruning of old
        blocks if a target size in MiB is provided. This mode is
-       incompatible with -txindex, -addressindex, -spentindex and
-       -disablegovernance=false. Warning: Reverting this setting
-       requires re-downloading the entire blockchain. (default: 0 =
-       disable pruning blocks, 1 = allow manual pruning via RPC, >945 =
-       automatically prune block files to stay under the specified
-       target size in MiB)
+       incompatible with -txindex, -addressindex and -spentindex.
+       Warning: Reverting this setting requires re-downloading the
+       entire blockchain. (default: 0 = disable pruning blocks, 1 =
+       allow manual pruning via RPC, >945 = automatically prune block
+       files to stay under the specified target size in MiB)
 
   -settings=<file>
        Specify path to dynamic settings data file. Can be disabled with
@@ -268,10 +274,10 @@ The following sections show all available options including debug options that a
        start if the onion bind cannot be bound (default: 1)
 
   -maxconnections=<n>
-       Maintain at most <n> connections to peers (temporary service connections
-       excluded) (default: 125). This limit does not apply to
-       connections manually added via -addnode or the addnode RPC, which
-       have a separate limit of 8.
+       Maintain at most <n> automatic connections to peers (temporary service
+       connections excluded) (default: 125). This limit does not apply
+       to connections manually added via -addnode or the addnode RPC,
+       which have a separate limit of 8.
 
   -maxreceivebuffer=<n>
        Maximum per-connection receive buffer, <n>*1000 bytes (default: 5000)
@@ -279,11 +285,6 @@ The following sections show all available options including debug options that a
   -maxsendbuffer=<n>
        Maximum per-connection memory usage for the send buffer, <n>*1000 bytes
        (default: 1000)
-
-  -maxtimeadjustment
-       Maximum allowed median peer time offset adjustment. Local perspective of
-       time may be influenced by outbound peers forward or backward by
-       this amount (default: 4200 seconds).
 
   -maxuploadtarget=<n>
        Tries to keep outbound traffic under the given target per 24h. Limit
@@ -293,7 +294,7 @@ The following sections show all available options including debug options that a
        base while uppercase is 1024 base
 
   -natpmp
-       Use NAT-PMP to map the listening port (default: 0)
+       Use PCP or NAT-PMP to map the listening port (default: 0)
 
   -networkactive
        Enable all P2P network activity (default: 1). Can be changed by the
@@ -324,10 +325,8 @@ The following sections show all available options including debug options that a
        based on inactivity (minimum: 1, default: 60)
 
   -port=<port>
-       Listen for connections on <port>. Nodes not using the default ports
-       (default: 9999, testnet: 19999, devnet: 19799, regtest: 19899)
-       are unlikely to get incoming connections. Not relevant for I2P
-       (see doc/i2p.md).
+       Listen for connections on <port> (default: 9999, testnet: 19999, devnet:
+       19799, regtest: 19899). Not relevant for I2P (see doc/i2p.md).
 
   -proxy=<ip:port|path>
        Connect through SOCKS5 proxy, set -noproxy to disable (default:
@@ -341,7 +340,7 @@ The following sections show all available options including debug options that a
   -seednode=<ip>
        Connect to a node to retrieve peer addresses, and disconnect. This
        option can be specified multiple times to connect to multiple
-       nodes.
+       nodes. During startup, seednodes will be tried before dnsseeds.
 
   -socketevents=<mode>
        Socket events mode, which must be one of 'select', 'poll', 'epoll' or
@@ -363,9 +362,6 @@ The following sections show all available options including debug options that a
 
   -txreconciliation
        Enable transaction reconciliations per BIP 330 (default: 0)
-
-  -upnp
-       Use UPnP to map the listening port (default: 0)
 
   -v2transport
        Support v2 transport (default: 1)
@@ -402,13 +398,16 @@ The following sections show all available options including debug options that a
        unspent outputs for addresses (default: 0)
 
   -reindex
-       Rebuild chain state and block index from the blk*.dat files on disk.
-       This will also rebuild active optional indexes.
+       If enabled, wipe chain state and block index, and rebuild them from
+       blk*.dat files on disk. Also wipe and rebuild other optional
+       indexes that are active. If an assumeutxo snapshot was loaded,
+       its chainstate will be wiped as well. The snapshot can then be
+       reloaded via RPC.
 
   -reindex-chainstate
-       Rebuild chain state from the currently indexed blocks. When in pruning
-       mode or if blocks on disk might be corrupted, use full -reindex
-       instead.
+       If enabled, wipe chain state, and rebuild it from blk*.dat files on
+       disk. If an assumeutxo snapshot was loaded, its chainstate will
+       be wiped as well. The snapshot can then be reloaded via RPC.
 
   -spentindex
        Maintain a full spent index, used to query the spending txid and input
@@ -494,7 +493,9 @@ The following sections show all available options including debug options that a
        pool can be reduced (default: 0.00001).
 
   -createwalletbackups=<n>
-       Number of automatic wallet backups (default: 10)
+       Number of most recent automatic wallet backups to keep, 0 to disable
+       (default: 10, max: 20). Older backups are additionally kept at
+       exponentially spaced intervals, see doc/managing-wallets.md.
 
   -disablewallet
        Do not load the wallet and disable wallet RPC calls
@@ -522,6 +523,10 @@ The following sections show all available options including debug options that a
   -maxapsfee=<n>
        Spend up to this amount in additional (absolute) fees (in DASH) if it
        allows the use of partial spend avoidance (default: 0.00)
+
+  -maxwalletbackups=<n>
+       Maximum total number of automatic wallet backups to keep, 0 to disable
+       (default: 30)
 
   -signer=<cmd>
        External signing tool, see doc/external-signer.md
@@ -844,8 +849,9 @@ The following sections show all available options including debug options that a
        (default: 0)
 
   -checkblockindex
-       Do a consistency check for the block tree, and  occasionally. (default:
-       0, regtest: 1)
+       Do a consistency check for the block tree, chainstate, and other
+       validation data structures every <n> operations. Use 0 to
+       disable. (default: 0, regtest: 1)
 
   -checkblocks=<n>
        How many blocks to check at startup (default: 6, 0 = all)
@@ -867,21 +873,24 @@ The following sections show all available options including debug options that a
 
   -debug=<category>
        Output debug and trace logging (default: -nodebug, supplying <category>
-       is optional). If <category> is not supplied or if <category> = 1,
-       output all debug and trace logging. <category> can be: addrman,
-       bench, blockstorage, chainlocks, cmpctblock, coindb, coinjoin,
-       creditpool, ehf, estimatefee, gobject, http, i2p, instantsend,
-       ipc, leveldb, libevent, llmq, llmq-dkg, llmq-sigs, mempool,
-       mempoolrej, mnpayments, mnsync, net, netconn, proxy, prune, qt,
-       rand, reindex, rpc, scan, selectcoins, spork, tor,
-       txreconciliation, validation, walletdb, zmq. This option can be
-       specified multiple times to output multiple categories.
+       is optional). If <category> is not supplied or if <category> is 1
+       or "all", output all debug logging. If <category> is 0 or "none",
+       any other categories are ignored. Other valid values for
+       <category> are: addrman, bench, blockstorage, chainlocks,
+       cmpctblock, coindb, coinjoin, creditpool, ehf, estimatefee,
+       gobject, http, i2p, instantsend, ipc, leveldb, libevent, llmq,
+       llmq-dkg, llmq-sigs, mempool, mempoolrej, mnpayments, mnsync,
+       net, netconn, privatebroadcast, proxy, prune, qt, rand, reindex,
+       rpc, scan, selectcoins, spork, tor, txpackages, txreconciliation,
+       validation, walletdb, zmq. This option can be specified multiple
+       times to output multiple categories.
 
   -debugexclude=<category>
        Exclude debug and trace logging for a category. Can be used in
        conjunction with -debug=1 to output debug and trace logging for
        all categories except the specified category. This option can be
-       specified multiple times to exclude multiple categories.
+       specified multiple times to exclude multiple categories. This
+       takes priority over "-debug"
 
   -deprecatedrpc=<method>
        Allows deprecated RPC method(s) to be used
@@ -899,6 +908,15 @@ The following sections show all available options including debug options that a
 
   -help-debug
        Print help message with debugging options and exit
+
+  -instantsendfeestart=<n>
+       Usage in bytes of InstantSend-locked transactions in the mempool from
+       which a masternode doubles the feerate it asks to lock a
+       transaction (regtest only; default: 24000000)
+
+  -instantsendfeestep=<n>
+       Further usage in bytes of InstantSend-locked transactions after which
+       that feerate doubles again (regtest only; default: 24000000)
 
   -limitancestorcount=<n>
        Do not accept transactions if number of in-mempool ancestors is <n> or
@@ -930,9 +948,9 @@ The following sections show all available options including debug options that a
        blockstorage, chainlocks, cmpctblock, coindb, coinjoin,
        creditpool, ehf, estimatefee, gobject, http, i2p, instantsend,
        ipc, leveldb, libevent, llmq, llmq-dkg, llmq-sigs, mempool,
-       mempoolrej, mnpayments, mnsync, net, netconn, proxy, prune, qt,
-       rand, reindex, rpc, scan, selectcoins, spork, tor,
-       txreconciliation, validation, walletdb, zmq.
+       mempoolrej, mnpayments, mnsync, net, netconn, privatebroadcast,
+       proxy, prune, qt, rand, reindex, rpc, scan, selectcoins, spork,
+       tor, txpackages, txreconciliation, validation, walletdb, zmq.
 
   -loglevelalways
        Always prepend a category and level (default: 0)
@@ -981,7 +999,7 @@ The following sections show all available options including debug options that a
 
   -sporkaddr=<dashaddress>
        Override spork address. Only useful for regtest and devnet. Using this
-       on mainnet or testnet will ban you.
+       on testnet will ban you. Sporks are not used on mainnet.
 
   -sporkkey=<privatekey>
        Set the private key to be used for signing spork messages.
@@ -1007,6 +1025,9 @@ The following sections show all available options including debug options that a
 ### Chain selection options
 
 ```text
+
+  -assumeutxodata=<height>:<hash_serialized>:<evo_hash>:<nchaintx>:<blockhash>
+       Add an exact AssumeUTXO snapshot authorization (regtest-only)
 
   -budgetparams=<masternode>:<budget>:<superblock>
        Override masternode, budget and superblock start heights (regtest-only)
@@ -1050,6 +1071,12 @@ The following sections show all available options including debug options that a
        Override the default LLMQ type used for Platform. (default:
        llmq_devnet_platform, devnet-only)
 
+  -llmqtestdip0024params=<size>:<threshold>
+       Override the default LLMQ size for the LLMQ_TEST_DIP0024 quorum and set
+       its minSize to <threshold> (default: size 4, threshold 3, minSize
+       4, regtest-only; size must be a positive multiple of 4 and
+       threshold between 2 and size)
+
   -llmqtestinstantsenddip0024=<quorum name>
        Override the default LLMQ type used for InstantSendDIP0024. Used mainly
        to test Platform. (default: llmq_test_dip0024, regtest-only)
@@ -1081,8 +1108,8 @@ The following sections show all available options including debug options that a
 
   -testactivationheight=name@height.
        Set the activation height of 'name' (bip147, bip34, dersig, cltv, csv,
-       brr, dip0001, dip0008, dip0024, v19, v20, mn_rr, ipv4_optional).
-       (regtest-only)
+       brr, dip0001, dip0008, dip0024, v19, v20, mn_rr, ipv4_optional,
+       v24). (regtest-only)
 
   -testnet
        Use the test chain. Equivalent to -chain=test
@@ -1102,6 +1129,11 @@ The following sections show all available options including debug options that a
   -acceptnonstdtxn
        Relay and mine "non-standard" transactions (test networks only; default:
        0)
+
+  -agedcoinrelayfee=<amt>
+       Lowest fee rate (in DASH/kB) the coin age of a transaction's inputs can
+       discount -minrelaytxfee to. Fees smaller than this are never
+       relayed (default: 0.00001)
 
   -bytespersigop
        Equivalent bytes per sigop in transactions for relay and mining
@@ -1125,10 +1157,13 @@ The following sections show all available options including debug options that a
 
   -minrelaytxfee=<amt>
        Fees (in DASH/kB) smaller than this are considered zero fee for
-       relaying, mining and transaction creation (default: 0.00001)
+       transaction creation, and for relaying before the discount a
+       transaction's inputs earn from coin age (default: 0.00001, and
+       0.001 once masternodes have signalled it on chain, see
+       doc/policy/relay-fee.md)
 
   -permitbaremultisig
-       Relay non-P2SH multisig (default: 1)
+       Relay transactions creating non-P2SH multisig outputs (default: 0)
 
   -whitelistforcerelay
        Add 'forcerelay' permission to whitelisted peers with default
@@ -1192,6 +1227,10 @@ The following sections show all available options including debug options that a
   -rpccookiefile=<loc>
        Location of the auth cookie. Relative paths will be prefixed by a
        net-specific datadir location. (default: data dir)
+
+  -rpccookieperms=<readable-by>
+       Set permissions on the RPC auth cookie file so that it is readable by
+       [owner|group|all] (default: owner [via umask 0077])
 
   -rpcdoccheck
        Throw a non-fatal error at runtime if the documentation for an RPC is
@@ -1310,11 +1349,29 @@ Refer to [this table in DIP-6 - LLMQs](https://github.com/dashpay/dips/blob/mast
 ### Regtest Options
 
 ```text
+  -assumeutxodata=<height>:<hash_serialized>:<evo_hash>:<nchaintx>:<blockhash>
+       Add an exact AssumeUTXO snapshot authorization (regtest-only)
+
   -budgetparams=<masternode>:<budget>:<superblock>
        Override masternode, budget and superblock start heights (regtest-only)
 
   -dip3params=<activation>:<enforcement>
        Override DIP3 activation and enforcement heights (regtest-only)
+
+  -instantsendfeestart=<n>
+       Usage in bytes of InstantSend-locked transactions in the mempool from
+       which a masternode doubles the feerate it asks to lock a
+       transaction (regtest only; default: 24000000)
+
+  -instantsendfeestep=<n>
+       Further usage in bytes of InstantSend-locked transactions after which
+       that feerate doubles again (regtest only; default: 24000000)
+
+  -llmqtestdip0024params=<size>:<threshold>
+       Override the default LLMQ size for the LLMQ_TEST_DIP0024 quorum and set
+       its minSize to <threshold> (default: size 4, threshold 3, minSize
+       4, regtest-only; size must be a positive multiple of 4 and
+       threshold between 2 and size)
 
   -llmqtestinstantsenddip0024=<quorum name>
        Override the default LLMQ type used for InstantSendDIP0024. Used mainly
@@ -1334,8 +1391,8 @@ Refer to [this table in DIP-6 - LLMQs](https://github.com/dashpay/dips/blob/mast
 
   -testactivationheight=name@height.
        Set the activation height of 'name' (bip147, bip34, dersig, cltv, csv,
-       brr, dip0001, dip0008, dip0024, v19, v20, mn_rr, ipv4_optional).
-       (regtest-only)
+       brr, dip0001, dip0008, dip0024, v19, v20, mn_rr, ipv4_optional,
+       v24). (regtest-only)
 
   -vbparams=<deployment>:<start>:<end>(:min_activation_height(:<window>:<threshold/thresholdstart>(:<thresholdmin>:<falloffcoeff>:<mnactivation>)))
        Use given start/end times and min_activation_height for specified

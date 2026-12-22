@@ -92,6 +92,10 @@ With this configuration file, dashd, dash-qt, or dash-cli can be run with the `-
 As of Dash Core 24.0.0, dashd and dash-qt fail at startup if the data directory contains a `dash.conf` file that is ignored because a different configuration file is being used (for example, when `-conf` points to another file, or a `datadir=` line selects a data directory with its own `dash.conf`). Set `-allowignoredconf` to log a warning instead.
 :::
 
+:::{note}
+Dash Core 24.1.0 removed the `upnp` and `maxtimeadjustment` options. A leftover `upnp` setting only logs a warning; if `natpmp` is not set, it takes the value of `upnp`. A leftover `maxtimeadjustment` line in `dash.conf` is ignored and logged, but dashd and dash-qt fail at startup if `-maxtimeadjustment` is given on the command line.
+:::
+
 :::{attention}
 The following options will only apply to mainnet **_unless they are in a section_** (e.g., `[test]`): `addnode=`, `connect=`, `port=`, `bind=`, `rpcport=`, `rpcbind=` and `wallet=`.
 The options to choose a network (`regtest=` and `testnet=`) must be specified outside of sections.
