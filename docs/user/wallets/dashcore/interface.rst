@@ -537,7 +537,8 @@ Map port using PCP or NAT-PMP
   (NAT Port Mapping Protocol). If your router supports one of these protocols,
   other nodes can connect to yours without any special settings on your router.
   Dash Core 24.1.0 removed UPnP support. If you previously enabled **Map port
-  using UPnP**, this option is enabled instead when you upgrade.
+  using UPnP**, this option is enabled instead when you upgrade, unless you had
+  already changed the NAT-PMP option yourself.
 
 Allow incoming connections
   This option causes your client to accept external connections. Since

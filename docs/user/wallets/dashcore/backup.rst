@@ -126,9 +126,9 @@ settings, which you can change at the command line or in *dash.conf*:
   backups are kept.
 
 Beyond the most recent backups, Dash Core keeps at most one backup from each of a
-series of widening age ranges: 1-2 hours old, 2-4 hours old, 4-8 hours old, and
-so on, with each range twice as long as the one before. This preserves some
-backups that are weeks or months old. Setting either option to 0 completely
+series of widening age ranges: 1-2 hours older than the newest backup, 2-4 hours
+older, 4-8 hours older, and so on, with each range twice as long as the one
+before. This preserves some backups that are weeks or months old. Setting either option to 0 completely
 disables automatic backups and leaves existing backups untouched.
 
 To keep a specific backup indefinitely, rename the file so that its name no
