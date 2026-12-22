@@ -421,12 +421,10 @@ encrypted, then enter the following command::
   }
 
 Each call returns the next key. Record the ``index`` so you can display the key
-again using ``getoperatorkey <index>``.
-
-If you restored the wallet from a recovery phrase that was used before, the first
-key may already have been used. Do not use it. Run ``rescanblockchain``, wait for
-it to finish and then enter ``getnewoperatorkey`` again. See the :doc:`wallet RPC
-reference </docs/core/api/remote-procedure-calls-wallet>` for details.
+again using ``getoperatorkey <index>``. If you restored the wallet from a
+recovery phrase that was used before, run ``rescanblockchain`` and wait for it to
+finish before requesting a new key. See the :doc:`wallet RPC reference
+</docs/core/api/remote-procedure-calls-wallet>` for details.
 
 Add the private key to your masternode configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

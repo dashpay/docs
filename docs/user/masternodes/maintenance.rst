@@ -146,13 +146,11 @@ transaction has been sent.
   The operator key is entered manually and is not stored in the wallet, unless
   you generated it with ``getnewoperatorkey``. In that case, unlock the wallet and
   use ``getoperatorkey <index>`` to display it. If you restored the wallet from
-  its recovery phrase and the key is not found, enter ``getnewoperatorkey`` once
-  without using the key it returns, run ``rescanblockchain`` and try again.
-
-  The wallet sending the transaction only needs to be able to sign transactions
-  to pay the fee, except for **Update Registrar…**, which also requires the owner
-  key. The payout address of a masternode with multiple payouts cannot be
-  changed from this dialog. Use the ``protx update_registrar`` command instead.
+  its recovery phrase, run ``rescanblockchain`` first. The wallet sending the
+  transaction only needs to be able to sign transactions to pay the fee, except
+  for **Update Registrar…**, which also requires the owner key. The payout
+  address of a masternode with multiple payouts cannot be changed from this
+  dialog. Use the ``protx update_registrar`` command instead.
 
 .. _shared-masternode-maintenance:
 
