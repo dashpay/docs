@@ -38,7 +38,9 @@ eligible    = size - sum over outputs of (output size * max(0, 100000 - value) /
 minimum fee = 100 * size - min(credit, 99 * eligible)
 ```
 
-`size` is the serialized size of the transaction in bytes, or 20 bytes per signature operation if that is more. For example, a transaction with one P2PKH input and two P2PKH outputs is 226 bytes, so it needs 22,600 duffs without credit and 226 duffs with a credit of at least 22,374 duffs:
+The credit of each input is rounded down to a whole duff. The bytes excluded for small outputs are added up and then rounded up to a whole byte.
+
+`size` is the serialized size of the transaction in bytes, or 20 bytes per signature operation if that is more. For example, a transaction with one P2PKH input and two P2PKH outputs worth at least 0.001 DASH each is 226 bytes, so it needs 22,600 duffs without credit and 226 duffs with a credit of at least 22,374 duffs:
 
 | Value of coin spent | Minimum fee without credit | Lowest fee (226 duffs) after
 | ---: | ---: | ---:
@@ -49,13 +51,13 @@ minimum fee = 100 * size - min(credit, 99 * eligible)
 
 In between, the fee falls by the credit earned so far. A 0.1 DASH coin spent after 7 days has earned 15,750 duffs, so the transaction needs 6,850 duffs. [Change outputs](../resources/glossary.md#change-output) are new coins that start without credit, so a wallet holding 1 DASH in a single coin can make about one payment per day at the lowest fee.
 
-Outputs worth less than 0.001 DASH are excluded from the discount in proportion to their value. Creating one costs up to 3,400 duffs (34 bytes at 100 duffs per byte), regardless of the coins spent.
+Outputs worth less than 0.001 DASH are excluded from the discount in proportion to their value. Creating a P2PKH output this small costs up to 3,400 duffs (34 bytes at 100 duffs per byte), regardless of the coins spent. Larger outputs cost more: a null data output with 80 bytes of data costs 9,200 duffs.
 
 Asset unlock transactions and [CoinJoin](../guide/dash-features-coinjoin.md) collateral transactions are always relayed at `-agedcoinrelayfee`.
 
 ### Related settings
 
-* A node that sets `-minrelaytxfee` uses that value both before and after the signal. If the value is above `-agedcoinrelayfee`, the coin age discount applies immediately. To require a flat fee without the discount, set both options to the same value. Outside regtest, masternodes refuse to start if either option is above 1 duff per byte.
+* A node that sets `-minrelaytxfee` uses that value both before and after the signal. If the value is above `-agedcoinrelayfee`, the coin age discount applies immediately. To require a flat fee without the discount, set both options to the same value. Raising `-incrementalrelayfee` above the value of either option also raises that option if it is not set. Outside regtest, masternodes refuse to start if any of these three options is above 1 duff per byte.
 * The [dust](../guide/transactions-non-standard-transactions.md) threshold (`-dustrelayfee`) and the minimum fee rate for including transactions in mined blocks (`-blockmintxfee`, 1 duff per byte) do not change, so miners using the default settings still include discounted transactions.
 * The lowest fee rate at which masternodes lock transactions with [InstantSend](../guide/dash-features-instantsend.md) is based on `-agedcoinrelayfee`, so it also does not change.
 * After the signal, the Dash Core wallet pays at least the full minimum relay fee and does not use the discount.
