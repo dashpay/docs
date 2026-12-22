@@ -42,6 +42,8 @@ Although P2SH multisig is now generally used for multisig transactions, this bas
 
 In multisig pubkey scripts, called m-of-n, *m* is the *minimum* number of signatures which must match a public key; *n* is the *number* of public keys being provided. Both *m* and *n* should be opcodes `OP_1` through `OP_16`, corresponding to the number desired.
 
+As of Dash Core 24.1.0, creating bare (non-P2SH) multisig outputs is non-standard by default. Nodes reject such transactions from their mempool with the reason `bare-multisig` unless `-permitbaremultisig=1` is set. Spending existing bare multisig outputs is still standard, and P2SH multisig is not affected.
+
 Because of an off-by-one error in the original Bitcoin implementation which must be preserved for compatibility, `OP_CHECKMULTISIG` consumes one more value from the stack than indicated by *m*, so the list of secp256k1 signatures in the signature script must be prefaced with an extra value (`OP_0`) which will be consumed but not used.
 
 The signature script must provide signatures in the same order as the corresponding public keys appear in the pubkey script or redeem script. See the description in [`OP_CHECKMULTISIG`](../reference/transactions-opcodes.md) for details.
@@ -62,6 +64,8 @@ Signature script: OP_0 <A sig> <C sig> <redeemScript>
 ## Pubkey
 
 Pubkey [outputs](../resources/glossary.md#output) are a simplified form of the P2PKH pubkey script, but they aren’t as secure as P2PKH, so they generally aren’t used in new transactions anymore.
+
+As of Dash Core 24.1.0, creating pubkey outputs is non-standard. Nodes reject such transactions from their mempool with the reason `p2pk`, and there is no mainnet option to accept them. Spending existing pubkey outputs is still standard, and blocks containing transactions that create them, including coinbase transactions that pay to a public key, are still valid.
 
 ```
 Pubkey script: <pubkey> OP_CHECKSIG

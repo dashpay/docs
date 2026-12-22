@@ -398,7 +398,7 @@ Mining is the act of creating valid Dash blocks, which requires demonstrating pr
 
 ## Minimum relay fee
 
-The minimum transaction fee a transaction must pay for a full node to relay that transaction to other nodes. There is no one minimum relay fee---each node chooses its own policy.
+The minimum transaction fee a transaction must pay for a full node to relay that transaction to other nodes. There is no one minimum relay fee---each node chooses its own policy. See [Transaction Fees and Change](../guide/transactions-transaction-fees-and-change.md#minimum-relay-fee-increase) for the default used by Dash Core.
 
 ## Mining
 
