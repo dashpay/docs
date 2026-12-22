@@ -130,7 +130,8 @@ EOF
   cli -rpcwallet="$party" "$@" | tee -a "$file"
 }
 
-"$DASHD" -version | head -n 1 > "$OUT_DIR/version.txt"
+# Without -datadir, even -version writes settings.json to the default data directory
+"$DASHD" -datadir="$DATADIR" -version | head -n 1 > "$OUT_DIR/version.txt"
 echo "dashd: $(cat "$OUT_DIR/version.txt")"
 echo "datadir: $DATADIR"
 echo "output: $OUT_DIR"

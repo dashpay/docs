@@ -105,7 +105,8 @@ json_get() {
   python3 -c 'import json, sys; d = json.load(sys.stdin); print(eval(sys.argv[1]))' "$1"
 }
 
-"$DASHD" -version | head -n 1 > "$OUT_DIR/version.txt"
+# Without -datadir, even -version writes settings.json to the default data directory
+"$DASHD" -datadir="$DATADIR" -version | head -n 1 > "$OUT_DIR/version.txt"
 echo "dashd: $(cat "$OUT_DIR/version.txt")"
 echo "datadir: $DATADIR"
 echo "output: $OUT_DIR"
