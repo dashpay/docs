@@ -258,6 +258,73 @@ Result (real hostname and IP address replaced with [RFC5737](http://tools.ietf.o
 * [AddNode](../api/remote-procedure-calls-network.md#addnode): attempts to add or remove a node from the addnode list, or to try a connection to a node once.
 * [GetPeerInfo](../api/remote-procedure-calls-network.md#getpeerinfo): returns data about each connected network node.
 
+## GetAddrManInfo
+
+:::{versionadded} 24.1.0
+:::
+
+The [`getaddrmaninfo` RPC](../api/remote-procedure-calls-network.md#getaddrmaninfo) returns the number of addresses in the `new` and `tried` tables of the node's address manager, for each network and in total.
+
+*Parameters: none*
+
+*Result---the number of known addresses per network*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | The address counts, keyed by network |
+| →<br>Network | object | Required<br>(exactly 6) | The counts for `ipv4`, `ipv6`, `onion`, `i2p`, `cjdns` or `all_networks` |
+| → →<br>`new` | number (int) | Required<br>(exactly 1) | The number of addresses in the new table. These are potential peers that the node has discovered but not yet successfully connected to |
+| → →<br>`tried` | number (int) | Required<br>(exactly 1) | The number of addresses in the tried table. These are peers that the node has successfully connected to in the past |
+| → →<br>`total` | number (int) | Required<br>(exactly 1) | The number of addresses in both tables |
+
+*Example from Dash Core 24.1.0*
+
+```bash
+dash-cli getaddrmaninfo
+```
+
+Result:
+
+```json
+{
+  "ipv4": {
+    "new": 1,
+    "tried": 1,
+    "total": 2
+  },
+  "ipv6": {
+    "new": 1,
+    "tried": 0,
+    "total": 1
+  },
+  "onion": {
+    "new": 0,
+    "tried": 0,
+    "total": 0
+  },
+  "i2p": {
+    "new": 0,
+    "tried": 0,
+    "total": 0
+  },
+  "cjdns": {
+    "new": 0,
+    "tried": 0,
+    "total": 0
+  },
+  "all_networks": {
+    "new": 2,
+    "tried": 1,
+    "total": 3
+  }
+}
+```
+
+*See also*
+
+* [AddPeerAddress](../api/remote-procedure-calls-network.md#addpeeraddress): adds the address of a potential peer to the address manager.
+* [GetNodeAddresses](../api/remote-procedure-calls-network.md#getnodeaddresses): returns the known addresses which can potentially be used to find new nodes in the network.
+
 ## GetConnectionCount
 
 The [`getconnectioncount` RPC](../api/remote-procedure-calls-network.md#getconnectioncount) returns the number of connections to other nodes.
@@ -405,7 +472,7 @@ The [`getnetworkinfo` RPC](../api/remote-procedure-calls-network.md#getnetworkin
 | →<br>`localservicesnames`              | array         | Required<br>(exactly 1) | _Added in Dash Core 18.0.0_<br>An array of strings describing the services offered, in human-readable form.                                                                                                                                     |
 | → →<br>SERVICE_NAME                    | string        | Required<br>(exactly 1) | The service name.                                                                                                                                                                                                                                 |
 | →<br>`localrelay`                      | bool          | Required<br>(exactly 1) | *Added in Bitcoin Core 0.13.0*<br><br>Set to `true` if transaction relay is requested from peers                                                                                                                                                         |
-| →<br>`timeoffset`                      | number (int)  | Required<br>(exactly 1) | The offset of the node's clock from the computer's clock (both in UTC) in seconds.  The offset may be up to 4200 seconds (70 minutes)                                                                                                             |
+| →<br>`timeoffset` | number (int) | Required<br>(exactly 1) | **Updated in Dash Core 24.1.0**<br>The median difference in seconds between the clocks of this node's outbound peers and its own clock. It covers up to 50 of the latest outbound connections and is `0` until there have been at least 5. The node only uses it to warn that its clock may be wrong (more than 10 minutes off). It no longer adjusts its own time |
 | →<br>`networkactive`                   | bool          | Required<br>(exactly 1) | Set to `true` if P2P networking is enabled.  Set to `false` if P2P networking is disabled. Enabling/disabling done via [SetNetworkActive](../api/remote-procedure-calls-network.md#setnetworkactive)                                     |
 | →<br>`connections`                     | number (int)  | Required<br>(exactly 1) | The total number of open connections (both outgoing and incoming) between this node and other nodes                                                                                                                                               |
 | →<br>`connections_in`                  | number (int)  | Required<br>(exactly 1) | _Added in Dash Core 18.0.0_<br><br>The number of inbound connections                                                                                                                                                                            |
@@ -421,7 +488,8 @@ The [`getnetworkinfo` RPC](../api/remote-procedure-calls-network.md#getnetworkin
 | → → →<br>`reachable`                   | bool          | Required<br>(exactly 1) | Set to `true` if connections can be made to or from this network.  Otherwise set to `false`                                                                                                                                                       |
 | → → →<br>`proxy`                       | string        | Required<br>(exactly 1) | The hostname and port of any proxy being used for this network.  If a proxy is not in use, an empty string                                                                                                                                        |
 | → → →<br>`proxy_randomize_credentials` | bool          | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>Set to `true` if randomized credentials are set for this proxy. Otherwise set to `false`                                                                                                                    |
-| →<br>`relayfee`                        | number (DASH) | Required<br>(exactly 1) | The minimum relay fee per kilobyte for transactions in order for this node to accept it into its memory pool                                                                                                                                      |
+| →<br>`relayfee` | number (DASH) | Required<br>(exactly 1) | The minimum relay fee per kilobyte for transactions in order for this node to accept it into its memory pool, before the coin age discount. Same as `minrelaytxfee` in the [`getmempoolinfo` RPC](../api/remote-procedure-calls-blockchain.md#getmempoolinfo) |
+| →<br>`agedcoinrelayfee` | number (DASH) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>The lowest relay fee per kilobyte that the coin age discount can reduce `relayfee` to |
 | →<br>`incrementalfee`                  | number (DASH) | Required<br>(exactly 1) | *Added in Dash Core 0.12.3*<br><br>The minimum fee increment for mempool limiting or BIP 125 replacement in DASH/kB                                                                                                                               |
 | →<br>`localaddresses`                  | array         | Required<br>(exactly 1) | An array of objects each describing the local addresses this node believes it listens on                                                                                                                                                          |
 | → →<br>Address                         | object        | Optional<br>(0 or more) | An object describing a particular address this node believes it listens on                                                                                                                                                                        |

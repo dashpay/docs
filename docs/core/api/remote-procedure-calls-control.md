@@ -21,7 +21,7 @@ Debug category | string | Required<br>(1 or more) | The debug category to activa
 | Type | Category |
 | - | - |
 | Special | • `0` or `none` - Disables all categories <br>• `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
-| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
+| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `privatebroadcast`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txpackages`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
 | Dash | `chainlocks`, `coinjoin`, `creditpool`, `ehf`, `gobject`, `instantsend`, `llmq`, `llmq-dkg`, `llmq-sigs`, `mnpayments`, `mnsync`, `spork` |
 
 Note: `libevent` logging is configured on startup and cannot be modified by this RPC during runtime.
@@ -208,9 +208,11 @@ The categories are:
 
 | Type | Category |
 | - | - |
-| Special | • `0` or `none` - Disables all categories <br>• `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
-| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
+| Special | • `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
+| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `privatebroadcast`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txpackages`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
 | Dash | `chainlocks`, `coinjoin`, `creditpool`, `ehf`, `gobject`, `instantsend`, `llmq`, `llmq-dkg`, `llmq-sigs`, `mnpayments`, `mnsync`, `spork` |
+
+Note: `0` and `none` are not valid categories for this RPC. To disable all categories, exclude `all`.
 
 Note: The `lock` category is only available in builds compiled with `DEBUG_LOCKCONTENTION`.
 

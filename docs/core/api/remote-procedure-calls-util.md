@@ -134,7 +134,7 @@ conf_target | number (int) | Required<br>(exactly 1) | Confirmation target in bl
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-estimate_mode | string | Optional<br>Default=<br>`CONSERVATIVE` | The fee estimate mode. Whether to return a more conservative estimate which also satisfies a longer history. A conservative estimate potentially returns a higher feerate and is more likely to be sufficient for the desired target, but is not as responsive to short term drops in the prevailing fee market.  Must be one of:<br>`UNSET` (defaults to `CONSERVATIVE`)<br>`ECONOMICAL`<br>`CONSERVATIVE`
+estimate_mode | string | Optional<br>Default=<br>`ECONOMICAL` | **Updated in Dash Core 24.1.0**<br>The default changed from `CONSERVATIVE` to `ECONOMICAL`<br><br>The fee estimate mode. Whether to return a more conservative estimate which also satisfies a longer history. A conservative estimate potentially returns a higher feerate and is more likely to be sufficient for the desired target, but is not as responsive to short term drops in the prevailing fee market.  Must be one of:<br>`UNSET` (same as `ECONOMICAL`)<br>`ECONOMICAL`<br>`CONSERVATIVE`
 
 *Result---the fee the transaction needs to pay per kilobyte*
 
@@ -246,11 +246,11 @@ Name | Type | Presence | Description
 Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | Status of the indexes, keyed by index name
-→<br>Index name | object | Optional<br>(0 or more) | **Updated in Dash Core 24.0.0**<br>The name of the index: `txindex`, `coinstatsindex`, `basic block filter index`, `addressindex`, `spentindex` or `timestampindex`. Only enabled indexes are returned. `addressindex`, `spentindex` and `timestampindex` are reported since Dash Core 24.0.0
+→<br>Index name | object | Optional<br>(0 or more) | **Updated in Dash Core 24.0.0**<br>The name of the index: `txindex`, `coinstatsindex`, `basic block filter index`, `addressindex`, `spentindex` or `timestampindex`. Only enabled indexes are returned. `addressindex`, `spentindex` and `timestampindex` are reported since Dash Core 24.0.0<br><br>**Updated in Dash Core 24.1.0**<br>`govcollateralindex` was added. It covers the collateral transactions of governance objects. It does not need to be enabled. It is missing only on a pruned node that no longer has the blocks needed to build it
 → →<br>`synced` | bool | Required<br>(exactly 1) | Whether the index is synced or not
 → →<br>`best_block_height` | number (int) | Required<br>(exactly 1) | The block height to which the index is synced
 
-*Example from Dash Core 20.0.0*
+*Example from Dash Core 24.1.0*
 
 Get index information:
 
@@ -264,7 +264,19 @@ Result:
 {
   "txindex": {
     "synced": true,
-    "best_block_height": 917241
+    "best_block_height": 620
+  },
+  "govcollateralindex": {
+    "synced": true,
+    "best_block_height": 620
+  },
+  "basic block filter index": {
+    "synced": true,
+    "best_block_height": 620
+  },
+  "addressindex": {
+    "synced": true,
+    "best_block_height": 620
   }
 }
 ```
