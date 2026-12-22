@@ -104,6 +104,8 @@ The specific quorum type used for a feature can vary based on the network. The f
 
 The quorum formation process operates regardless of quorum usage. So the [DKG process](#llmq-creation-dkg) will be attempted for *all quorum types enabled on a network* regardless of whether or not that quorum type is going to be used.
 
+Quorums that use rotation ([DIP-24](https://github.com/dashpay/dips/blob/master/dip-0024.md)) add a new quarter of their members in each cycle. As of Dash Core 24.1.0, if too few eligible masternodes are available to fill a quarter, the quarter keeps only the members that were selected and stays short or empty. Clients that rebuild these quorums need to support the related [skip list mode](../reference/p2p-network-data-messages.md#skip-list-modes). This only happens when very few masternodes are eligible, such as on small devnets. Devnets and regtest chains that had such a cycle before upgrading must be restarted from genesis.
+
 The following table showing which quorums are enabled for each network type is derived from information taken from Dash Core's [chainparams.cpp](https://github.com/dashpay/dash/blob/master/src/chainparams.cpp) file:
 
 | Quorum type | Mainnet | Testnet | Devnet | RegTest |

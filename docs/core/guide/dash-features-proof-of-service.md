@@ -22,6 +22,8 @@ Quorum members also vote a member as having a bad connection if its masternode c
 
 A quorum member is also voted as having a bad connection if it is an [EvoNode](../resources/glossary.md#evolution-masternode-evonode) that Dash Platform has PoSe banned (see the [`platformban` message](../reference/p2p-network-masternode-messages.md#platformban)), or if outbound connection attempts to it have failed too many times (more than 5).
 
+As of Dash Core 24.1.0, quorum members also vote a member as having a bad connection if it repeatedly does not sign final commitments. This applies to a masternode that was a valid member in at least 6 mined commitments for quorums from the last 4032 blocks (about a week) but signed no more than a quarter of them. Commitments in which it was voted bad do not count, so it keeps being voted bad in new quorums until it is PoSe banned. To clear this history, fix the cause and then send a [ProUpServTx](../reference/transactions-special-transactions.md#proupservtx) to revive the masternode. These votes are not cast if they would leave too few members to form the quorum, and they also depend on Spork 23 being enabled.
+
 ## Proof of Service Score Weighting
 
 The current PoSe scoring system is based only on participation in the [LLMQ](../resources/glossary.md#long-living-masternode-quorum) DKG process. This scoring system will expand over time to incorporate additional service requirements in support of the future Dash functionality.
