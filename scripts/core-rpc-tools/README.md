@@ -35,12 +35,13 @@ The old version is the newest one committed in this folder. It is the last versi
 ### 2. List the changes
 
 ```bash
-scripts/core-rpc-tools/rpc-docs.py changes local/dash-cli-help-<version>.jsonl > local/rpc-<version>.md
+git -C <Dash Core checkout> show v<version>:doc/release-notes.md > local/release-notes-<version>.md
+scripts/core-rpc-tools/rpc-docs.py changes local/dash-cli-help-<version>.jsonl --notes local/release-notes-<version>.md > local/rpc-<version>.md
 ```
 
 The file starts with a table that has one row for each new, changed and removed RPC, followed by the exact changes. Fill in its last three columns as you work.
 
-Also read the release notes at the tag (`doc/release-notes*.md`) for RPC behavior changes that the help doesn't show.
+The second table, at the end, has every release note that names an RPC or says "RPC". For each one, write "in the help", "question" or "not a change to an RPC". Every "question" goes on the question list with a proposed sentence.
 
 ### 3. Update the pages
 
@@ -59,7 +60,7 @@ Write the release as `24.1.0`, also when you work from a release candidate.
 * **"New in"** is the first release whose `help` lists the RPC, even if it existed as a hidden RPC before. A hidden RPC that already has a section is a changed one.
 * **"Updated in"** is only for a notable change to an RPC's arguments, output or functionality. Changed wording, examples or formatting get no marker. Where the table says `check`, compare the old and new text, and the source of both versions if that doesn't settle it: add the marker only if the RPC changed, not if the help was corrected. A row that only says `signature` needs no edit: the pages don't show the help's first line.
 * **Subcommands** such as `protx info` share one quick reference line with their family. A new or removed subcommand, or one that gets a marker, marks that line as updated. A removed one also gets a line under "Removed RPCs".
-* **Existing examples** stay as they are unless the change made them wrong. Then make a new one with the release and update the version in its heading. `AGENTS.md` says how to make example output. If that can't be done, leave the old one and put `% TODO: Refresh this example for Dash Core X.Y.Z. <what changed>` above it.
+* **Existing examples** stay as they are unless the change made them wrong. Then make a new one with the release and update the version in its heading. `AGENTS.md` says how to make example output. All new example output comes from one script, `scripts/core-regtest-examples/capture-rpc-examples.sh`: add to it, and create it only if it doesn't exist yet. If an example can't be made, leave the old one and put `% TODO: Refresh this example for Dash Core X.Y.Z. <what changed>` above it.
 * **The overview page,** `remote-procedure-calls.md`, describes the RPC interface, which has no help text. Correct what the release made wrong. Put new topics on the question list.
 
 ### 4. Check
@@ -70,7 +71,7 @@ scripts/core-rpc-tools/rpc-docs.py check local/dash-cli-help-<version>.jsonl --b
 
 It prints four lists:
 
-* **Must fix:** RPCs, parameters, fields and markers that are missing, and removed ones that are still there. Get this to zero, or explain each line in the report.
+* **Must fix:** RPCs, parameters, fields and markers that are missing, new words in the help that the RPC's section doesn't have, and removed items that are still there. Get this to zero, or explain each line in the report.
 * **Changed help text that is not on the page word for word,** and **new page text that is not in the help word for word:** go through every line. Use the help's wording unless only grammar, Markdown or a link differs. Delete text that has no source in the help, except table labels, captions of examples and approved notes.
 * **Sections that were edited although their help did not change:** undo the edit, unless the user approved it. "See also" links to an added or removed RPC aren't listed.
 
@@ -82,7 +83,7 @@ The checks in `AGENTS.md` for every change apply too.
 
 A fresh agent reviews the diff with this file, the table and the output of `check`. It answers only these questions:
 
-1. Is every row of the table done, on the page and in the quick reference, and is nothing else changed?
+1. Is every row of both tables done, on the page and in the quick reference, and is nothing else changed?
 2. Do names, types, presence, defaults, nesting and descriptions match the help?
 3. Does every line in the two wording lists only differ in grammar, Markdown or links?
 4. Are the markers right, and does the source contradict any new or changed help text?

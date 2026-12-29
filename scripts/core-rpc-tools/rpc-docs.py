@@ -2,7 +2,8 @@
 """Dump the RPC help, list what changed, and check the RPC pages against it.
 
   rpc-docs.py dump BIN_DIR              Save the help of a Dash Core build
-  rpc-docs.py changes NEW [--old OLD]   Print the tracking table for an update
+  rpc-docs.py changes NEW [--old OLD] [--notes FILE...]
+                                        Print the tracking tables for an update
   rpc-docs.py check NEW --base REF [--old OLD] [--older]
 
 NEW and OLD are files made by `dump`. OLD defaults to the newest committed one
@@ -35,6 +36,11 @@ def normalize(text):
 
 def squeeze(text):
     return " ".join(text.split())
+
+
+def long_words(text):
+    """Words of four or more characters. A hyphenated word is one word."""
+    return {word for word in re.findall(r"[a-z0-9]+(?:[-_][a-z0-9]+)*", text.lower()) if len(word) > 3}
 
 
 def sentences(text):
@@ -328,6 +334,21 @@ def print_changes(args):
             for label in ("was", "text"):
                 if change[label]:
                     print(f"  * {'old' if label == 'was' else 'new'}: {change[label]}")
+    if args.notes:
+        print_notes(args.notes, {**old, **new})
+
+
+def print_notes(files, rpcs):
+    """List the release notes that name an RPC or say "RPC"."""
+    names = set(rpcs) | {rpc.split()[0] for rpc in rpcs}
+    print("\n# Release notes that concern RPCs\n\n| Note | Result |\n|---|---|")
+    for file in files:
+        for note in re.split(r"\n\s*\n|\n(?=\s*[-*] )", Path(file).read_text()):
+            note = squeeze(note)
+            if note.startswith("#") or re.fullmatch(r"[-*] \[[^]]*\]\(#[^)]*\)", note):
+                continue  # a heading or a line of the table of contents
+            if re.search(r"\bRPCs?\b", note) or names & set(re.findall(r"`([^`]+)`", note)):
+                print("|", re.sub(r"^[-*] ", "", note).replace("|", "\\|"), "| |")
 
 
 def version_key(path):
@@ -337,13 +358,16 @@ def version_key(path):
 def rpc_sections(ref, names):
     """Return {rpc: [(line number, line)]} for the RPCs that have a section of their own.
 
+    A subsection that isn't an RPC, such as "Debug logging categories", belongs to the RPC above it.
     A subcommand without one, such as `coinjoin start`, gets its family's section if that names it.
     """
     found = {}
     for path, text in pages(ref).items():
         if path != QUICK_REFERENCE:
+            lines, rpc = set(text.splitlines()), None
             for heading, body in split_sections(text):
-                if rpc := names.get(normalize(heading)):
+                rpc = names.get(normalize(heading)) or (rpc if f"### {heading}" in lines else None)
+                if rpc:
                     found.setdefault(rpc, []).extend(body)
     for rpc in names.values():
         family, _, subcommand = rpc.partition(" ")
@@ -399,6 +423,13 @@ def check(args):
         if rpc not in found:
             continue
         body = found[rpc]
+        if delta is not None:
+            changed_text = " ".join(c["text"] for c in delta if c["kind"] not in ("signature", "result layout"))
+            known = old[rpc]["help_raw"] + " " + " ".join(line for _, line in body)
+            absent = long_words(changed_text) - long_words(known) - long_words(re.sub("[-_]", " ", known))
+            absent -= {"boolean", "numeric"}  # the pages have their own names for the types
+            if absent:
+                missing.append(f"{rpc}: new words in the help that are not on the page: {', '.join(sorted(absent))}")
         marked = marked_rows(body)
         tables, text = list(rows(body)), normalize(plain("\n".join(line for _, line in body)))
         outside_code = re.sub(r"^\s*```.*?^\s*```", "", "\n".join(line for _, line in body), flags=re.M | re.S)
@@ -496,6 +527,8 @@ def main():
         sub.add_argument("new")
         sub.add_argument("--old")
         sub.set_defaults(run=run)
+        if name == "changes":
+            sub.add_argument("--notes", nargs="+", help="release notes to list the RPC changes of")
     sub.add_argument("--base", required=True, help="revision the update branch started from")
     sub.add_argument("--older", action="store_true", help="also list gaps that this update didn't cause")
     args = parser.parse_args()
