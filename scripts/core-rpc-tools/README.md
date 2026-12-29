@@ -18,15 +18,17 @@ For a fix that isn't part of a release update, these rules and steps 4 and 5 app
 
 ### 1. Get the help
 
-Download the release from <https://github.com/dashpay/dash/releases>, check its digest, and unpack it into a scratch folder. Use the newest release candidate if the final release isn't out. Then:
+Document the newest release candidate if the final release isn't out. Use a build of that version that is already on the machine: a local build, usually in `~/code/dash/src`, or a release unpacked earlier as `~/dashcore-<version>`. Only if there is none, download the release from <https://github.com/dashpay/dash/releases>, check its digest, and unpack it in your home folder as `~/dashcore-<version>`, so that the next task finds it. Don't put copies in scratch folders.
 
 ```bash
-scripts/core-rpc-tools/rpc-docs.py dump <unpacked folder>
+scripts/core-rpc-tools/rpc-docs.py dump <folder with the build>
 ```
 
-This starts the release's own node on regtest with an empty home folder, so you don't need a synced node. It saves `local/dash-cli-help-<version>.jsonl`, which git ignores. It includes the hidden RPCs that have a section on the pages.
+The command prints the version of the build. It starts that build's own node on regtest with an empty home folder, so you don't need a synced node. It saves `local/dash-cli-help-<version>.jsonl`, which git ignores. It includes the hidden RPCs that have a section on the pages.
 
-If you run a Dash Core binary yourself, for example to make an example, set `HOME` to an empty scratch folder. Otherwise it can write to the real `~/.dashcore`.
+Use the same build for examples. When you run a Dash Core binary yourself, even for `-version`, set `HOME` to an empty temporary folder and delete that folder afterwards. Otherwise the binary can write to the real `~/.dashcore`.
+
+Read the source from an existing checkout too, usually `~/code/dash`, with `git show <tag>:<file>` or `git grep <text> <tag>`. That needs no clone and leaves its working tree alone.
 
 The old version is the newest one committed in this folder. It is the last version that the pages were completely updated to, so don't compare with a later point release instead: changes made in between would be missed.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dump the RPC help, list what changed, and check the RPC pages against it.
 
-  rpc-docs.py dump BIN_DIR              Save the help of a Dash Core release
+  rpc-docs.py dump BIN_DIR              Save the help of a Dash Core build
   rpc-docs.py changes NEW [--old OLD]   Print the tracking table for an update
   rpc-docs.py check NEW --base REF [--old OLD] [--older]
 
@@ -249,7 +249,7 @@ def prose(body):
 # --- Commands ---------------------------------------------------------------
 
 def dump(args):
-    """Run the release's own node on regtest in an empty home, and save its help."""
+    """Run the build's own node on regtest in an empty home, and save its help."""
     found = {name: next(Path(args.bin_dir).resolve().rglob(name), None) for name in ("dashd", "dash-cli")}
     if None in found.values():
         sys.exit(f"dashd and dash-cli not found under {args.bin_dir}")
@@ -482,7 +482,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(required=True)
     sub = commands.add_parser("dump")
-    sub.add_argument("bin_dir", help="folder with dashd and dash-cli of one release")
+    sub.add_argument("bin_dir", help="folder with dashd and dash-cli: a local build or an unpacked release")
     sub.add_argument("-o", "--output", help="default: local/dash-cli-help-VERSION.jsonl, which git ignores")
     sub.set_defaults(run=dump)
     for name, run in (("changes", print_changes), ("check", check)):
