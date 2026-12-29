@@ -37,23 +37,13 @@ Result:
 
 ## DumpTxOutset
 
-The [`dumptxoutset` RPC](../api/remote-procedure-calls-blockchain.md#dumptxoutset) writes the UTXO set at the current chain tip to a snapshot file, together with the masternode, quorum and credit pool data that Dash Core needs at that block. Another node can load the file with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), but only if its Dash Core release accepts a snapshot at that height.
-
-:::{versionchanged} 24.1.0
-The snapshot file has a new format, and the result includes the `evo` object. `loadtxoutset` can't load files written by earlier versions. Create them again with this version.
-:::
-
-The RPC writes to `<path>.incomplete` first and renames the file when it is complete. It returns an error if:
-
-* A file already exists at the path
-* The node is running on a loaded snapshot that has not been validated yet (see [`getchainstates`](../api/remote-procedure-calls-blockchain.md#getchainstates))
-* The node can't collect the Dash-specific data for the snapshot
+The [`dumptxoutset` RPC](../api/remote-procedure-calls-blockchain.md#dumptxoutset) writes the serialized UTXO set to a file. The file can be used with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset) afterwards if the snapshot height is supported in the chainparams.
 
 *Parameter #1---path to output file*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-path | string | Required<br>(exactly 1) | Path to the output file. If relative, will be prefixed by datadir. On networks other than mainnet, this is the network's subdirectory (for example, `testnet3`)
+path | string | Required<br>(exactly 1) | Path to the output file. If relative, will be prefixed by datadir.
 
 *Result---information about the snapshot*
 
@@ -64,7 +54,7 @@ Name | Type | Presence | Description
 →<br>`base_hash` | string (hex) | Required<br>(exactly 1) | the hash of the base of the snapshot
 →<br>`base_height` | number (int) | Required<br>(exactly 1) | the height of the base of the snapshot
 →<br>`path` | string | Required<br>(exactly 1) | the absolute path that the snapshot was written to
-→<br>`txoutset_hash` | string (hex) | Required<br>(exactly 1) | the hash of the UTXO set contents. Same as `hash_serialized_3` in the [`gettxoutsetinfo` RPC](../api/remote-procedure-calls-blockchain.md#gettxoutsetinfo) at that block
+→<br>`txoutset_hash` | string (hex) | Required<br>(exactly 1) | the hash of the UTXO set contents
 →<br>`nchaintx` | number (int) | Required<br>(exactly 1) | the number of transactions in the chain up to and including the base block
 →<br>`evo` | object | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>The Dash-specific section of the snapshot, written after the coins
 → →<br>`hash` | string (hex) | Required<br>(exactly 1) | The SHA256 hash of the section
@@ -1989,9 +1979,9 @@ Name | Type | Presence | Description
 →<br>`usage` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>Total memory usage for the mempool in bytes
 →<br>`total_fee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 20.1.0**<br><br>Total fees for the mempool in DASH, ignoring fees modified through prioritizetransaction
 →<br>`maxmempool` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.12.0*<br><br>Maximum memory usage for the mempool in bytes
-→<br>`mempoolminfee` | number | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Minimum fee rate in DASH/kB for tx to be accepted, before the coin age discount (see `agedcoinrelayfee`). Is the maximum of minrelaytxfee and minimum mempool fee. The discount doesn't lower the minimum mempool fee
-→<br>`minrelaytxfee` | number (real) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current minimum relay fee for transactions, before the coin age discount (see `agedcoinrelayfee`)<br><br>**Updated in Dash Core 24.1.0**<br>The default is 1 duff per byte until masternodes signal the `relay_fee` deployment on chain, and 100 duffs per byte from the block that has the signal. A value set with `-minrelaytxfee` is not changed by the signal
-→<br>`agedcoinrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Lowest relay fee that the coin age discount can reduce `minrelaytxfee` to. The older and larger the coins a transaction spends, the larger its discount. Set with `-agedcoinrelayfee` (default: 1 duff per byte)
+→<br>`mempoolminfee` | number | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Minimum fee rate in DASH/kB for tx to be accepted, before the coin age discount. Is the maximum of minrelaytxfee and minimum mempool fee
+→<br>`minrelaytxfee` | number (real) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current minimum relay fee for transactions, before the coin age discount
+→<br>`agedcoinrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Lowest relay fee that the coin age discount can reduce `minrelaytxfee` to
 →<br>`incrementalrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Minimum fee rate increment for mempool limiting in DASH/kB
 →<br>`instantsendminfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.0.5**<br>Minimum fee rate in DASH/kB for a masternode with this mempool to sign an InstantSend lock for an unconfirmed transaction. It rises as locked transactions take up more of the mempool. While they take up more than half of the mempool, or 250 MB if that is less, no lock is signed until they are mined
 →<br>`instantsendlocks` | number (int) | Required<br>(exactly 1) | *Added in Dash Core 0.15.0*<br><br>Number of InstantSend locked transactions not yet in a block
@@ -2650,19 +2640,17 @@ Result:
 :::{versionadded} 24.1.0
 :::
 
-The [`importmempool` RPC](../api/remote-procedure-calls-blockchain.md#importmempool) loads a `mempool.dat` file and tries to add its transactions to the mempool, without a restart. For example, it can load a file that the [`savemempool` RPC](../api/remote-procedure-calls-blockchain.md#savemempool) wrote on another node.
+The [`importmempool` RPC](../api/remote-procedure-calls-blockchain.md#importmempool) imports a `mempool.dat` file and attempts to add its contents to the mempool.
 
 :::{warning}
 Importing untrusted files is dangerous, especially if you also use their metadata by changing the options below.
 :::
 
-The RPC returns an error if the node has not finished syncing the block chain, or if it can't import the file. In the second case, check `debug.log` for the reason. Transactions that the mempool doesn't accept are skipped without an error.
-
 *Parameter #1---the file to import*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-`filepath` | string | Required<br>(exactly 1) | The mempool file. Use an absolute path. A relative path is not prefixed by datadir
+`filepath` | string | Required<br>(exactly 1) | The mempool file
 
 *Parameter #2---options*
 
@@ -2670,7 +2658,7 @@ Name | Type | Presence | Description
 --- | --- | --- | ---
 `options` | object | Optional<br>(0 or 1) | Additional options
 →<br>`use_current_time` | bool | Optional<br>(0 or 1) | Whether to use the current system time as the entry time of the transactions, instead of the time in the file. Default: `true`
-→<br>`apply_fee_delta_priority` | bool | Optional<br>(0 or 1) | Whether to apply the fee deltas in the file, which were set with the [`prioritisetransaction` RPC](../api/remote-procedure-calls-mining.md#prioritisetransaction). They are added to any existing fee deltas, so a transaction that is already prioritised can be prioritised twice. To avoid this, use the [`getprioritisedtransactions` RPC](../api/remote-procedure-calls-mining.md#getprioritisedtransactions) on the other node and `prioritisetransaction` on this one instead. Default: `false`
+→<br>`apply_fee_delta_priority` | bool | Optional<br>(0 or 1) | Whether to apply the fee deltas in the file, which were set with the [`prioritisetransaction` RPC](../api/remote-procedure-calls-mining.md#prioritisetransaction). They are added to any existing fee deltas. Default: `false`
 →<br>`apply_unbroadcast_set` | bool | Optional<br>(0 or 1) | Whether to apply the file's list of transactions that haven't passed initial broadcast yet. Default: `false`
 
 *Result---an empty JSON object*
@@ -2703,37 +2691,15 @@ Result:
 :::{versionadded} 24.1.0
 :::
 
-The [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset) loads a UTXO set snapshot that the [`dumptxoutset` RPC](../api/remote-procedure-calls-blockchain.md#dumptxoutset) wrote. The node then syncs from the snapshot's base block to the network tip, so it is usable much sooner than after a full sync. Meanwhile, it downloads and validates the chain up to the base block in the background. Use the [`getchainstates` RPC](../api/remote-procedure-calls-blockchain.md#getchainstates) to check the progress. See the [assumeutxo design document](https://github.com/dashpay/dash/blob/develop/doc/design/assumeutxo.md) for details.
+The [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset) loads a serialized UTXO set from a file. Once the snapshot is loaded, its contents are used to create a second chainstate, which then syncs to the network's tip. Meanwhile, the original chainstate completes the initial block download in the background, eventually validating up to the block that the snapshot is based on.
 
-Each Dash Core release only accepts the snapshots that are built into it, and checks the contents of the file against built-in hashes. If you load a different snapshot, the error message lists the heights that your release accepts.
-
-Before loading a snapshot, wait until the node's headers have reached the base block (`headers` in the [`getblockchaininfo` RPC](../api/remote-procedure-calls-blockchain.md#getblockchaininfo)). You can delete the snapshot file after this RPC returns.
-
-*Restrictions*
-
-The node refuses to load a snapshot if:
-
-* Pruning is enabled
-* The node is a masternode, or watches quorums (`-watchquorums`)
-* The snapshot is not one that this release accepts, was made for another network, or has the format used before Dash Core 24.1.0
-* The header of the base block is not in the node's best headers chain
-* The mempool is not empty
-* The active chain already has at least as much work as the snapshot
-* The base block conflicts with a ChainLock
-* The node already uses a snapshot chainstate
-* The node rejected a snapshot earlier, and its `chainstate_snapshot_INVALID` directory is still in the data directory
-
-While the node uses a snapshot chainstate:
-
-* It doesn't start with `-prune`, `-masternodeblsprivkey` or `-watchquorums`. This applies until background validation completes and the node is restarted.
-* It doesn't offer historical blocks to its peers until it is fully synced.
-* RPCs that need earlier data return an error until background validation completes. These include `dumptxoutset`, the [address index RPCs](../api/remote-procedure-calls-address-index.md) (except `getaddressmempool`), [`getspentinfo`](../api/remote-procedure-calls-blockchain.md#getspentinfo) and [`getblockhashes`](../api/remote-procedure-calls-blockchain.md#getblockhashes), as well as [`getcreditpoolinfo`](../api/remote-procedure-calls-blockchain.md#getcreditpoolinfo) and [`getassetunlockstatuses`](../api/remote-procedure-calls-raw-transactions.md#getassetunlockstatuses) at or below the base block. Several [Evo RPCs](../api/remote-procedure-calls-evo.md) and wallet rescans are also affected.
+The result is a usable node that is current with the network tip in a matter of minutes rather than hours. UTXO snapshots are typically obtained from third-party sources, which is reasonable since their contents are always checked by hash. See the [assumeutxo design document](https://github.com/dashpay/dash/blob/develop/doc/design/assumeutxo.md) for more information.
 
 *Parameter #1---path to the snapshot file*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-`path` | string | Required<br>(exactly 1) | Path to the snapshot file. If relative, will be prefixed by datadir. On networks other than mainnet, this is the network's subdirectory (for example, `testnet3`)
+`path` | string | Required<br>(exactly 1) | Path to the snapshot file. If relative, will be prefixed by datadir.
 
 *Result---information about the loaded snapshot*
 

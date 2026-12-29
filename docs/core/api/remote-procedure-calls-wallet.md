@@ -820,22 +820,9 @@ _See also_
 Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**). Wallet must be unlocked.
 :::
 
-The [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) issues the next masternode operator key of the wallet. Unlike the random key returned by the [`bls generate` RPC](../api/remote-procedure-calls-evo.md#bls-generate), the key is derived from the wallet's recovery phrase (mnemonic) at `m/9'/coin'/3'/3'/index`. The DashPay mobile wallets derive the same keys from the same phrase, so the recovery phrase (and mnemonic passphrase, if one was set) is the only backup needed.
+The [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) issues the next masternode operator key of the wallet. Unlike [`bls generate`](../api/remote-procedure-calls-evo.md#bls-generate), the key is not random. It is derived from the wallet mnemonic, and the wallet records that it was issued.
 
-The wallet must be a descriptor wallet with private keys and a mnemonic. A wallet unlocked only for mixing cannot issue keys.
-
-Each call issues a new key, starting from index `0`. Indexes are skipped if their key, or the key of a higher index within the next 1000, is in the masternode list at the chain tip. Keys that were assigned to a masternode and later replaced are only skipped if the wallet has seen the transaction that assigned them, either in a new block or during a rescan.
-
-:::{attention}
-After restoring a wallet from a recovery phrase that was used before, complete a rescan before the first `getnewoperatorkey` call. Otherwise, a key that was already used and replaced may be issued again.
-
-* The [`upgradetohd` RPC](../api/remote-procedure-calls-wallet.md#upgradetohd) rescans by default. Otherwise, use [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain).
-* If the rescan fails or is aborted, run it again first.
-* While a wallet is locked, it only recognizes the next 1000 operator keys. If the recovery phrase has more operator keys than that and the wallet was scanned while locked, unlock it and rescan again.
-* A pruned node cannot rescan the blocks it has discarded. Issue the key on a node with full blocks, or change the operator key after registering the masternode.
-:::
-
-No key is issued while the wallet is rescanning. The call fails with error `-4` until the rescan finishes or is aborted.
+Keys follow `m/9'/coin'/3'/3'/index` with the BLS HD scheme of the DashPay mobile wallets, so restoring the mnemonic anywhere reproduces the same keys in the same order. Indexes whose key is in the masternode list at the chain tip are skipped. A key that was assigned and rotated away is skipped only if a rescan has seen it, so run [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain) first in a wallet restored from a mnemonic that was used before.
 
 _Parameters: none_
 
@@ -848,7 +835,7 @@ _Result---the operator key_
 | →<br>`secret`       | string (hex) | Required<br>(exactly 1) | The BLS secret key |
 | →<br>`public`       | string (hex) | Required<br>(exactly 1) | The BLS public key |
 | →<br>`scheme`       | string       | Required<br>(exactly 1) | The BLS scheme of the public key. Always `basic`. Use the [`bls fromsecret` RPC](../api/remote-procedure-calls-evo.md#bls-fromsecret) to get the public key in the legacy scheme |
-| →<br>`warnings`     | array        | Optional<br>(0 or 1)    | Why the key may have been used before. Only returned if the node has pruned blocks |
+| →<br>`warnings`     | array        | Optional<br>(0 or 1)    | Why the key may have been used before |
 | → →<br>Warning      | string       | Required<br>(1 or more) | A warning message |
 
 _Example from Dash Core 24.1.0_
@@ -884,7 +871,7 @@ _See also_
 Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**). Wallet must be unlocked.
 :::
 
-The [`getoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getoperatorkey) returns a masternode operator key that the wallet has already issued with the [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) or skipped because it was in use. It has the same wallet requirements as `getnewoperatorkey`.
+The [`getoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getoperatorkey) returns a masternode operator key that the wallet has already issued with the [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) or skipped because it was in use.
 
 _Parameter #1---the key index_
 
@@ -1423,7 +1410,7 @@ _See also_
 :::{note}
 Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**). Wallet must be unlocked.
 
-Note: Importing descriptors can take a significant amount of time if a rescan is triggered, particularly if a timestamp far back in the past is used. During this time, other RPC calls may report that the imported keys, addresses, or scripts exist but related transactions are still missing. As of Dash Core 24.0.0, the rescan is significantly faster if block filters are available (using startup option `-blockfilterindex=1`). As of Dash Core 24.1.0, this does not apply to a wallet that follows its masternode operator keys (see [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain)).
+Note: Importing descriptors can take a significant amount of time if a rescan is triggered, particularly if a timestamp far back in the past is used. During this time, other RPC calls may report that the imported keys, addresses, or scripts exist but related transactions are still missing. As of Dash Core 24.0.0, the rescan is significantly faster if block filters are available (using startup option `-blockfilterindex=1`).
 :::
 
 _Added in Dash Core 21.0.0_
@@ -3055,8 +3042,6 @@ As of Dash Core 24.0.0, an encrypted wallet must first be unlocked with the [`wa
 
 As of Dash Core 24.0.0, the rescan is significantly faster when used on a descriptor wallet and block filters are available (using startup option `-blockfilterindex=1`).
 
-As of Dash Core 24.1.0, a wallet that follows its masternode operator keys always rescans full blocks instead of using block filters. A wallet starts following these keys when a recovery phrase is restored into it or when [`getnewoperatorkey`](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) is first called.
-
 _Parameter #1---the start block height_
 
 | Name         | Type    | Presence             | Description                                    |
@@ -3107,7 +3092,7 @@ Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on mas
 
 The [`restorewallet` RPC](../api/remote-procedure-calls-wallet.md#restorewallet) restores and loads a wallet from a backup file. The backup file is copied into a new wallet named `wallet_name` in the wallet directory, and the wallet is then loaded. The call fails if the backup file does not exist or if a wallet database already exists at the target path. As of Dash Core 24.0.0, an existing wallet directory that does not contain a `wallet.dat` file is accepted.
 
-As of Dash Core 24.0.0, the rescan is significantly faster if a descriptor wallet is restored and block filters are available (using startup option `-blockfilterindex=1`). As of Dash Core 24.1.0, this does not apply to a wallet that follows its masternode operator keys (see [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain)).
+As of Dash Core 24.0.0, the rescan is significantly faster if a descriptor wallet is restored and block filters are available (using startup option `-blockfilterindex=1`).
 
 _Parameter #1---wallet name_
 

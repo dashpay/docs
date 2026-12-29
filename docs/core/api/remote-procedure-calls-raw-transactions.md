@@ -1764,27 +1764,22 @@ _See also:_
 ## SubmitPackage
 
 :::{versionadded} 24.1.0
-Previously, this RPC was hidden and only worked on regtest.
 :::
 
-The [`submitpackage` RPC](../api/remote-procedure-calls-raw-transactions.md#submitpackage) submits a child transaction together with its unconfirmed parents. If all transactions pass the consensus and mempool policy rules, the node adds them to its mempool and broadcasts them.
+The [`submitpackage` RPC](../api/remote-procedure-calls-raw-transactions.md#submitpackage) submits a package of raw transactions to the local node. The package is validated according to consensus and mempool policy rules. If all transactions pass, they are accepted to the mempool. See the [package policy document](https://github.com/dashpay/dash/blob/master/doc/policy/packages.md) for details.
 
 :::{warning}
 This RPC is experimental and its interface may change. A successful result does not mean that the transactions will propagate through the network.
 :::
 
-A package lets a child with a high fee pay for a parent whose own fee rate is below the mempool's dynamic minimum. This doesn't work for a parent below the minimum relay fee, after any [coin age discount](../guide/transactions-transaction-fees-and-change.md#coin-age-discount). The dynamic minimum and the minimum relay fee are the `mempoolminfee` and `minrelaytxfee` fields of the [`getmempoolinfo` RPC](../api/remote-procedure-calls-blockchain.md#getmempoolinfo). See the [package policy document](https://github.com/dashpay/dash/blob/master/doc/policy/packages.md) for all rules.
-
 _Parameter #1---the package_
 
 | Name | Type | Presence | Description |
 | ---- | ---- | -------- | ----------- |
-| `package` | array | Required<br>(exactly 1) | An array of 2 to 25 raw transactions with a total size of up to 101 kB. It must consist of one child, as the last element, and all of its unconfirmed parents. The parents must not depend on each other |
+| `package` | array | Required<br>(exactly 1) | An array of raw transactions. The package must consist only of a child, as the last element, and its parents. None of the parents may depend on each other |
 | →<br>Transaction | string (hex) | Required<br>(2 or more) | A serialized transaction encoded as hex |
 
 _Result---the result for each transaction_
-
-If a transaction is rejected, the RPC returns an error with its TXID and the reason. Parents that were accepted on their own can stay in the node's mempool even then, but this RPC does not broadcast them. The reason `evo-local-unavailable` means that the node could not read data it needs to check the package, and not that the package is invalid.
 
 | Name | Type | Presence | Description |
 | ---- | ---- | -------- | ----------- |
