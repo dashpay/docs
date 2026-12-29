@@ -414,6 +414,8 @@ def check(args):
                 optional = "optional" in item["type"]
                 if change["text"] and same and all(p.startswith("Required" if optional else "Optional") for _, p, _ in same):
                     missing.append(f"{rpc}: `{item['name']}` is {'optional' if optional else 'always there'} in the help")
+            if change["kind"] == "signature":  # the pages don't show it
+                continue
             for sentence in sentences(item["text"] if item and change["text"] else change["text"]):
                 if normalize(sentence) not in text:
                     wording.append(f"{rpc}{': `' + item['name'] + '`' if item else ''}: {sentence}")
