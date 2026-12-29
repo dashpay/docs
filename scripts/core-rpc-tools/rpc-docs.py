@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import signal
 import socket
 import subprocess
 import sys
@@ -50,10 +51,12 @@ def sentences(text):
 
 # --- The RPC help -----------------------------------------------------------
 
-TYPE = r"\((?P<type>(?:json |numeric|string|boolean|bool|array|object|hex|amount|any)[^()]*(?:\([^()]*\)[^()]*)*)\)"
+# The type in parentheses, whatever it is, so that a type the help never used before is not missed.
+TYPE = r"\((?P<type>[^()]+(?:\([^()]*\)[^()]*)*)\)"
 POSITIONAL = re.compile(r"\s*\d+\.\s+\"?(?P<name>[\w.\-]+)\"?\s+" + TYPE + r"\s?(?P<text>.*)$")
 KEYED = re.compile(r"\s*\"(?P<name>[^\"]+)\"\s*:.*?\s" + TYPE + r"\s?(?P<text>.*)$")
-NAMED = re.compile(r"(?P<name>[A-Za-z][\w.\-]*)\s+" + TYPE + r"\s?(?P<text>.*)$")
+# Without a number or quotes, only "required" or "optional" tells an argument from ordinary text.
+NAMED = re.compile(r"(?P<name>[A-Za-z][\w.\-]*)\s+(?=\([^()]*\b(?:required|optional)\b)" + TYPE + r"\s?(?P<text>.*)$")
 # Names the help uses for "any key", which the pages describe in their own way.
 PLACEHOLDERS = re.compile(r"<.*>|str|hex|n|x+|\.\.\.|transactionid|rulename|SPORK_NAME|protx|quorumName")
 
@@ -220,15 +223,21 @@ def rows(body):
             yield number, name, cells[2], " ".join(cells[3:])
 
 
-def marked_rows(body):
-    """Names of the table rows that have an "Added in" marker themselves or on a row they are nested in."""
+def marker(release):
+    """The markers of a release, such as "Added in Dash Core 24.1.0" or "{versionadded} 24.1.0"."""
+    return re.compile(r"(?:(?:new|added|updated|deprecated|removed) in dash core|\{(?:version\w+|deprecated)\}) "
+                      + re.escape(release) + r"(?![\w-]|\.\d)", re.I)
+
+
+def marked_rows(body, release):
+    """Names of the table rows that have a marker of the release, or are nested in a row that has one."""
     names, marked_depth = set(), None
     for number, line in body:
         for _, name, _, description in rows([(number, line)]):
             depth = line.split("`")[0].count("→")
             if marked_depth is not None and depth <= marked_depth:
                 marked_depth = None
-            if marked_depth is None and " in Dash Core" in description:
+            if marked_depth is None and marker(release).search(description):
                 marked_depth = depth
             if marked_depth is not None:
                 names.add(name)
@@ -272,7 +281,9 @@ def dump(args):
 
         def cli(*words):
             run = subprocess.run([found["dash-cli"], *options, *words], env=env, capture_output=True, text=True)
-            return run.stdout.replace("\r", "").strip() if run.returncode == 0 else ""
+            if run.returncode:
+                sys.exit(f"dash-cli {' '.join(words)} failed: {run.stderr.strip()}")
+            return run.stdout.replace("\r", "").strip()
 
         version = re.search(r"v(\d\S*)", cli("-version"))[1]
         subprocess.run([found["dashd"], *options, "-listen=0", "-daemonwait"], env=env, check=True,
@@ -290,14 +301,18 @@ def dump(args):
             # `help` leaves out hidden RPCs, so also ask for each RPC that has a section on the pages.
             known = {normalize(n) for n in names}
             headings = [h for text in pages().values() for h, _ in split_sections(text)]
-            names += [h.lower() for h in headings if normalize(h) not in known]
+            names += [h.lower() for h in headings if normalize(h) not in known and re.fullmatch(r"\w+( \w+)?", h)]
             help_texts = {name: cli("help", *name.split()) for name in names}
         finally:
-            cli("stop")
+            subprocess.run([found["dash-cli"], *options, "stop"], env=env, stdout=subprocess.DEVNULL)
+            pid_file = Path(home, "regtest", "dashd.pid")
             for _ in range(600):  # the node still writes to its folder while it stops
-                if not Path(home, "regtest", "dashd.pid").exists():
+                if not pid_file.exists():
                     break
                 time.sleep(0.1)
+            else:
+                os.kill(int(pid_file.read_text()), signal.SIGKILL)
+                time.sleep(1)
     # Unknown names get an error text that doesn't start with the RPC's name.
     help_texts = {n: h for n, h in help_texts.items() if h.startswith(n)}
     out = Path(args.output or ROOT / "local" / f"dash-cli-help-{version}.jsonl")
@@ -430,7 +445,7 @@ def check(args):
             absent -= {"boolean", "numeric"}  # the pages have their own names for the types
             if absent:
                 missing.append(f"{rpc}: new words in the help that are not on the page: {', '.join(sorted(absent))}")
-        marked = marked_rows(body)
+        marked = marked_rows(body, release)
         tables, text = list(rows(body)), normalize(plain("\n".join(line for _, line in body)))
         outside_code = re.sub(r"^\s*```.*?^\s*```", "", "\n".join(line for _, line in body), flags=re.M | re.S)
         if delta is None:
@@ -455,9 +470,9 @@ def check(args):
                 if normalize(sentence) not in text:
                     wording.append(f"{rpc}{': `' + item['name'] + '`' if item else ''}: {sentence}")
         if any(change["notable"] for change in delta):
-            if not any(release in line for line in outside_code.splitlines() if not re.match(r"[*_]Example|%", line)):
+            if not any(marker(release).search(line) for line in outside_code.splitlines() if not re.match(r"[*_]Example|%", line)):
                 missing.append(f"{rpc}: no {release} marker in its section")
-            if not any(release in line for line in quick_lines(rpc)):
+            if not any(marker(release).search(line) for line in quick_lines(rpc)):
                 missing.append(f"{rpc}: no {release} marker in the quick reference")
     removed_page, removed_lines = normalize(read(REMOVED)), normalize(read(QUICK_REFERENCE).split("[Removed RPCs]")[-1])
     for rpc in sorted(set(old) - set(new)):

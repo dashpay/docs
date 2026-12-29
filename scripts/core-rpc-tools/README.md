@@ -47,7 +47,7 @@ The second table, at the end, has every release note that names an RPC or says "
 
 **Edit only the RPCs in the table from step 2.** Every other RPC stays exactly as it is, even if you see a mistake there. The only exceptions are "See also" links to an added or removed RPC, and text the user has approved.
 
-Write the release as `24.1.0`, also when you work from a release candidate.
+In the markers, X.Y.Z is the release you are documenting, without a candidate's suffix: `24.1.0` for 24.1.0-rc.4.
 
 | Row | Page | Quick reference |
 |---|---|---|
@@ -102,8 +102,8 @@ Finish everything that needs no answer, then ask once, at the end. The report ha
 
 ### 7. Release candidates and the final release
 
-* **Next release candidate:** dump its help and make a new table with `--old local/dash-cli-help-<previous candidate>.jsonl`. It lists only what changed between the two. If the previous dump is gone, make it again from its release. Judge its markers against the last final release: what is new since then keeps "New in" or "Added in", and what only the previous candidate had is deleted without "Removed in". Then run `check` without `--old`, so that it covers the whole update.
-* **Final release:** do the same. When every row is done, commit the final release's help next to the older ones, in the same pull request:
+* **Next release candidate:** dump its help and make a new table with `--old local/dash-cli-help-<previous candidate>.jsonl`. It lists only what changed between the two, so rows that are still open in an earlier table have to be finished too. If the previous dump is gone, make it again from its release. Judge its markers against the last final release: what is new since then keeps "New in" or "Added in", and what only the previous candidate had is deleted without "Removed in". Then run `check` without `--old`, so that it covers the whole update.
+* **Final release:** do the same. When every row of every table is done, commit the final release's help next to the older ones, in the same pull request:
 
   ```bash
   mv local/dash-cli-help-<version>.jsonl scripts/core-rpc-tools/
