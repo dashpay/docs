@@ -167,7 +167,9 @@ After running the complete workflow, you'll have these files:
 | `dash-cli-help-{version}-{timestamp}.jsonl` | Machine-readable help dump | JSONL (one JSON per line) |
 | `rpc-changes-summary-{oldver}-to-{newver}.md` | Change summary report | Markdown |
 
-**Recommended versioning**: Keep all JSONL files in version control to track historical changes:
+**Release candidates**: `scripts/check-rpc-help.py` compares the RPC pages with the newest dump, so make one for each new release candidate. Git ignores these dumps. Keep them in this folder of your main checkout, where all worktrees find them.
+
+**Recommended versioning**: Keep the JSONL files of final releases in version control to track historical changes:
 
 ```bash
 git add dash-cli-help-*.jsonl

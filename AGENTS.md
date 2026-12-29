@@ -45,7 +45,7 @@ pip-compile --upgrade
 * **docs/core/** - Core developer documentation (`.md` files using MyST parser): RPC API reference, protocol guides, P2P network, transaction tutorials, DIPs
 * **index.rst** - Main entry point with three-section layout (User Docs, Core Docs, Platform Docs)
 * **_extra/llms.txt** - Hand-maintained index of top-level pages served at the site root. Update it when top-level pages are added, moved, or renamed.
-* **docs/core/api/ai-prompt.md** - Prompts for checking RPC reference tables against `help <rpc>` output (excluded from the build)
+* **docs/core/api/remote-procedure-calls-*.md** - RPC reference. It repeats the `help <rpc>` output, in the help's own words. Anything beyond that (error cases, limits, internals, advice, notes on changed behavior) needs the user's approval before you write it, even if your task names source code as the authority. `scripts/check-rpc-help.py` enforces this.
 
 The documentation supports both reStructuredText (`.rst`) and Markdown (`.md`) via MyST parser with `colon_fence` extension enabled. `myst_heading_anchors = 5` auto-generates anchors for Markdown headings (levels 1-5), so `#heading-slug` links work without explicit labels.
 
@@ -88,4 +88,4 @@ Translations are managed via Transifex. Scripts in `transifex/` handle push/pull
 * Branches are named after Dash Core versions. PRs target the upstream (`dashpay/docs`) default branch, currently `24.0.0`. Older version branches (e.g., `0.17.0`) are stale; do not use them as a PR base even if a fork's `HEAD` points there.
 * Commit messages use conventional commits with scopes, e.g. `docs(rpc): ...`, `docs(governance): ...`, `chore: ...`.
 * Generate new example output for `docs/core/` on regtest so it can be reproduced later, preferably with a script under `scripts/core-regtest-examples/`. Use testnet only when regtest can't show the behavior (InstantSend/ChainLocks, quorums, live network parameters). Don't label examples as regtest output; the `*Examples from Dash Core X*` heading is enough.
-* Before finishing a change, do a clean rebuild and confirm no new Sphinx warnings. After RPC doc edits, also run `scripts/check-rpc-links.py`.
+* Before finishing a change, do a clean rebuild and confirm no new Sphinx warnings. After RPC doc edits, also run `scripts/check-rpc-links.py` and `scripts/check-rpc-help.py`.
