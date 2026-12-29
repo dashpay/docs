@@ -1492,8 +1492,7 @@ The `status` field reflects the status of the requested block, not the next bloc
 :::
 
 :::{versionchanged} 24.1.0
-* `v24` is now a `buried` deployment, returned with only `type`, `active` and `height`. Software that reads its `bip9` object must be updated.
-* The `relay_fee` deployment was added. Its EHF signal raises the default minimum relay fee (see [`getmempoolinfo`](../api/remote-procedure-calls-blockchain.md#getmempoolinfo)). Later activation of the deployment by miners changes no rule.
+The `relay_fee` deployment was added. Its EHF signal raises the default minimum relay fee (see [`getmempoolinfo`](../api/remote-procedure-calls-blockchain.md#getmempoolinfo)). Later activation of the deployment by miners changes no rule.
 :::
 
 *Parameter #1---block hash*
