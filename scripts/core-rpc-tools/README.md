@@ -1,176 +1,165 @@
-# Dash Core RPC Documentation Tools
+# Updating the RPC docs
 
-This directory contains tools to assist with updating Dash Core RPC documentation when new versions are released.
+This is the workflow for `docs/core/api/remote-procedure-calls*.md` and `remote-procedure-call-quick-reference.md`. Read all of it before you write, review or delegate a change to those pages. Give writers and reviewers the path to this file instead of your own summary of it.
 
-## Overview
+## What goes on the pages
 
-These scripts automate the process of:
+* **The help supplies the content.** The pages give easy access to `help <rpc>`, in its own words. Copy descriptions; change only what Markdown and links need. An RPC's first sentence becomes "The `name` RPC returns ...".
+* **Source code verifies.** Compare new and changed help text with the source at the release's tag, but only to find statements that the code contradicts. Report those as possible Dash Core fixes. Until the user answers, leave an existing item as the page has it, and give a new item the help's text.
+* **Something the help merely leaves out is not a disagreement.** Error cases, limits, internals and advice that the help doesn't mention go neither on the page nor in the report.
+* **The one exception** is a behavior change that the release notes describe and the help doesn't show. Propose one sentence for it on the [question list](#6-report). Don't search the source for more of these.
+* **Nothing beyond the help goes on a page before the user approves the exact sentence.** An unanswered question is not approval. An approved note on changed behavior goes under the RPC's heading in a `:::{versionchanged} X.Y.Z` box.
 
-1. Extracting all RPC command help text from Dash Core
-2. Comparing RPC definitions between versions
-3. Generating human-readable change summaries
+The pages also have older text that goes beyond the help. Leave it alone, and don't copy its style. If a changed RPC makes a part of its own section wrong, correct only that part and name it in the report.
 
-This workflow helps documentation maintainers quickly identify what changed between Dash Core versions and update the RPC reference docs accordingly.
+For a fix that isn't part of a release update, these rules and steps 4 and 5 apply. Check against the committed help.
 
-## Prerequisites
+## Release update
 
-### Required Software
+### 1. Get the help
 
-* **dash-cli**: The Dash Core command-line interface (from your local Dash Core build or installation)
-* **Running Dash node**: A Dash node with RPC access (testnet, mainnet, or regtest)
-* **Python 3**: For running the comparison script
-* **jq**: For JSON processing (used by dump-cli-help.sh)
-* **Bash**: For running the shell script
-
-### Setup
-
-1. Ensure your Dash node is running and synced
-2. Verify dash-cli can connect to your node:
-
-   ```bash
-   dash-cli -testnet getblockchaininfo
-   ```
-
-3. Install jq if not already installed:
-
-   ```bash
-   # Ubuntu/Debian
-   sudo apt-get install jq
-
-   # macOS
-   brew install jq
-   ```
-
-## Complete Workflow
-
-### Step 1: Dump RPC Help for the Old Version
-
-First, dump all RPC help text from the version you're upgrading FROM:
+Download the release from <https://github.com/dashpay/dash/releases>, check its digest, and unpack it into a scratch folder. Use the newest release candidate if the final release isn't out. Then:
 
 ```bash
-cd scripts/core-rpc-tools
-
-# Set path to your dash-cli for version 22.1.3 (example)
-CLI="$HOME/dashcore-22.1.3/bin/dash-cli" NET_ARGS="-testnet" ./dump-cli-help.sh
+scripts/core-rpc-tools/rpc-docs.py dump <unpacked folder>
 ```
 
-This generates two files:
+This starts the release's own node on regtest with an empty home folder, so you don't need a synced node. It saves `local/dash-cli-help-<version>.jsonl`, which git ignores. It includes the hidden RPCs that have a section on the pages.
 
-* `dash-cli-help-22.1.3-<timestamp>.txt` - Human-readable text file
-* `dash-cli-help-22.1.3-<timestamp>.jsonl` - Machine-readable JSONL file
+If you run a Dash Core binary yourself, for example to make an example, set `HOME` to an empty scratch folder. Otherwise it can write to the real `~/.dashcore`.
 
-### Step 2: Dump RPC Help for the New Version
+The old version is the newest one committed in this folder. It is the last version that the pages were completely updated to, so don't compare with a later point release instead: changes made in between would be missed.
 
-Switch to the new Dash Core version and dump its help:
+### 2. List the changes
 
 ```bash
-# Restart your node with the new version
-# Then dump help again
-cd ~/code/dashpay-docs/scripts/core-rpc-tools
-CLI="$HOME/dashcore-23.0.0/bin/dash-cli" NET_ARGS="-testnet" ./dump-cli-help.sh
+scripts/core-rpc-tools/rpc-docs.py changes local/dash-cli-help-<version>.jsonl > local/rpc-<version>.md
 ```
 
-This generates:
+The file starts with a table that has one row for each new, changed and removed RPC, followed by the exact changes. Fill in its last three columns as you work.
 
-* `dash-cli-help-23.0.0-<timestamp>.txt`
-* `dash-cli-help-23.0.0-<timestamp>.jsonl`
+Also read the release notes at the tag (`doc/release-notes*.md`) for RPC behavior changes that the help doesn't show.
 
-### Step 3: Generate Change Summary
+### 3. Update the pages
 
-Compare the two versions and generate a detailed change report:
+**Edit only the RPCs in the table from step 2.** Every other RPC stays exactly as it is, even if you see a mistake there. The only exceptions are "See also" links to an added or removed RPC, and text the user has approved.
+
+Write the release as `24.1.0`, also when you work from a release candidate.
+
+| Row | Page | Quick reference |
+|---|---|---|
+| **New** | Add a section from the [template](#template-for-a-new-rpc) to the page for the RPC's category, in alphabetical order. You may add a "See also" link to it from an existing RPC | Add a line with the RPC's first sentence and `**New in Dash Core X.Y.Z**` |
+| **Changed** | Apply each listed change, wording included. Start the description of a new parameter or field with `**Added in Dash Core X.Y.Z**<br>`, and of one that works differently with `**Updated in Dash Core X.Y.Z**<br>` | If the RPC gets a marker, replace the line's old one with `**Updated in Dash Core X.Y.Z**` |
+| **Removed field** | Keep the row and replace its description with `**Removed in Dash Core X.Y.Z**`. For a renamed one, change the name instead | As for a changed RPC |
+| **Removed RPC** | Move it to `remote-procedure-calls-removed.md`: an `{attention}` box with the version, one sentence on what it did, and the replacement the help or release notes name. Fix "See also" links to the old section. Any other link to it from an RPC outside the table goes on the question list | Move the line to "Removed RPCs", link it to the new place, and end it with `**was removed in Dash Core X.Y.Z**` |
+| **Deprecated** | Keep the section or row where it is and add `**Deprecated in Dash Core X.Y.Z**` with the help's deprecation text. Nothing moves to the page of deprecated wallet RPCs, which stays empty | As for a changed RPC |
+
+* **"New in"** is the first release whose `help` lists the RPC, even if it existed as a hidden RPC before. A hidden RPC that already has a section is a changed one.
+* **"Updated in"** is only for a notable change to an RPC's arguments, output or functionality. Changed wording, examples or formatting get no marker. Where the table says `check`, compare the old and new text, and the source of both versions if that doesn't settle it: add the marker only if the RPC changed, not if the help was corrected. A row that only says `signature` needs no edit: the pages don't show the help's first line.
+* **Subcommands** such as `protx info` share one quick reference line with their family. A new or removed subcommand, or one that gets a marker, marks that line as updated. A removed one also gets a line under "Removed RPCs".
+* **Existing examples** stay as they are unless the change made them wrong. Then make a new one with the release and update the version in its heading. `AGENTS.md` says how to make example output. If that can't be done, leave the old one and put `% TODO: Refresh this example for Dash Core X.Y.Z. <what changed>` above it.
+* **The overview page,** `remote-procedure-calls.md`, describes the RPC interface, which has no help text. Correct what the release made wrong. Put new topics on the question list.
+
+### 4. Check
 
 ```bash
-# Pass the two JSONL files as command-line arguments
-python3 generate-rpc-change-summary.py \
-  dash-cli-help-22.1.3-<timestamp>.jsonl \
-  dash-cli-help-23.0.0-<timestamp>.jsonl
+scripts/core-rpc-tools/rpc-docs.py check local/dash-cli-help-<version>.jsonl --base <commit your branch started from>
 ```
 
-This generates:
+It prints four lists:
 
-* `rpc-changes-summary-22.1.3-to-23.0.0.md` - Comprehensive change summary
+* **Must fix:** RPCs, parameters, fields and markers that are missing, and removed ones that are still there. Get this to zero, or explain each line in the report.
+* **Changed help text that is not on the page word for word,** and **new page text that is not in the help word for word:** go through every line. Use the help's wording unless only grammar, Markdown or a link differs. Delete text that has no source in the help, except table labels, captions of examples and approved notes.
+* **Sections that were edited although their help did not change:** undo the edit, unless the user approved it. "See also" links to an added or removed RPC aren't listed.
 
-## Script Details
+The script can't judge types, nesting, or whether two wordings mean the same, and it can miss one of two rows with the same name. The reviewer checks those. It also counts gaps that the pages already had. Don't fix those as part of an update.
 
-### dump-cli-help.sh
+The checks in `AGENTS.md` for every change apply too.
 
-**Purpose**: Extracts help text for all RPC commands and subcommands from dash-cli.
+### 5. Review
 
-**Usage**:
+A fresh agent reviews the diff with this file, the table and the output of `check`. It answers only these questions:
+
+1. Is every row of the table done, on the page and in the quick reference, and is nothing else changed?
+2. Do names, types, presence, defaults, nesting and descriptions match the help?
+3. Does every line in the two wording lists only differ in grammar, Markdown or links?
+4. Are the markers right, and does the source contradict any new or changed help text?
+
+The reviewer doesn't suggest more text or report what the help leaves out. "The page could also mention ..." is not a finding.
+
+### 6. Report
+
+Finish everything that needs no answer, then ask once, at the end. The report has:
+
+* the number of rows done and not done, and what `check` still lists under "Must fix"
+* **one question list,** each item with a recommended answer:
+  * possible Dash Core fixes: the help's text, the code that contradicts it, and what the page says now
+  * behavior changes from the release notes that the help doesn't show: the RPC, and the one sentence to add
+  * anything else that was unclear, with the default you used
+
+### 7. Release candidates and the final release
+
+* **Next release candidate:** dump its help and make a new table with `--old local/dash-cli-help-<previous candidate>.jsonl`. It lists only what changed between the two. If the previous dump is gone, make it again from its release. Judge its markers against the last final release: what is new since then keeps "New in" or "Added in", and what only the previous candidate had is deleted without "Removed in". Then run `check` without `--old`, so that it covers the whole update.
+* **Final release:** do the same. When every row is done, commit the final release's help next to the older ones, in the same pull request:
+
+  ```bash
+  mv local/dash-cli-help-<version>.jsonl scripts/core-rpc-tools/
+  git add scripts/core-rpc-tools/dash-cli-help-<version>.jsonl
+  ```
+
+  Never commit the help of a release candidate, or of a release with open rows: the next update starts from the newest committed file and would skip them. From then on, give `check` the file's new path.
+
+## Template for a new RPC
+
+Repeat the parameter table for each positional argument. Each level of nesting adds an arrow. Don't pad the last column.
+
+````markdown
+## GetExampleInfo
+
+:::{versionadded} X.Y.Z
+:::
+
+:::{note}
+Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on masternodes**).
+:::
+
+The [`getexampleinfo` RPC](../api/remote-procedure-calls-wallet.md#getexampleinfo) returns ... (the description from the help).
+
+*Parameter #1---block hash*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `blockhash` | string (hex) | Optional<br>(0 or 1) | The help's description. Default: `tip` |
+
+*Result---example information*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | What the object is |
+| →<br>`entries` | array | Required<br>(exactly 1) | The help's description |
+| → →<br>Entry | object | Optional<br>(0 or more) | What each entry is |
+| → → →<br>`txid` | string (hex) | Required<br>(exactly 1) | The help's description |
+
+*Example from Dash Core X.Y.Z*
 
 ```bash
-./dump-cli-help.sh
+dash-cli -regtest getexampleinfo
 ```
 
-**Configuration via Environment Variables**:
+Result:
 
-```bash
-# Custom dash-cli path
-CLI="/path/to/dash-cli" ./dump-cli-help.sh
-
-# Different network
-NET_ARGS="" ./dump-cli-help.sh  # mainnet
+```json
+{
+}
 ```
 
-**How It Works**:
+*See also*
 
-1. Runs `dash-cli help` to get the full command list
-2. Iterates through each command and captures `dash-cli help <command>`
-3. Detects "family" RPCs (commands with subcommands like `protx`, `bls`, `coinjoin`)
-4. For family RPCs, discovers and captures help for each subcommand
-5. Outputs both human-readable text and structured JSONL format
-6. Automatically extracts version from `dash-cli -version` and includes it in filenames
+* [GetOtherInfo](../api/remote-procedure-calls-wallet.md#getotherinfo): its line from the quick reference.
+````
 
-**Output Files**:
-
-* **Text file** (`.txt`): Formatted for human reading, with headers and separators
-* **JSONL file** (`.jsonl`): One JSON object per line, structured for machine parsing
-  * Metadata header with version, network, timestamp
-  * One record per command/subcommand with:
-    * `command`: Top-level command name
-    * `subcommand`: Subcommand name (null for root commands)
-    * `qualified`: Full command string (e.g., "protx register")
-    * `signature_tail`: Argument signature from help list
-    * `is_family`: Whether this is a family RPC with subcommands
-    * `help_raw`: Complete help text
-    * `help_sha256`: Hash for detecting changes
-
-### generate-rpc-change-summary.py
-
-**Purpose**: Compares two JSONL help dumps and generates a detailed change summary.
-
-**Usage**:
-
-```bash
-python3 generate-rpc-change-summary.py <old_version.jsonl> <new_version.jsonl>
-```
-
-**Examples**:
-
-```bash
-# Compare version 22.1.3 to 23.0.0
-python3 generate-rpc-change-summary.py \
-  dash-cli-help-22.1.3-20251104T214929Z.jsonl \
-  dash-cli-help-23.0.0-20251104T213450Z.jsonl
-
-# The script automatically extracts version info from the JSONL metadata
-# and creates an appropriately named output file
-```
-
-## Output Files Reference
-
-After running the complete workflow, you'll have these files:
-
-| File | Purpose | Format |
-|------|---------|--------|
-| `dash-cli-help-{version}-{timestamp}.txt` | Human-readable help dump | Plain text with headers |
-| `dash-cli-help-{version}-{timestamp}.jsonl` | Machine-readable help dump | JSONL (one JSON per line) |
-| `rpc-changes-summary-{oldver}-to-{newver}.md` | Change summary report | Markdown |
-
-**Recommended versioning**: Keep all JSONL files in version control to track historical changes:
-
-```bash
-git add dash-cli-help-*.jsonl
-git add rpc-changes-summary-*.md
-git commit -m "feat: add RPC change analysis for <version>"
-```
+* Leave out the wallet note for RPCs that don't need a wallet.
+* Write `*Parameters: none*` if there are none. If the RPC returns `null`, write `*Result---null on success*`.
+* If the result depends on a parameter, use one result table for each case.
+* A subcommand gets a `###` heading under its family, such as `### ProTx Info`.
+* Example output is real output from the release. `AGENTS.md` says how to make it.

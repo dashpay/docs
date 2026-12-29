@@ -45,7 +45,7 @@ pip-compile --upgrade
 * **docs/core/** - Core developer documentation (`.md` files using MyST parser): RPC API reference, protocol guides, P2P network, transaction tutorials, DIPs
 * **index.rst** - Main entry point with three-section layout (User Docs, Core Docs, Platform Docs)
 * **_extra/llms.txt** - Hand-maintained index of top-level pages served at the site root. Update it when top-level pages are added, moved, or renamed.
-* **docs/core/api/ai-prompt.md** - Prompts for checking RPC reference tables against `help <rpc>` output (excluded from the build)
+* **docs/core/api/remote-procedure-calls\*.md** and **remote-procedure-call-quick-reference.md** - RPC reference. The help supplies the content: these pages give the `help <rpc>` output in its own words. Source code verifies it, but isn't a source of extra text. Anything beyond the help needs the user's approval first. Before you write, review or delegate a change to these pages, read all of `scripts/core-rpc-tools/README.md`, and tell every writer and reviewer to do the same.
 
 The documentation supports both reStructuredText (`.rst`) and Markdown (`.md`) via MyST parser with `colon_fence` extension enabled. `myst_heading_anchors = 5` auto-generates anchors for Markdown headings (levels 1-5), so `#heading-slug` links work without explicit labels.
 
@@ -75,7 +75,7 @@ Translations are managed via Transifex. Scripts in `transifex/` handle push/pull
 * `scripts/core-help-parsing.sh` - Converts `dashd`/`dash-qt`/`dash-cli --help` output into the format used by the `docs/core/dashcore/wallet-arguments-and-commands-*` pages (supports `--update <file>`)
 * `scripts/core-regtest-examples/` - Regenerates the `docs/core/api/http-rest-requests.md` examples from a deterministic Dash Core regtest run (`DASH_BIN=<dir> ./capture-rest-examples.sh`). Example output on that page comes from this script; don't hand-edit it. `capture-multisig-example.sh` there produces the Dash Core multisig example in `docs/user/wallets/dashcore/advanced.rst` the same way. See its README
   * `run-wallet-recovery-checks.sh` there checks that the wallet backup, restore, and recovery commands in the user docs still work. Run it for each new Dash Core release (`DASH_BIN=<dir> ./run-wallet-recovery-checks.sh`); a failure means a documented command changed
-* `scripts/core-rpc-tools/` - Dumps RPC help from a running node and generates version-to-version change summaries. Primary workflow for Dash Core release updates; see its README.
+* `scripts/core-rpc-tools/` - The workflow for updating the RPC reference (`README.md`) and its script: dumps a release's RPC help, lists what changed, and checks the pages for missing and extra text
 * `scripts/dash-qt-screenshots/README.md` - Screenshot profile and headless (Xvfb) setup for Dash Core GUI screenshots. Follow it for every new or retaken Dash Core screenshot so desktop and headless captures match. In short: Ubuntu Sans, Light theme, font-scale -30, weights 3/6, `LANG=en_US.UTF-8`, `QT_FONT_DPI=96`. Retakes match the old image's size; new main-window shots default to 1064x749. Keep window title bars when a capture has them; headless captures without them are fine. `setup-demo.sh`, `capture.sh` and `compare.sh` there rebuild deterministic regtest demo data and retake the main-window tab, Options, Tools window (Information, Console, Repair) and registration wizard screenshots.
 
 ## Automation
