@@ -20,8 +20,7 @@ On mainnet, if the next block is a superblock, this RPC returns a `Dash Core is 
 :::
 
 :::{versionchanged} 24.1.0
-* `rules` no longer lists `v24`, because the deployment is now buried.
-* If the node's best ChainLock is for a block that its current tip can't build on, this RPC returns a `Dash Core is waiting for the ChainLocked block...` error.
+If the node's best ChainLock is for a block that its current tip can't build on, this RPC returns a `Dash Core is waiting for the ChainLocked block...` error.
 :::
 
 *Parameter #1---a JSON request object*

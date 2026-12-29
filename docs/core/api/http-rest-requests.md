@@ -721,10 +721,6 @@ Result (whitespace added):
 
 The `GET deploymentinfo` operation returns an object containing various state info regarding deployments of consensus changes, either at the current chain tip or at a specified block.  The output is the same as the [`getdeploymentinfo` RPC](../api/remote-procedure-calls-blockchain.md#getdeploymentinfo).  Supports only `json` as output format.
 
-:::{versionchanged} 24.1.0
-`v24` is now a `buried` deployment, returned with only `type`, `active` and `height`.
-:::
-
 *Request*
 
 ``` text
