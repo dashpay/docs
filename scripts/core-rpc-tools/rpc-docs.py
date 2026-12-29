@@ -2,8 +2,7 @@
 """Dump the RPC help, list what changed, and check the RPC pages against it.
 
   rpc-docs.py dump BIN_DIR              Save the help of a Dash Core build
-  rpc-docs.py changes NEW [--old OLD] [--notes FILE...]
-                                        Print the tracking tables for an update
+  rpc-docs.py changes NEW [--old OLD]   Print the tracking table for an update
   rpc-docs.py check NEW --base REF [--old OLD] [--older]
 
 NEW and OLD are files made by `dump`. OLD defaults to the newest committed one
@@ -28,6 +27,7 @@ ROOT = TOOLS.parent.parent
 API = "docs/core/api"
 QUICK_REFERENCE = f"{API}/remote-procedure-call-quick-reference.md"
 REMOVED = f"{API}/remote-procedure-calls-removed.md"
+OVERVIEW = f"{API}/remote-procedure-calls.md"
 
 
 def normalize(text):
@@ -183,11 +183,11 @@ def read(path, ref=None):
 
 
 def pages(ref=None):
-    """Return {path: text} of all pages in scope, except the list of removed RPCs."""
+    """Return {path: text} of the quick reference and the pages with RPC sections."""
     names = git("ls-tree", "-r", "--name-only", ref or "HEAD", API + "/").split()
     if not ref:
         names = [f"{API}/{p.name}" for p in sorted((ROOT / API).glob("*.md"))]
-    return {n: read(n, ref) for n in names if "/remote-procedure-call" in n and n != REMOVED}
+    return {n: read(n, ref) for n in names if "/remote-procedure-call" in n and n not in (REMOVED, OVERVIEW)}
 
 
 def split_sections(text):
@@ -349,21 +349,6 @@ def print_changes(args):
             for label in ("was", "text"):
                 if change[label]:
                     print(f"  * {'old' if label == 'was' else 'new'}: {change[label]}")
-    if args.notes:
-        print_notes(args.notes, {**old, **new})
-
-
-def print_notes(files, rpcs):
-    """List the release notes that name an RPC or say "RPC"."""
-    names = set(rpcs) | {rpc.split()[0] for rpc in rpcs}
-    print("\n# Release notes that concern RPCs\n\n| Note | Result |\n|---|---|")
-    for file in files:
-        for note in re.split(r"\n\s*\n|\n(?=\s*[-*] )", Path(file).read_text()):
-            note = squeeze(note)
-            if note.startswith("#") or re.fullmatch(r"[-*] \[[^]]*\]\(#[^)]*\)", note):
-                continue  # a heading or a line of the table of contents
-            if re.search(r"\bRPCs?\b", note) or names & set(re.findall(r"`([^`]+)`", note)):
-                print("|", re.sub(r"^[-*] ", "", note).replace("|", "\\|"), "| |")
 
 
 def version_key(path):
@@ -438,20 +423,23 @@ def check(args):
         if rpc not in found:
             continue
         body = found[rpc]
-        if delta is not None:
-            changed_text = " ".join(c["text"] for c in delta if c["kind"] not in ("signature", "result layout"))
-            known = old[rpc]["help_raw"] + " " + " ".join(line for _, line in body)
-            absent = long_words(changed_text) - long_words(known) - long_words(re.sub("[-_]", " ", known))
-            absent -= {"boolean", "numeric"}  # the pages have their own names for the types
-            if absent:
-                missing.append(f"{rpc}: new words in the help that are not on the page: {', '.join(sorted(absent))}")
+        known = " ".join(line for _, line in body)
+        if delta is None:
+            description, items, others = parse(new[rpc]["help_raw"])
+            delta = [{"item": None, "text": description, "kind": "added", "notable": True}]
+            delta += [{"item": i, "text": f"({i['type']}) {i['text']}", "kind": "added", "notable": True} for i in items]
+            changed_text = " ".join([description, *(i["text"] for i in items), *others])
+        else:
+            known += " " + old[rpc]["help_raw"]
+            changed_text = " ".join(c["text"] for c in delta if c["kind"] != "signature")
+        absent = long_words(changed_text) - long_words(known) - long_words(re.sub("[-_]", " ", known))
+        # The pages have their own names for the types, "RPC" for "call", and "returns" for "return".
+        absent -= {"boolean", "numeric", "call"} | {word for word in absent if f"{word}s" in long_words(known)}
+        if absent:
+            missing.append(f"{rpc}: new words in the help that are not on the page: {', '.join(sorted(absent))}")
         marked = marked_rows(body, release)
         tables, text = list(rows(body)), normalize(plain("\n".join(line for _, line in body)))
         outside_code = re.sub(r"^\s*```.*?^\s*```", "", "\n".join(line for _, line in body), flags=re.M | re.S)
-        if delta is None:
-            description, items, _ = parse(new[rpc]["help_raw"])
-            delta = [{"item": None, "text": description, "kind": "added", "notable": True}]
-            delta += [{"item": i, "text": f"({i['type']}) {i['text']}", "kind": "added", "notable": True} for i in items]
         for change in delta:
             item = change["item"]
             if item:
@@ -542,8 +530,6 @@ def main():
         sub.add_argument("new")
         sub.add_argument("--old")
         sub.set_defaults(run=run)
-        if name == "changes":
-            sub.add_argument("--notes", nargs="+", help="release notes to list the RPC changes of")
     sub.add_argument("--base", required=True, help="revision the update branch started from")
     sub.add_argument("--older", action="store_true", help="also list gaps that this update didn't cause")
     args = parser.parse_args()

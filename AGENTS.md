@@ -45,7 +45,7 @@ pip-compile --upgrade
 * **docs/core/** - Core developer documentation (`.md` files using MyST parser): RPC API reference, protocol guides, P2P network, transaction tutorials, DIPs
 * **index.rst** - Main entry point with three-section layout (User Docs, Core Docs, Platform Docs)
 * **_extra/llms.txt** - Hand-maintained index of top-level pages served at the site root. Update it when top-level pages are added, moved, or renamed.
-* **docs/core/api/remote-procedure-calls\*.md** and **remote-procedure-call-quick-reference.md** - RPC reference. The help supplies the content: these pages give the `help <rpc>` output in its own words. Source code verifies it, but isn't a source of extra text. Anything beyond the help needs the user's approval first. Before you write, review or delegate a change to these pages, read all of `scripts/core-rpc-tools/README.md`, and tell every writer and reviewer to do the same.
+* **docs/core/api/remote-procedure-calls-\*.md** and **remote-procedure-call-quick-reference.md** - RPC reference. The help supplies the content: these pages give the `help <rpc>` output in its own words. Source code verifies it, but isn't a source of extra text. Anything beyond the help needs the user's approval first. Before you write, review or delegate a change to these pages, read all of `scripts/core-rpc-tools/README.md`, and tell every writer and reviewer to do the same.
 
 The documentation supports both reStructuredText (`.rst`) and Markdown (`.md`) via MyST parser with `colon_fence` extension enabled. `myst_heading_anchors = 5` auto-generates anchors for Markdown headings (levels 1-5), so `#heading-slug` links work without explicit labels.
 
