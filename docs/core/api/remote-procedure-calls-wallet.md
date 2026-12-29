@@ -3042,6 +3042,8 @@ As of Dash Core 24.0.0, an encrypted wallet must first be unlocked with the [`wa
 
 As of Dash Core 24.0.0, the rescan is significantly faster when used on a descriptor wallet and block filters are available (using startup option `-blockfilterindex=1`).
 
+As of Dash Core 24.1.0, a wallet that follows its masternode operator keys (after restoring a recovery phrase or calling [`getnewoperatorkey`](../api/remote-procedure-calls-wallet.md#getnewoperatorkey)) always rescans full blocks instead of using block filters.
+
 _Parameter #1---the start block height_
 
 | Name         | Type    | Presence             | Description                                    |

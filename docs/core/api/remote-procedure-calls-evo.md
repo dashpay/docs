@@ -6,6 +6,10 @@
 
 # Evo RPCs
 
+:::{versionchanged} 24.1.0
+If the node loaded a UTXO snapshot with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset), several `protx`, `quorum`, ChainLock and InstantSend lock RPCs can return errors until background validation completes.
+:::
+
 ## BLS
 
 *Added in Dash Core 0.13.0*

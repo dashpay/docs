@@ -1266,6 +1266,10 @@ Numeric and boolean arguments must be JSON numbers and booleans. See [Request Fo
 
 The [`masternode connect` RPC](#masternode-connect) initiates a connection to a specified masternode address, with optional support for the BIP324 v2 transport protocol.
 
+:::{versionchanged} 24.1.0
+The RPC opens a lasting masternode connection again. Since Dash Core 18.1.0, it only opened a short-lived one.
+:::
+
 _Parameter #1---the address of the masternode_
 
 | Name      | Type   | Presence                | Description |

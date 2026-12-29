@@ -39,6 +39,10 @@ Result:
 
 The [`dumptxoutset` RPC](../api/remote-procedure-calls-blockchain.md#dumptxoutset) writes the serialized UTXO set to a file. The file can be used with the [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset) afterwards if the snapshot height is supported in the chainparams.
 
+:::{versionchanged} 24.1.0
+The snapshot file has a new format. `loadtxoutset` can't load files written by earlier versions.
+:::
+
 *Parameter #1---path to output file*
 
 Name | Type | Presence | Description
