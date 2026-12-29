@@ -18,7 +18,7 @@ For a fix that isn't part of a release update, these rules and steps 4 and 5 app
 
 ### 1. Get the help
 
-Document the newest release candidate if the final release isn't out. Use a build of that version that is already on the machine: a local build, usually in `~/code/dash/src`, or a release unpacked earlier as `~/dashcore-<version>`. Only if there is none, download the release from <https://github.com/dashpay/dash/releases>, check its digest, and unpack it in your home folder as `~/dashcore-<version>`, so that the next task finds it. Don't put copies in scratch folders.
+Document the newest release candidate if the final release isn't out. Use a Dash Core build of that version that you already have, whether built locally or downloaded earlier. If you don't know of one, check your local instructions and `DASH_BIN`, then ask the user if you can. Download the release from <https://github.com/dashpay/dash/releases> only if there is none, and check its digest. Keep one copy per version in a permanent place outside this repository, and tell the user where it is.
 
 ```bash
 scripts/core-rpc-tools/rpc-docs.py dump <folder with the build>
@@ -26,9 +26,9 @@ scripts/core-rpc-tools/rpc-docs.py dump <folder with the build>
 
 The command prints the version of the build. It starts that build's own node on regtest with an empty home folder, so you don't need a synced node. It saves `local/dash-cli-help-<version>.jsonl`, which git ignores. It includes the hidden RPCs that have a section on the pages.
 
-Use the same build for examples. When you run a Dash Core binary yourself, even for `-version`, set `HOME` to an empty temporary folder and delete that folder afterwards. Otherwise the binary can write to the real `~/.dashcore`.
+Use the same build for examples. When you run a Dash Core binary yourself, even for `-version`, set `HOME` to an empty temporary folder and delete that folder afterwards. Otherwise the binary can write to your real Dash Core data folder.
 
-Read the source from an existing checkout too, usually `~/code/dash`, with `git show <tag>:<file>` or `git grep <text> <tag>`. That needs no clone and leaves its working tree alone.
+To read the source, use an existing Dash Core checkout if there is one: `git show <tag>:<file>` or `git grep <text> <tag>`. That leaves its working tree alone.
 
 The old version is the newest one committed in this folder. It is the last version that the pages were completely updated to, so don't compare with a later point release instead: changes made in between would be missed.
 
