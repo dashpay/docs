@@ -250,9 +250,13 @@ def prose(body):
 
 def dump(args):
     """Run the build's own node on regtest in an empty home, and save its help."""
-    found = {name: next(Path(args.bin_dir).resolve().rglob(name), None) for name in ("dashd", "dash-cli")}
-    if None in found.values():
-        sys.exit(f"dashd and dash-cli not found under {args.bin_dir}")
+    folder = Path(args.bin_dir).resolve()
+    builds = sorted(d.parent for d in folder.rglob("dashd") if d.is_file() and (d.parent / "dash-cli").is_file())
+    if not builds:
+        sys.exit(f"No folder with both dashd and dash-cli under {folder}")
+    if len(builds) > 1:
+        sys.exit("\n  ".join(["Found more than one build. Give the folder of the one you want:", *map(str, builds)]))
+    found = {name: builds[0] / name for name in ("dashd", "dash-cli")}
     with tempfile.TemporaryDirectory() as home:
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
