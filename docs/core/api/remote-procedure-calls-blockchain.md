@@ -529,7 +529,7 @@ Name | Type | Presence | Description
 →<br>`prune_target_size` | number (int) | Optional<br>(0 or 1) | *Added in Dash Core 0.16.0*<br><br>The target size used by pruning (only present if automatic pruning is enabled)
 →<br>`softforks` | object | Optional<br>(0 or 1) | **Deprecated in Dash Core 24.0.0**, returned only if config option `-deprecatedrpc=softforks` is passed. Use the [`getdeploymentinfo` RPC](../api/remote-procedure-calls-blockchain.md#getdeploymentinfo) instead
 → →<br>Softfork | object | Required<br>(0 or more) | The name of a specific softfork
-→ → →<br>`type`          | string  | Required | One of "buried", "bip9". The `v24` softfork is "buried" since Dash Core 24.1.0
+→ → →<br>`type`          | string  | Required | One of "buried", "bip9"
 → → →<br>`bip9`          | object  | Optional | Status of bip9 softforks (only for "bip9" type)
 → → → →<br>`bit`          | numeric | Optional | **Updated in Dash Core 24.0.0**<br>The bit (0-28) in the block version field used to signal this softfork (only for "started" and "locked_in" status). Now shown based on the current block's `status` instead of the next block's
 → → → →<br>`start_time`   | numeric | Required | The minimum median time past of a block at which the bit gains its meaning
