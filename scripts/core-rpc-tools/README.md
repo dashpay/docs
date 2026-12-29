@@ -43,7 +43,7 @@ The file starts with a table that has one row for each new, changed and removed 
 
 ### 3. Update the pages
 
-**Edit only the RPCs in the table from step 2.** Every other RPC stays exactly as it is, even if you see a mistake there. The only exceptions are "See also" links to an added or removed RPC, and text the user has approved.
+**Edit only the RPCs in the table from step 2.** Every other RPC stays exactly as it is, even if you see a mistake there. The only exceptions are "See also" links to an added or removed RPC, other links to a removed RPC, and text the user has approved.
 
 In the markers, X.Y.Z is the release you are documenting, without a candidate's suffix: `24.1.0` for 24.1.0-rc.4.
 
@@ -52,7 +52,7 @@ In the markers, X.Y.Z is the release you are documenting, without a candidate's 
 | **New** | Add a section from the [template](#template-for-a-new-rpc) to the page for the RPC's category, in alphabetical order. You may add a "See also" link to it from an existing RPC | Add a line with the RPC's first sentence and `**New in Dash Core X.Y.Z**` |
 | **Changed** | Apply each listed change, wording included. Start the description of a new parameter or field with `**Added in Dash Core X.Y.Z**<br>`, and of one that works differently with `**Updated in Dash Core X.Y.Z**<br>` | If the RPC gets a marker, replace the line's old one with `**Updated in Dash Core X.Y.Z**` |
 | **Removed field** | Keep the row and replace its description with `**Removed in Dash Core X.Y.Z**`. For a renamed one, change the name instead | As for a changed RPC |
-| **Removed RPC** | Move it to `remote-procedure-calls-removed.md`: an `{attention}` box with the version, one sentence on what it did, and the replacement if the help named one. Fix "See also" links to the old section. Any other link to it from an RPC outside the table goes on the question list | Move the line to "Removed RPCs", link it to the new place, and end it with `**was removed in Dash Core X.Y.Z**` |
+| **Removed RPC** | Move it to `remote-procedure-calls-removed.md`: an `{attention}` box with the version, one sentence on what it did, and the replacement if the help named one. Fix "See also" links to the old section. Point every other link to it at the new place, and change nothing else in those sections | Move the line to "Removed RPCs", link it to the new place, and end it with `**was removed in Dash Core X.Y.Z**` |
 | **Deprecated** | Keep the section or row where it is and add `**Deprecated in Dash Core X.Y.Z**` with the help's deprecation text. Nothing moves to the page of deprecated wallet RPCs, which stays empty | As for a changed RPC |
 
 * **"New in"** is the first release whose `help` lists the RPC, even if it existed as a hidden RPC before. A hidden RPC that already has a section is a changed one.
@@ -68,11 +68,11 @@ scripts/core-rpc-tools/rpc-docs.py check local/dash-cli-help-<version>.jsonl --b
 
 It prints four lists:
 
-* **Must fix:** RPCs, parameters, fields and markers that are missing, new words in the help that the RPC's section doesn't have, and removed items that are still there. Get this to zero, or explain each line in the report. Fix older mistakes it lists too, if the RPC is in the table. If the help itself is wrong, put it on the question list.
+* **Must fix:** RPCs, parameters, fields and markers that are missing, new words in the help that the RPC's section doesn't have, and removed items that are still there. Get this to zero, or explain each line in the report. Fix older mistakes in this list too, if the RPC is in the table. If the help itself is wrong, put it on the question list.
 * **Changed help text that is not on the page word for word,** and **new page text that is not in the help word for word:** go through every line. Use the help's wording unless only grammar, Markdown or a link differs. Delete text that has no source in the help, except table labels, captions of examples and approved notes.
-* **Sections that were edited although their help did not change:** undo the edit, unless the user approved it. "See also" links to an added or removed RPC aren't listed.
+* **Sections that were edited although their help did not change:** undo the edit, unless the user approved it. "See also" links to an added or removed RPC aren't listed. Other links to a removed RPC are: keep those edits.
 
-The script can't judge types, nesting, or whether two wordings mean the same, and it can miss one of two rows with the same name. The reviewer checks those. It also counts gaps that the pages already had. Don't fix those as part of an update.
+The script can't judge types, nesting, or whether two wordings mean the same, and it can miss one of two rows with the same name. The reviewer checks those. Separately, it counts older gaps in the pages. Don't fix those as part of an update.
 
 The checks in `AGENTS.md` for every change apply too.
 
