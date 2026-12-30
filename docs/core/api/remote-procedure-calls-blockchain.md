@@ -76,20 +76,34 @@ Name | Type | Presence | Description
 → →<br>`base_coinbase` | bool | Required<br>(exactly 1) | whether the header-proven base coinbase is carried
 → →<br>`mnhf_signals` | number (int) | Required<br>(exactly 1) | the number of hard-fork signals
 
-% EXAMPLE dumptxoutset
+*Example from Dash Core 24.1.0*
 
-*Example from Dash Core 18.1.0*
-
-> dash-cli dumptxoutset a
+```bash
+dash-cli -regtest dumptxoutset utxo.dat
+```
 
 Result:
 
-``` json
+```json
 {
-  "coins_written": 4313775,
-  "base_hash": "000000000000000ef8f6b8f9b73ae4c516b961b7bbc01945b48d84b954ae68a1",
-  "base_height": 1412676,
-  "path": "/Users/username/Library/Application Support/DashCore/a"
+  "coins_written": 121,
+  "base_hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+  "base_height": 118,
+  "path": "/home/username/.dashcore/regtest/utxo.dat",
+  "txoutset_hash": "923b25851a056e4e2df9f6c7cb7a7b8aa9539e1d8ca3fb23e92662efa7e98dee",
+  "nchaintx": 122,
+  "evo": {
+    "hash": "fc9ff9782e5de25aa3ae5df0f4310f24f4780cf021d31c0646bb574360d910e7",
+    "version": 4,
+    "mn_count": 0,
+    "quorums": [
+    ],
+    "historical_mn_lists": 0,
+    "quorum_modifiers": 0,
+    "credit_history": 0,
+    "base_coinbase": false,
+    "mnhf_signals": 0
+  }
 }
 ```
 
@@ -1188,7 +1202,40 @@ The [`getchainstates` RPC](../api/remote-procedure-calls-blockchain.md#getchains
 | → → →<br>`coins_tip_cache_bytes` | number (int) | Required<br>(exactly 1) | Size of the coinstip cache |
 | → → →<br>`validated` | bool | Required<br>(exactly 1) | Whether the chainstate is fully validated. True if all blocks in the chainstate were validated, false if the chain is based on a snapshot and the snapshot has not yet been validated. |
 
-% EXAMPLE getchainstates
+*Example from Dash Core 24.1.0*
+
+```bash
+dash-cli -regtest getchainstates
+```
+
+Result:
+
+```json
+{
+  "headers": 128,
+  "chainstates": [
+    {
+      "blocks": 50,
+      "bestblockhash": "49b6398cb95bb4dbaade6752f3b3fb2e29cbe28a1237021f86695874e7d1cbf2",
+      "difficulty": 4.656542373906925e-10,
+      "verificationprogress": 1,
+      "coins_db_cache_bytes": 7969177,
+      "coins_tip_cache_bytes": 251776204,
+      "validated": true
+    },
+    {
+      "blocks": 128,
+      "bestblockhash": "2e7227d3c1052dc9fd78c88eb200f7b4642f46f560f236493356bf78c8bf3bd3",
+      "difficulty": 4.656542373906925e-10,
+      "verificationprogress": 1,
+      "coins_db_cache_bytes": 419430,
+      "coins_tip_cache_bytes": 13251379,
+      "snapshot_blockhash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+      "validated": false
+    }
+  ]
+}
+```
 
 *See also*
 
@@ -1412,64 +1459,132 @@ The `status` field reflects the status of the requested block, not the next bloc
 | → → → → →<br>`possible` | bool | Optional<br>(0 or 1) | `false` if there are not enough blocks left in this period to pass activation threshold (only for `started` status) |
 | → → → →<br>`signalling` | string | Optional<br>(0 or 1) | Indicates blocks that signalled with a `#` and blocks that did not with a `-` |
 
-*Example from Dash Core 24.0.0*
+*Example from Dash Core 24.1.0*
 
 ```bash
-dash-cli -testnet getdeploymentinfo
+dash-cli -regtest getdeploymentinfo
 ```
 
-Result (truncated):
+Result:
 
 ```json
 {
-  "hash": "0000006daabb2da6ded3fa872b2940d7916d5dc5dab63937487c2be759a02c4c",
-  "height": 1571714,
+  "hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+  "height": 118,
   "deployments": {
     "bip34": {
       "type": "buried",
       "active": true,
-      "height": 76
+      "height": 1
+    },
+    "bip66": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "bip65": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "bip147": {
+      "type": "buried",
+      "active": true,
+      "height": 0
+    },
+    "csv": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "dip0001": {
+      "type": "buried",
+      "active": true,
+      "height": 1
     },
     "dip0003": {
       "type": "buried",
+      "active": false,
+      "height": 432
+    },
+    "dip0008": {
+      "type": "buried",
       "active": true,
-      "height": 7000
+      "height": 1
+    },
+    "dip0020": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "dip0024": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "realloc": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "v19": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "v20": {
+      "type": "buried",
+      "active": false,
+      "height": 432
+    },
+    "mn_rr": {
+      "type": "buried",
+      "active": false,
+      "height": 432
     },
     "withdrawals": {
       "type": "buried",
-      "active": true,
-      "height": 1148500
+      "active": false,
+      "height": 600
     },
     "v24": {
-      "type": "bip9",
+      "type": "buried",
       "active": false,
-      "bip9": {
-        "bit": 13,
-        "start_time": 1790208000,
-        "timeout": 9223372036854775807,
-        "ehf": true,
-        "ehf_height": 1565132,
-        "min_activation_height": 0,
-        "status": "started",
-        "since": 1565200,
-        "status_next": "started",
-        "statistics": {
-          "period": 100,
-          "elapsed": 15,
-          "count": 0,
-          "threshold": 60,
-          "possible": true
-        },
-        "signalling": "---------------"
-      }
+      "height": 432
     },
     "evo_shares": {
       "type": "bip9",
       "active": false,
       "bip9": {
-        "start_time": 1790208000,
+        "start_time": 0,
         "timeout": 9223372036854775807,
         "ehf": true,
+        "min_activation_height": 0,
+        "status": "defined",
+        "since": 0,
+        "status_next": "defined"
+      }
+    },
+    "pqai": {
+      "type": "bip9",
+      "active": false,
+      "bip9": {
+        "start_time": 0,
+        "timeout": 9223372036854775807,
+        "ehf": true,
+        "min_activation_height": 0,
+        "status": "defined",
+        "since": 0,
+        "status_next": "defined"
+      }
+    },
+    "testdummy": {
+      "type": "bip9",
+      "active": false,
+      "bip9": {
+        "start_time": 0,
+        "timeout": 9223372036854775807,
+        "ehf": false,
         "min_activation_height": 0,
         "status": "defined",
         "since": 0,
@@ -1828,8 +1943,8 @@ Name | Type | Presence | Description
 →<br>`usage` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>Total memory usage for the mempool in bytes
 →<br>`total_fee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 20.1.0**<br><br>Total fees for the mempool in DASH, ignoring fees modified through prioritizetransaction
 →<br>`maxmempool` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.12.0*<br><br>Maximum memory usage for the mempool in bytes
-→<br>`mempoolminfee` | number | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Minimum fee rate in DASH/kB for tx to be accepted, before the coin age discount. Is the maximum of minrelaytxfee and minimum mempool fee
-→<br>`minrelaytxfee` | number (real) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current minimum relay fee for transactions, before the coin age discount
+→<br>`mempoolminfee` | number | Required<br>(exactly 1) | **Updated in Dash Core 24.1.0**<br>Minimum fee rate in DASH/kB for tx to be accepted, before the coin age discount. Is the maximum of minrelaytxfee and minimum mempool fee
+→<br>`minrelaytxfee` | number (real) | Required<br>(exactly 1) | **Updated in Dash Core 24.1.0**<br>Current minimum relay fee for transactions, before the coin age discount
 →<br>`agedcoinrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Lowest relay fee coin age discounts `minrelaytxfee` to
 →<br>`incrementalrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Minimum fee rate increment for mempool limiting in DASH/kB
 →<br>`instantsendminfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Minimum fee rate in DASH/kB for a masternode with this mempool to sign an InstantSend lock for an unconfirmed tx. It rises as locked txs take up more of the mempool. While they take up more than half of the mempool, or 250 MB if that is less, no lock is signed until they are mined
@@ -1837,27 +1952,28 @@ Name | Type | Presence | Description
 →<br>`unbroadcastcount` | number (int) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current number of transactions that haven't passed initial broadcast yet
 →<br>`pendingassetunlocks` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.0.0**<br>Sum of the withdrawal amounts (outputs plus fee) of the Asset Unlock transactions in the mempool in DASH
 
-% EXAMPLE getmempoolinfo
+*Example from Dash Core 24.1.0*
 
-*Example from Dash Core 24.0.0*
-
-``` bash
-dash-cli -testnet getmempoolinfo
+```bash
+dash-cli -regtest getmempoolinfo
 ```
 
 Result:
 
-``` json
+```json
 {
   "loaded": true,
-  "size": 21,
-  "bytes": 22448,
-  "usage": 56816,
-  "total_fee": 0.00015335,
-  "maxmempool": 300000000,
+  "size": 2,
+  "bytes": 415,
+  "usage": 2272,
+  "total_fee": 0.00002000,
+  "maxmempool": 500000000,
   "mempoolminfee": 0.00001000,
   "minrelaytxfee": 0.00001000,
-  "instantsendlocks": 21,
+  "agedcoinrelayfee": 0.00001000,
+  "incrementalrelayfee": 0.00001000,
+  "instantsendminfee": 0.00001000,
+  "instantsendlocks": 0,
   "unbroadcastcount": 0,
   "pendingassetunlocks": 0.00000000
 }
@@ -2452,26 +2568,24 @@ Name | Type | Presence | Description
 → → →<br>`scripts` | number (Dash) | Required<br>(exactly 1) | Amounts sent to scripts that are unspendable (for example OP_RETURN outputs)
 → → →<br>`unclaimed_rewards` | number (Dash) | Required<br>(exactly 1) | Fee rewards that miners did not claim in their coinbase transaction
 
-% EXAMPLE gettxoutsetinfo
+*Example from Dash Core 24.1.0*
 
-*Example from Dash Core 0.15.0*
-
-``` bash
-dash-cli -testnet gettxoutsetinfo
+```bash
+dash-cli -regtest gettxoutsetinfo
 ```
 
 Result:
 
-``` json
+```json
 {
-  "height": 159358,
-  "bestblock": "0000000000a705ef74a1fc134ea1eba49af8eead40b3df1fc4fb40f5940a0d60",
-  "transactions": 187542,
-  "txouts": 366996,
-  "bogosize": 28344374,
-  "hash_serialized_2": "d7326bdc2d9cb7d91580bfd47d6c2972ab1776c2c33c787873a5fd01986c9377",
-  "disk_size": 21513509,
-  "total_amount": 7517185.08574437
+  "height": 118,
+  "bestblock": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+  "txouts": 121,
+  "bogosize": 9075,
+  "hash_serialized_3": "923b25851a056e4e2df9f6c7cb7a7b8aa9539e1d8ca3fb23e92662efa7e98dee",
+  "total_amount": 59000.00000000,
+  "transactions": 119,
+  "disk_size": 0
 }
 ```
 
@@ -2512,7 +2626,18 @@ Importing untrusted files is dangerous, especially if metadata from the file is 
 | ---- | ---- | -------- | ----------- |
 | `result` | object | Required<br>(exactly 1) | Empty JSON object |
 
-% EXAMPLE importmempool
+*Example from Dash Core 24.1.0*
+
+```bash
+dash-cli -regtest importmempool /home/username/.dashcore/mempool.dat
+```
+
+Result:
+
+```json
+{
+}
+```
 
 *See also*
 
@@ -2547,7 +2672,22 @@ You can find more information on this process in the [`assumeutxo` design docume
 | →<br>`base_height` | number (int) | Required<br>(exactly 1) | The height of the base of the snapshot |
 | →<br>`path` | string | Required<br>(exactly 1) | The absolute path that the snapshot was loaded from |
 
-% EXAMPLE loadtxoutset
+*Example from Dash Core 24.1.0*
+
+```bash
+dash-cli -regtest loadtxoutset utxo.dat
+```
+
+Result:
+
+```json
+{
+  "coins_loaded": 121,
+  "tip_hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+  "base_height": 118,
+  "path": "/home/username/.dashcore/regtest/utxo.dat"
+}
+```
 
 *See also*
 

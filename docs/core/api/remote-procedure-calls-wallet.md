@@ -517,7 +517,7 @@ _Result---returns information about the address_
 | →<br>`solvable`            | bool             | Required<br>(exactly 1) | Whether we know how to spend coins sent to this address, ignoring the possible lack of private keys |
 | →<br>`desc`                | string           | Optional<br>(0 or 1)    | A descriptor for spending coins sent to this address (only present when `solvable` is `true`) |
 | →<br>`parent_desc`         | string           | Optional<br>(0 or 1)    | The descriptor used to derive this address if this is a descriptor wallet. |
-| →<br>`isscript`            | bool             | Optional<br>(0 or 1) | Set to `true` if a P2SH address; otherwise set to `false`.  Only returned if the address is in the wallet |
+| →<br>`isscript`            | bool             | Required<br>(exactly 1) | Set to `true` if a P2SH address; otherwise set to `false`.  Only returned if the address is in the wallet |
 | →<br>`ischange`            | bool             | Required<br>(exactly 1) | Set to `true` if the address was used for change output. |
 | →<br>`script`              | string           | Optional<br>(0 or 1)    | The output script type. Possible types include: `nonstandard`, `pubkey`, `pubkeyhash`, `scripthash`, `multisig`, `nulldata`. Only returned if `isscript` is true and the redeemscript is known. |
 | →<br>`hex`                 | string (hex)     | Optional<br>(0 or 1)    | Only returned for P2SH addresses belonging to this wallet.  This is the redeem script encoded as hex |
@@ -842,7 +842,22 @@ _Result---the new operator key_
 | →<br>`warnings` | array | Optional<br>(0 or 1) | Why the key may have been used before |
 | → →<br>Warning | string | Optional<br>(0 or more) | A warning |
 
-% EXAMPLE getnewoperatorkey
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest getnewoperatorkey
+```
+
+Result:
+
+```json
+{
+  "index": 0,
+  "secret": "3346dfd71627f9f31cad3ee66fe7b673c32cb077b2eb38c621d7e61c30e46dbd",
+  "public": "89d8beabae708de1638487f1aff44b38e8c07d9b09f22d76329d6c8ec01e2ad4d030b660bca40ddbd222373a72c5bcef",
+  "scheme": "basic"
+}
+```
 
 _See also_
 
@@ -879,7 +894,22 @@ _Result---the operator key_
 | →<br>`warnings` | array | Optional<br>(0 or 1) | Why the key may have been used before |
 | → →<br>Warning | string | Optional<br>(0 or more) | A warning |
 
-% EXAMPLE getoperatorkey
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest getoperatorkey 0
+```
+
+Result:
+
+```json
+{
+  "index": 0,
+  "secret": "3346dfd71627f9f31cad3ee66fe7b673c32cb077b2eb38c621d7e61c30e46dbd",
+  "public": "89d8beabae708de1638487f1aff44b38e8c07d9b09f22d76329d6c8ec01e2ad4d030b660bca40ddbd222373a72c5bcef",
+  "scheme": "basic"
+}
+```
 
 _See also_
 
@@ -1098,7 +1128,7 @@ _Result---a description of the transaction_
 | → <br>`blockindex`           | number (int)    | Optional<br>(0 or 1)        | The index of the transaction in the block that includes it.  Only returned for confirmed transactions |
 | → <br>`blocktime`            | number (int)    | Optional<br>(0 or 1)        | The block header time (Unix epoch time) of the block on the local best block chain which includes this transaction.  Only returned for confirmed transactions |
 | → <br>`txid`                 | string (hex)    | Required<br>(exactly 1)     | The TXID of the transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                                 |
-| → <br>`walletconflicts`      | array           | Required<br>(exactly 1) | Confirmed transactions that have been detected by the wallet to conflict with this transaction. |
+| → <br>`walletconflicts`      | array           | Required<br>(exactly 1)     | An array containing the TXIDs of other transactions that spend the same inputs (UTXOs) as this transaction.  Array may be empty                                                                                                                                                                                                                                                               |
 | → →<br>TXID                  | string (hex)    | Optional<br>(0 or more)     | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                       |
 | →<br>`mempoolconflicts` | array | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Transactions in the mempool that directly conflict with either this transaction or an ancestor transaction |
 | → →<br>TXID | string (hex) | Optional<br>(0 or more) | The transaction id. |
@@ -1124,43 +1154,50 @@ _Result---a description of the transaction_
 | → →<br>`hash`                | string (hex)    | Required<br>(exactly 1)     | Hash of the block this information was generated on |
 | → →<br>`height`              | number (int)    | Required<br>(exactly 1)     | Height of the block this information was generated on |
 
-% EXAMPLE gettransaction
-
-_Example from Dash Core 21.1.0_
+_Example from Dash Core 24.1.0_
 
 ```bash
-dash-cli -testnet gettransaction \
-  88a3fe6bf2ab4425dbf57d75ce761efa2e45556ec36b4fd5b6af6c00f01ebd63
+dash-cli -regtest gettransaction ea89a8e20ef1a2811b04c290e5764c790320f521550fc186a176c17b55ad8509
 ```
 
 Result:
 
 ```json
 {
-  "amount": 2.37570000,
-  "confirmations": 192419,
-  "instantlock": true,
+  "amount": 10.00000000,
+  "confirmations": 8,
+  "instantlock": false,
   "instantlock_internal": false,
-  "chainlock": true,
-  "blockhash": "0000009f3480f5e2b6821af57ccbfeb064d9e18b6e9e669aad238f2b0059df1a",
-  "blockheight": 886992,
+  "chainlock": false,
+  "blockhash": "35939335ff6d8c48daa54d49e1b07b6a44c5f1769735aaece0d0a741f36e6aaa",
+  "blockheight": 111,
   "blockindex": 1,
-  "blocktime": 1692025132,
-  "txid": "88a3fe6bf2ab4425dbf57d75ce761efa2e45556ec36b4fd5b6af6c00f01ebd63",
+  "blocktime": 1767242250,
+  "txid": "ea89a8e20ef1a2811b04c290e5764c790320f521550fc186a176c17b55ad8509",
   "walletconflicts": [
   ],
-  "time": 1692025132,
-  "timereceived": 1692213632,
+  "mempoolconflicts": [
+  ],
+  "time": 1767242100,
+  "timereceived": 1767242100,
   "details": [
     {
-      "address": "ygU1vv8a2fhiM2gYUF1GjQAcjxgZUKY5MD",
+      "address": "yRd4FhXfVGHXpsuZXPNkMrfD9GVj46pnjt",
+      "parent_descs": [
+        "pkh(tpubD6NzVbkrYhZ4XYa9MoLt4BiMZ4gkt2faZ4BcmKu2a9te4LDpQmvEz2L2yDERivHxFPnxXXhqDRkUNnQCpZggCyEZLBktV7VaSmwayqMJy1s/44h/1h/0h/0/*)#4gtyhv3n"
+      ],
       "category": "receive",
-      "amount": 2.37570000,
-      "label": "First address",
-      "vout": 1
+      "amount": 10.00000000,
+      "label": "Example",
+      "vout": 0,
+      "abandoned": false
     }
   ],
-  "hex": "02000000016634e15fe22fe84554833f109916fced5af30fac0849a211f17f326162280f14010000006a47304402207b8f61bebe3560b6ef70de3e10b59bdc60931d09cf0626026bfe3064dcfcf1c00220048ad98398cb294fa19335110db3ce5a466b74cbbf234bf2b4855b264a03ef790121027b90f229e7027758f0c8b39d2d485b88ed5b63b34e58e0dad2a07e3e8eb03373feffffff0278f51104000000001976a9148907e625c343ac9c6b56e8180f73af1d23350d0c88acd007290e000000001976a914dd01754e43690f41feef2cc7974bc2e5101e9f2788accf880d00"
+  "hex": "0200000001fdd454572780af673f0c39335cf2f6db997ca0d55c0606d765cf6303ad091709000000006a47304402205fd9fa8c5049638ba81b40ff0a03d1b29ca6d1f62fdd414343af36df0012bc7c02202f626fdf6d93acedb487f41b02468ebeb10204aa94d93b1cfc9b1c8f1e69a820012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff0200ca9a3b000000001976a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac18a6a0680b0000001976a91432ae99679ea84309f80373691cf2bb7b0da9ae1688ac00000000",
+  "lastprocessedblock": {
+    "hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+    "height": 118
+  }
 }
 ```
 
@@ -1251,49 +1288,38 @@ _Result---information about the wallet_
 | → →<br>`hash`                  | string (hex)     | Required<br>(exactly 1) | Hash of the block this information was generated on |
 | → →<br>`height`                | number (int)     | Required<br>(exactly 1) | Height of the block this information was generated on |
 
-% EXAMPLE getwalletinfo
-
-_Example from Dash Core 23.1.7_
+_Example from Dash Core 24.1.0_
 
 ```bash
-dash-cli -testnet getwalletinfo
+dash-cli -regtest getwalletinfo
 ```
 
 Result:
 
 ```json
 {
-  "walletname": "",
+  "walletname": "example",
   "walletversion": 120200,
-  "format": "bdb",
-  "balance": 178659.22849018,
-  "coinjoin_balance": 0.00100001,
+  "format": "sqlite",
+  "balance": 13.99999000,
+  "coinjoin_balance": 0.00000000,
   "unconfirmed_balance": 0.00000000,
-  "immature_balance": 13.38239278,
-  "txcount": 37712,
-  "timefirstkey": 1544808277,
-  "keypoololdest": 1659558297,
+  "immature_balance": 0.00000000,
+  "txcount": 3,
   "keypoolsize": 1000,
   "keypoolsize_hd_internal": 1000,
-  "keys_left": 1000,
+  "keys_left": 0,
   "paytxfee": 0.00000000,
-  "hdchainid": "xxxxxxxxe62a7766153dac6c90242b712dbb98f4d457b7fb46e09136zzzzzzzz",
-  "hdaccountcount": 1,
-  "hdaccounts": [
-    {
-      "hdaccountindex": 0,
-      "hdexternalkeyindex": 2838,
-      "hdinternalkeyindex": 7669
-    }
-  ],
+  "private_keys_enabled": true,
   "avoid_reuse": false,
   "scanning": false,
-  "private_keys_enabled": true,
-  "descriptors": false,
+  "descriptors": true,
   "external_signer": false,
+  "blank": false,
+  "birthtime": 1767225600,
   "lastprocessedblock": {
-    "hash": "000000523a483b6e2e1756ea1f4f6b1a3cd0934b2fdc01a2f71031a3bf7a9eb1",
-    "height": 1518273
+    "hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+    "height": 118
   }
 }
 ```
@@ -2299,7 +2325,7 @@ _Parameter #6---label_
 | → → →<br>`blockindex`           | number (int)    | Optional<br>(0 or 1)        | The index of the transaction in the block that includes it.  Only returned for confirmed transactions                                                                                                                                                                                                                                                                                         |
 | → → →<br>`blocktime`            | number (int)    | Optional<br>(0 or 1)        | The block header time (Unix epoch time) of the block on the local best block chain which includes this transaction.  Only returned for confirmed transactions                                                                                                                                                                                                                                 |
 | → → →<br>`txid`                 | string (hex)    | Required<br>(exactly 1)     | The TXID of the transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                                 |
-| → → →<br>`walletconflicts`      | array           | Required<br>(exactly 1) | Confirmed transactions that have been detected by the wallet to conflict with this transaction. |
+| → → →<br>`walletconflicts`      | array           | Required<br>(exactly 1)     | An array containing the TXIDs of other transactions that spend the same inputs (UTXOs) as this transaction.  Array may be empty                                                                                                                                                                                                                                                               |
 | → → → →<br>TXID                  | string (hex)    | Optional<br>(0 or more)     | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                                       |
 | → → →<br>`mempoolconflicts` | array | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Transactions in the mempool that directly conflict with either this transaction or an ancestor transaction |
 | → → → →<br>TXID | string (hex) | Optional<br>(0 or more) | The transaction id. |
@@ -2315,67 +2341,72 @@ _Parameter #6---label_
 | →<br>`removed`               | array           | Optional<br>(0 or 1)        | Structure is the same as `transactions`. Only present if `include_removed` is `true`.<br>_Note_: transactions that were re-added in the active chain will appear as-is in this array, and may thus have a positive confirmation count.                                                                                                                                                        |
 | →<br>`lastblock`             | string (hex)    | Required<br>(exactly 1)     | The header hash of the block with the number of confirmations specified in the _target confirmations_ parameter, encoded as hex in RPC byte order                                                                                                                                                                                                                                             |
 
-% EXAMPLE listsinceblock
+_Example from Dash Core 24.1.0_
 
-_Example from Dash Core 20.0.0_
-
-Get all transactions since a particular block (including watch-only transactions) and the header hash of the sixth most recent block.
+Get all transactions since a particular block.
 
 ```bash
-dash-cli -testnet listsinceblock 0000015fb32d785efb2f792a194a14c11ef04141bb2778c04cea447cdccb4b6e 6 true true
+dash-cli -regtest listsinceblock 35939335ff6d8c48daa54d49e1b07b6a44c5f1769735aaece0d0a741f36e6aaa
 ```
 
-Result (edited to show only two payments):
+Result:
 
 ```json
 {
   "transactions": [
     {
-      "address": "yeTgphnEhKjfTx2f57Ncf4AHLPhGKo1pyN",
-      "category": "send",
-      "amount": -0.10000000,
-      "label": "",
+      "address": "yRd4FhXfVGHXpsuZXPNkMrfD9GVj46pnjt",
+      "parent_descs": [
+        "pkh(tpubD6NzVbkrYhZ4XYa9MoLt4BiMZ4gkt2faZ4BcmKu2a9te4LDpQmvEz2L2yDERivHxFPnxXXhqDRkUNnQCpZggCyEZLBktV7VaSmwayqMJy1s/44h/1h/0h/0/*)#4gtyhv3n"
+      ],
+      "category": "receive",
+      "amount": 5.00000000,
+      "label": "Example",
       "vout": 0,
-      "fee": -0.00000225,
-      "confirmations": 1090,
-      "instantlock": true,
+      "abandoned": false,
+      "confirmations": 6,
+      "instantlock": false,
       "instantlock_internal": false,
-      "chainlock": true,
-      "blockhash": "000000f57f3228da3c544cd9a44e9b869648f0acd5e4cddcda10d576545a6363",
-      "blockheight": 874910,
-      "blockindex": 2,
-      "blocktime": 1690306466,
-      "txid": "54843571f544a46a2901a499857bbb79a340eba57f0c31e0c7cc8883ccdbc719",
+      "chainlock": false,
+      "blockhash": "3717a54a02d46755a8595394c1ea6f7491e71af73a0fa8a01136bad13452b0b1",
+      "blockheight": 113,
+      "blockindex": 1,
+      "blocktime": 1767242550,
+      "txid": "cf2aef7d3cfee6fe3cd52997e101f83d31e5ebfff67b688cf67bf42d361960be",
       "walletconflicts": [
       ],
-      "time": 1690306444,
-      "timereceived": 1690306444,
-      "abandoned": false
+      "mempoolconflicts": [
+      ],
+      "time": 1767242400,
+      "timereceived": 1767242400
     },
     {
-      "address": "yeTgphnEhKjfTx2f57Ncf4AHLPhGKo1pyN",
-      "category": "receive",
-      "amount": 0.10000000,
-      "label": "",
+      "address": "yQwRoAN7nzz1rbjq5oyt3d5gpyqChMEn3x",
+      "category": "send",
+      "amount": -1.00000000,
       "vout": 0,
-      "confirmations": 1090,
-      "instantlock": true,
+      "fee": -0.00001000,
+      "confirmations": 7,
+      "instantlock": false,
       "instantlock_internal": false,
-      "chainlock": true,
-      "blockhash": "000000f57f3228da3c544cd9a44e9b869648f0acd5e4cddcda10d576545a6363",
-      "blockheight": 874910,
-      "blockindex": 2,
-      "blocktime": 1690306466,
-      "txid": "54843571f544a46a2901a499857bbb79a340eba57f0c31e0c7cc8883ccdbc719",
+      "chainlock": false,
+      "blockhash": "163e1141d33503afa12adaf0ba9c3abcecf57075f60f92051e064260d95d8178",
+      "blockheight": 112,
+      "blockindex": 1,
+      "blocktime": 1767242400,
+      "txid": "8356578d66d11fe2abd27005f345f7955936131e0e01aec719ef5c6410c04563",
       "walletconflicts": [
       ],
-      "time": 1690306444,
-      "timereceived": 1690306444
-    },
+      "mempoolconflicts": [
+      ],
+      "time": 1767242250,
+      "timereceived": 1767242250,
+      "abandoned": false
+    }
   ],
   "removed": [
   ],
-  "lastblock": "0000017d9ae3c1e4a53b5871936a09912aca5d6131b0cc0aeb886145abefc4e7"
+  "lastblock": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa"
 }
 ```
 
@@ -2444,7 +2475,7 @@ _Result---payment details_
 | → →<br>`blockindex`         | number (int)    | Optional<br>(0 or 1)    | The index of the transaction in the block that includes it.  Only returned for confirmed transactions                                                                                                                                                                                                                                                                              |
 | → →<br>`blocktime`          | number (int)    | Optional<br>(0 or 1)    | The block header time (Unix epoch time) of the block on the local best block chain which includes this transaction.  Only returned for confirmed transactions                                                                                                                                                                                                                      |
 | → →<br>`txid`               | string (hex)    | Optional<br>(0 or 1)    | The TXID of the transaction, encoded as hex in RPC byte order.  Not returned for _move_ category payments                                                                                                                                                                                                                                                                          |
-| → →<br>`walletconflicts`    | array           | Required<br>(exactly 1) | Confirmed transactions that have been detected by the wallet to conflict with this transaction. |
+| → →<br>`walletconflicts`    | array           | Required<br>(exactly 1)    | An array containing the TXIDs of other transactions that spend the same inputs (UTXOs) as this transaction.  Array may be empty.                                                                                                                                                                                                        |
 | → → →<br>TXID               | string (hex)    | Optional<br>(0 or more) | The TXID of a conflicting transaction, encoded as hex in RPC byte order                                                                                                                                                                                                                                                                                                            |
 | → →<br>`mempoolconflicts` | array | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Transactions in the mempool that directly conflict with either this transaction or an ancestor transaction |
 | → → →<br>TXID | string (hex) | Optional<br>(0 or more) | The transaction id. |
@@ -2457,14 +2488,12 @@ _Result---payment details_
 | → → →<br>Descriptor         | string          | Optional<br>(0 or more) | The descriptor string. |
 | → →<br>`abandoned`          | bool            | Required<br>(exactly 1) | _Added in Bitcoin Core 0.12.1_<br><br>Indicates if a transaction is was abandoned:<br>• `true` if it was abandoned (inputs are respendable)<br>• `false`  if it was not abandoned                                                                                                                                                                                                  |
 
-% EXAMPLE listtransactions
+_Example from Dash Core 24.1.0_
 
-_Example from Dash Core 0.17.0_
-
-List the most recent transaction including watch-only addresses.
+List the most recent transaction.
 
 ```bash
-dash-cli listtransactions "*" 1 0 true
+dash-cli -regtest listtransactions "*" 1
 ```
 
 Result:
@@ -2472,26 +2501,30 @@ Result:
 ```json
 [
   {
-    "address": "yeTgphnEhKjfTx2f57Ncf4AHLPhGKo1pyN",
-    "category": "send",
-    "amount": -0.10000000,
-    "label": "",
-    "vout": 1,
-    "fee": -0.00002136,
-    "confirmations": 641,
-    "instantlock": true,
+    "address": "yRd4FhXfVGHXpsuZXPNkMrfD9GVj46pnjt",
+    "parent_descs": [
+      "pkh(tpubD6NzVbkrYhZ4XYa9MoLt4BiMZ4gkt2faZ4BcmKu2a9te4LDpQmvEz2L2yDERivHxFPnxXXhqDRkUNnQCpZggCyEZLBktV7VaSmwayqMJy1s/44h/1h/0h/0/*)#4gtyhv3n"
+    ],
+    "category": "receive",
+    "amount": 5.00000000,
+    "label": "Example",
+    "vout": 0,
+    "abandoned": false,
+    "confirmations": 6,
+    "instantlock": false,
     "instantlock_internal": false,
-    "chainlock": true,
-    "blockhash": "000000f57f3228da3c544cd9a44e9b869648f0acd5e4cddcda10d576545a6363",
-    "blockheight": 874910,
-    "blockindex": 11,
-    "blocktime": 1690306466,
-    "txid": "14974ceb63f214fbb6a6876944a03b2c9e8a519b5115b3f18c76ef27994486df",
+    "chainlock": false,
+    "blockhash": "3717a54a02d46755a8595394c1ea6f7491e71af73a0fa8a01136bad13452b0b1",
+    "blockheight": 113,
+    "blockindex": 1,
+    "blocktime": 1767242550,
+    "txid": "cf2aef7d3cfee6fe3cd52997e101f83d31e5ebfff67b688cf67bf42d361960be",
     "walletconflicts": [
     ],
-    "time": 1690306449,
-    "timereceived": 1690306449,
-    "abandoned": false
+    "mempoolconflicts": [
+    ],
+    "time": 1767242400,
+    "timereceived": 1767242400
   }
 ]
 ```
@@ -3158,12 +3191,10 @@ _Result---The unspent and total amount_
 | → → →<br>`confirmations` | number (int) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Number of confirmations of the unspent transaction output when the scan was done |
 | →<br>`total_amount`     | numeric      | Required<br>(exactly 1) | The total amount of all found unspent outputs in DASH                                                  |
 
-% EXAMPLE scantxoutset
-
-_Example from Dash Core 18.0.0_
+_Example from Dash Core 24.1.0_
 
 ```bash
-dash-cli -testnet scantxoutset start '["addr(yWjoZBvnUKWhpKMbBkVVnnMD8Bzno9j6tQ)"]'
+dash-cli -regtest scantxoutset start '["addr(yRd4FhXfVGHXpsuZXPNkMrfD9GVj46pnjt)"]'
 ```
 
 Result:
@@ -3171,28 +3202,23 @@ Result:
 ```json
 {
   "success": true,
-  "txouts": 639756,
-  "height": 667140,
-  "bestblock": "000000ec777dd903c5a378ab209a7815b24a5365b5c53a0c22e64ef3350d33db",
+  "txouts": 121,
+  "height": 118,
+  "bestblock": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
   "unspents": [
     {
-      "txid": "571028a9a2f69c5eec75dbae10c8724b8afd44530fac97936ae6676a9c61e03c",
+      "txid": "cf2aef7d3cfee6fe3cd52997e101f83d31e5ebfff67b688cf67bf42d361960be",
       "vout": 0,
-      "scriptPubKey": "76a914724c86a5dc23ecac05474d9be3ac76a6aa4bcb4488ac",
-      "desc": "addr(yWjoZBvnUKWhpKMbBkVVnnMD8Bzno9j6tQ)#sycxjztu",
-      "amount": 1.00000000,
-      "height": 494777
-    },
-    {
-      "txid": "3e76165230a3ff5bb8df0a9e278caa81f9a653c2b7a075f8dc16e56103c8f68e",
-      "vout": 0,
-      "scriptPubKey": "76a914724c86a5dc23ecac05474d9be3ac76a6aa4bcb4488ac",
-      "desc": "addr(yWjoZBvnUKWhpKMbBkVVnnMD8Bzno9j6tQ)#sycxjztu",
-      "amount": 7.76020488,
-      "height": 494777
+      "scriptPubKey": "76a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac",
+      "desc": "addr(yRd4FhXfVGHXpsuZXPNkMrfD9GVj46pnjt)#zvghajz2",
+      "amount": 5.00000000,
+      "coinbase": false,
+      "height": 113,
+      "blockhash": "3717a54a02d46755a8595394c1ea6f7491e71af73a0fa8a01136bad13452b0b1",
+      "confirmations": 6
     }
   ],
-  "total_amount": 8.76020488
+  "total_amount": 5.00000000
 }
 ```
 

@@ -772,7 +772,21 @@ _Result---the processed PSBT_
 | →<br>`complete` | bool | Required<br>(exactly 1) | If the transaction has a complete set of signatures |
 | →<br>`hex` | string (hex) | Optional<br>(0 or 1) | The hex-encoded network transaction if complete |
 
-% EXAMPLE descriptorprocesspsbt
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest descriptorprocesspsbt cHNidP8BAFUCAAAAAeISi7j9RFJaNt4U+M6c1Bql1TMFU9vt6gxJei2u/WM9AAAAAAD/////ARhwO6QLAAAAGXapFDotQUWk8JhSOz6BJ/Hah8/FW455iKwAAAAAAAAA '["pkh(cMvdAragzPXRBtuZ1bLqYP3gSMmYddKyXPA24hxjRSChpd7hk9JV)"]'
+```
+
+Result:
+
+```json
+{
+  "psbt": "cHNidP8BAFUCAAAAAeISi7j9RFJaNt4U+M6c1Bql1TMFU9vt6gxJei2u/WM9AAAAAAD/////ARhwO6QLAAAAGXapFDotQUWk8JhSOz6BJ/Hah8/FW455iKwAAAAAAAEAVwIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AlMA/////wEAdDukCwAAABl2qRQyrplnnqhDCfgDc2kc8rt7DamuFoisAAAAAAEHakcwRAIgYXqogo0slDh75mF6I4GC8UbEZJsWDJpn3GYK+KqhaB4CIBo5+TPrjo8W7GI4qdIqy9S+RI1SiIr7jszjSk22u4k3ASECzeiKi2f4WqCN+vDBBxTVr0MbiQnqWi2kVRWE41M7YhsAAA==",
+  "complete": true,
+  "hex": "0200000001e2128bb8fd44525a36de14f8ce9cd41aa5d5330553dbedea0c497a2daefd633d000000006a4730440220617aa8828d2c94387be6617a238182f146c4649b160c9a67dc660af8aaa1681e02201a39f933eb8e8f16ec6238a9d22acbd4be448d52888afb8ecce34a4db6bb8937012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff0118703ba40b0000001976a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac00000000"
+}
+```
 
 _See also:_
 
@@ -1719,7 +1733,42 @@ _Result---transaction results_
 | → → → →<br>`effective-includes` | array | Optional<br>(0 or 1) | If `effective-feerate` is provided, the txids of the transactions whose fees and vsizes are included in `effective-feerate`. |
 | → → → → →<br>TXID | string (hex) | Optional<br>(0 or more) | Transaction txid in hex |
 
-% EXAMPLE submitpackage
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest submitpackage '["0200000001412fd0bfbc0e089ce58dadb70486f9b9a9cd84a0f7d00d776c0303f51cec7e0000000000694630430220585f14596f838497b61fcc652ba764558389ec0cefe41b2d571fa9325409f6af021f530d10748e95a5eb424bbb32de55bb001ea0484d9705942141124dc3aeaeb6012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff020065cd1d000000001976a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac180b6e860b0000001976a91432ae99679ea84309f80373691cf2bb7b0da9ae1688ac00000000","02000000016dfbfd71746b93c24f2a67928dbeb0eb446a6d746775f666617376abea59332a010000006a473044022013c6be7c683c1fddb29c6b99fe3bf0922fb48e3d07c3d729d7dfe6d51ea40f2d0220413d9cb1a74805281a951de730f8e00769b84d5db60a3fcc94a7e59227fa72ab012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff0130076e860b0000001976a91432ae99679ea84309f80373691cf2bb7b0da9ae1688ac00000000"]'
+```
+
+Result:
+
+```json
+{
+  "tx-results": {
+    "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d": {
+      "txid": "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d",
+      "size": 224,
+      "fees": {
+        "base": 0.00001000,
+        "effective-feerate": 0.00004464,
+        "effective-includes": [
+          "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d"
+        ]
+      }
+    },
+    "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285": {
+      "txid": "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285",
+      "size": 191,
+      "fees": {
+        "base": 0.00001000,
+        "effective-feerate": 0.00005235,
+        "effective-includes": [
+          "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285"
+        ]
+      }
+    }
+  }
+}
+```
 
 _See also:_
 

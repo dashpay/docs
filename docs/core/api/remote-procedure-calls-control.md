@@ -222,14 +222,12 @@ Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | A JSON object show a list of the logging categories that are active
 
-% EXAMPLE logging
-
-*Example from Dash Core 21.1.0*
+*Examples from Dash Core 24.1.0*
 
 Include a category in logging
 
 ```bash
-dash-cli -testnet logging '["llmq", "chainlocks"]'
+dash-cli -regtest logging '["llmq", "chainlocks"]'
 ```
 
 Result:
@@ -238,6 +236,7 @@ Result:
 {
   "addrman": false,
   "bench": false,
+  "blockstorage": false,
   "chainlocks": true,
   "cmpctblock": false,
   "coindb": false,
@@ -249,27 +248,31 @@ Result:
   "http": false,
   "i2p": false,
   "instantsend": false,
+  "ipc": false,
   "leveldb": false,
   "libevent": false,
   "llmq": true,
   "llmq-dkg": false,
   "llmq-sigs": false,
-  "lock": false,
   "mempool": false,
   "mempoolrej": false,
   "mnpayments": false,
   "mnsync": false,
   "net": false,
   "netconn": false,
+  "privatebroadcast": false,
   "proxy": false,
   "prune": false,
   "qt": false,
   "rand": false,
   "reindex": false,
   "rpc": false,
+  "scan": false,
   "selectcoins": false,
   "spork": false,
   "tor": false,
+  "txpackages": false,
+  "txreconciliation": false,
   "validation": false,
   "walletdb": false,
   "zmq": false
@@ -279,7 +282,7 @@ Result:
 Excluding a previously included category (without including any new ones):
 
 ```bash
-dash-cli -testnet logging '[]' '["chainlocks"]'
+dash-cli -regtest logging '[]' '["chainlocks"]'
 ```
 
 Result:
@@ -288,6 +291,7 @@ Result:
 {
   "addrman": false,
   "bench": false,
+  "blockstorage": false,
   "chainlocks": false,
   "cmpctblock": false,
   "coindb": false,
@@ -299,27 +303,31 @@ Result:
   "http": false,
   "i2p": false,
   "instantsend": false,
+  "ipc": false,
   "leveldb": false,
   "libevent": false,
   "llmq": true,
   "llmq-dkg": false,
   "llmq-sigs": false,
-  "lock": false,
   "mempool": false,
   "mempoolrej": false,
   "mnpayments": false,
   "mnsync": false,
   "net": false,
   "netconn": false,
+  "privatebroadcast": false,
   "proxy": false,
   "prune": false,
   "qt": false,
   "rand": false,
   "reindex": false,
   "rpc": false,
+  "scan": false,
   "selectcoins": false,
   "spork": false,
   "tor": false,
+  "txpackages": false,
+  "txreconciliation": false,
   "validation": false,
   "walletdb": false,
   "zmq": false

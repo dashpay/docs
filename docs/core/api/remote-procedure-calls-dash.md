@@ -1539,7 +1539,7 @@ The `masternode status` RPC prints masternode status information.
 | → →<br>`votedBad` | bool | Required<br>(exactly 1) | Whether this history is enough to be voted bad for not signing. A DKG session does not cast such votes when they would leave it with too few members |
 | →<br>`quorumParticipation`     | bool         | Required<br>(exactly 1) | **Removed in Dash Core 24.1.0** |
 
-% EXAMPLE masternode status
+% TODO: Refresh this example for Dash Core 24.1.0. `signingHistory` was added and `quorumParticipation` was removed.
 
 *Example from Dash Core 19.2.0*
 
@@ -1580,7 +1580,7 @@ Result:
 }
 ```
 
-% TODO: Refresh this example for Dash Core 24. Current versions report this masternode type as `Evo` and return `dmnState.addresses` (added in Dash Core 23.0.0). Dash Core 24.0.0 also returns `quorumParticipation`, and only returns `dmnState.service`, `platformP2PPort` and `platformHTTPPort` with `-deprecatedrpc=service`.
+% TODO: Refresh this example for Dash Core 24. Current versions report this masternode type as `Evo` and return `dmnState.addresses` (added in Dash Core 23.0.0). Dash Core 24.0.0 only returns `dmnState.service`, `platformP2PPort` and `platformHTTPPort` with `-deprecatedrpc=service`.
 
 ### Masternode Winners
 

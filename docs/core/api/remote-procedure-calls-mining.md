@@ -286,7 +286,23 @@ The [`getprioritisedtransactions` RPC](../api/remote-procedure-calls-mining.md#g
 | → →<br>`in_mempool` | bool | Required<br>(exactly 1) | Whether this transaction is currently in mempool |
 | → →<br>`modified_fee` | number (int) | Optional<br>(0 or 1) | Modified fee in duffs. Only returned if `in_mempool`=`true` |
 
-% EXAMPLE getprioritisedtransactions
+*Example from Dash Core 24.1.0*
+
+```bash
+dash-cli -regtest getprioritisedtransactions
+```
+
+Result:
+
+```json
+{
+  "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d": {
+    "fee_delta": 10000,
+    "in_mempool": true,
+    "modified_fee": 11000
+  }
+}
+```
 
 *See also*
 

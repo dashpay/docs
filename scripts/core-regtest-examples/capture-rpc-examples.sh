@@ -116,10 +116,11 @@ json_get() {
 }
 
 # example <rpc> [args...] - run an RPC, write the command and its output to
-# <rpc>.md, and set RESULT to the output
+# <rpc>.md (or $EXAMPLE.md, for another example of the same RPC), and set RESULT
+# to the output
 example() {
   RESULT="$(cli "$@")"
-  python3 - "$OUT_DIR/$1.md" "$DATADIR/$NODE" "$SHOWN_DATADIR" "$RESULT" "$@" <<'EOF'
+  python3 - "$OUT_DIR/${EXAMPLE:-$1}.md" "$DATADIR/$NODE" "$SHOWN_DATADIR" "$RESULT" "$@" <<'EOF'
 import sys
 path, datadir, shown, result, *args = sys.argv[1:]
 def quote(arg):
@@ -176,7 +177,7 @@ echo "output: $OUT_DIR"
 
 # ---- Chain -------------------------------------------------------------------
 MOCKTIME=$MOCKTIME_START
-start_node main -blockfilterindex=basic
+start_node main
 
 MINER_DESC="pkh($MINER_KEY)"
 MINER_ADDR=$(cli deriveaddresses "$(cli getdescriptorinfo "$MINER_DESC" | json_get 'd["descriptor"]')" | json_get 'd[0]')
@@ -206,14 +207,9 @@ cli sendrawtransaction "$TX" >/dev/null
 mine 6
 
 # ---- Chain and UTXO set ------------------------------------------------------
-# The block filter index catches up in the background
-for _ in $(seq 1 60); do
-  [[ "$(cli getindexinfo | json_get 'all(i["synced"] for i in d.values())')" != True ]] || break
-  sleep 0.5
-done
 example gettxoutsetinfo
 example scantxoutset start "[\"addr($WALLET_ADDR)\"]"
-example scanblocks start "[\"addr($WALLET_ADDR)\"]" 100
+example getdeploymentinfo
 
 # ---- Wallet ------------------------------------------------------------------
 example gettransaction "$RECEIVE_TXID"
@@ -230,6 +226,10 @@ for address in 5.6.7.8 9.10.11.12 13.14.15.16; do
   cli addpeeraddress "$address" 19899 >/dev/null
 done
 example getaddrmaninfo
+
+# ---- Logging -----------------------------------------------------------------
+example logging '["llmq", "chainlocks"]'
+EXAMPLE=logging-exclude example logging '[]' '["chainlocks"]'
 
 # ---- PSBT --------------------------------------------------------------------
 coinbase 3

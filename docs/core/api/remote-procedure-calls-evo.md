@@ -2945,7 +2945,7 @@ The `quorum info` RPC returns information about a specific quorum.
 | →<br>`quorumPublicKey`                | string       | Required<br>(exactly 1) | Quorum public key                                                                                                                                                                      |
 | →<br>`secretKeyShare`                 | string       | Optional<br>(exactly 1) | Quorum secret key share                                                                                                                                                                |
 
-% EXAMPLE quorum info
+% TODO: Refresh this example for Dash Core 24.1.0. `members[].signed` was added.
 
 *Example from Dash Core 23.0.0*
 
@@ -4084,7 +4084,7 @@ The [`quorum memberOf` RPC](../api/remote-procedure-calls-evo.md#quorum-memberof
 | → →<br>`memberIndex`     | number           | Required<br>(exactly 1) | Index of the member within the quorum                                                        |
 | → →<br>`isSigner` | bool | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Whether the masternode signed the mined final commitment |
 
-% EXAMPLE quorum memberof
+% TODO: Refresh this example for Dash Core 24.1.0. `isSigner` was added.
 
 *Example from Dash Core 0.15.0*
 
