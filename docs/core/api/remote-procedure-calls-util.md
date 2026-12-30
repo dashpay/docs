@@ -88,7 +88,7 @@ In the above, <pubkey> either refers to a fixed public key in hexadecimal notati
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-`descriptor` | string | Required<br>(exactly 1) | **Updated in Dash Core 24.1.0**<br>The [descriptor](https://github.com/dashpay/dash/blob/master/doc/descriptors.md)
+`descriptor` | string | Required<br>(exactly 1) | The [descriptor](https://github.com/dashpay/dash/blob/master/doc/descriptors.md)
 
 *Parameter #2---range*
 
