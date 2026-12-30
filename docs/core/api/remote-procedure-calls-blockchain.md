@@ -86,22 +86,67 @@ Result:
 
 ```json
 {
-  "coins_written": 121,
-  "base_hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
-  "base_height": 118,
+  "coins_written": 644,
+  "base_hash": "08274a15e2d09a122f5d76ce9bf22f31aaecc81165ccf167b21feb2eab076498",
+  "base_height": 640,
   "path": "/home/username/.dashcore/regtest/utxo.dat",
-  "txoutset_hash": "923b25851a056e4e2df9f6c7cb7a7b8aa9539e1d8ca3fb23e92662efa7e98dee",
-  "nchaintx": 122,
+  "txoutset_hash": "feb61607da147512ed22f3c4db27862857a705762cdfe49ff5077d16d5676bd1",
+  "nchaintx": 1037,
   "evo": {
-    "hash": "fc9ff9782e5de25aa3ae5df0f4310f24f4780cf021d31c0646bb574360d910e7",
+    "hash": "97cd2629fdbc6df5c47ee312727c5a9b4833279f140f1096307020e7f2095cff",
     "version": 4,
     "mn_count": 0,
     "quorums": [
+      {
+        "llmq_type": 100,
+        "rotation": false,
+        "active_commitments": 0,
+        "safety_commitments": 0,
+        "bootstrap_work": [
+          624,
+          648
+        ]
+      },
+      {
+        "llmq_type": 102,
+        "rotation": false,
+        "active_commitments": 0,
+        "safety_commitments": 0,
+        "bootstrap_work": [
+          624,
+          648
+        ]
+      },
+      {
+        "llmq_type": 103,
+        "rotation": true,
+        "active_commitments": 0,
+        "safety_commitments": 0,
+        "rotation_cycles": [
+          600,
+          552,
+          624,
+          576
+        ],
+        "bootstrap_work": [
+          648
+        ]
+      },
+      {
+        "llmq_type": 106,
+        "rotation": false,
+        "active_commitments": 0,
+        "safety_commitments": 0,
+        "bootstrap_work": [
+          624,
+          648
+        ]
+      }
     ],
-    "historical_mn_lists": 0,
-    "quorum_modifiers": 0,
-    "credit_history": 0,
-    "base_coinbase": false,
+    "historical_mn_lists": 4,
+    "quorum_modifiers": 11,
+    "credit_history": 100,
+    "base_coinbase": true,
     "mnhf_signals": 0
   }
 }
@@ -1212,7 +1257,7 @@ Result:
 
 ```json
 {
-  "headers": 128,
+  "headers": 650,
   "chainstates": [
     {
       "blocks": 50,
@@ -1224,13 +1269,13 @@ Result:
       "validated": true
     },
     {
-      "blocks": 128,
-      "bestblockhash": "2e7227d3c1052dc9fd78c88eb200f7b4642f46f560f236493356bf78c8bf3bd3",
+      "blocks": 650,
+      "bestblockhash": "18a00dc75af7ee10628450b604b880afc15d130f263c91517e9010a205bffa67",
       "difficulty": 4.656542373906925e-10,
       "verificationprogress": 1,
       "coins_db_cache_bytes": 419430,
       "coins_tip_cache_bytes": 13251379,
-      "snapshot_blockhash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
+      "snapshot_blockhash": "08274a15e2d09a122f5d76ce9bf22f31aaecc81165ccf167b21feb2eab076498",
       "validated": false
     }
   ]
@@ -1469,8 +1514,8 @@ Result:
 
 ```json
 {
-  "hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
-  "height": 118,
+  "hash": "758a7d7aa0667b0a2d52b9a72813e9125bf527e397637bafbe7f212e1a7bec40",
+  "height": 150,
   "deployments": {
     "bip34": {
       "type": "buried",
@@ -1582,13 +1627,22 @@ Result:
       "type": "bip9",
       "active": false,
       "bip9": {
+        "bit": 28,
         "start_time": 0,
         "timeout": 9223372036854775807,
         "ehf": false,
         "min_activation_height": 0,
-        "status": "defined",
-        "since": 0,
-        "status_next": "defined"
+        "status": "started",
+        "since": 144,
+        "status_next": "started",
+        "statistics": {
+          "period": 144,
+          "elapsed": 7,
+          "count": 7,
+          "threshold": 108,
+          "possible": true
+        },
+        "signalling": "#######"
       }
     }
   }
@@ -2682,9 +2736,9 @@ Result:
 
 ```json
 {
-  "coins_loaded": 121,
-  "tip_hash": "20cb103ea88b5e45b36d06025656b194ba605d2c6ef21ada4edc942642c86efa",
-  "base_height": 118,
+  "coins_loaded": 644,
+  "tip_hash": "08274a15e2d09a122f5d76ce9bf22f31aaecc81165ccf167b21feb2eab076498",
+  "base_height": 640,
   "path": "/home/username/.dashcore/regtest/utxo.dat"
 }
 ```

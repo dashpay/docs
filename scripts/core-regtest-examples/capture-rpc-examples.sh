@@ -209,7 +209,6 @@ mine 6
 # ---- Chain and UTXO set ------------------------------------------------------
 example gettxoutsetinfo
 example scantxoutset start "[\"addr($WALLET_ADDR)\"]"
-example getdeploymentinfo
 
 # ---- Wallet ------------------------------------------------------------------
 example gettransaction "$RECEIVE_TXID"
@@ -258,7 +257,15 @@ cli savemempool >/dev/null
 cp "$DATADIR/main/regtest/mempool.dat" "$DATADIR/main/mempool.dat"
 example importmempool "$DATADIR/main/mempool.dat"
 
+# ---- Deployments -------------------------------------------------------------
+# At height 150 the testdummy deployment is signalling, so its entry has statistics
+mine 32
+example getdeploymentinfo
+
 # ---- UTXO snapshot -----------------------------------------------------------
+# The snapshot has quorum data only after DIP3 activates (432), and not every
+# height after that can be exported. 640 can.
+mine 490
 example dumptxoutset utxo.dat
 BASE_HEIGHT=$(json_get 'd["base_height"]' <<< "$RESULT")
 ASSUMEUTXO=$(json_get '":".join(str(v) for v in (d["base_height"], d["txoutset_hash"], d["evo"]["hash"], d["nchaintx"], d["base_hash"]))' <<< "$RESULT")
