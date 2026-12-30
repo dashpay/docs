@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:56+0000\n"
 "Last-Translator: Alex.ys <silvershark.ys@gmail.com>, 2022\n"
 "Language-Team: Chinese (China) (https://app.transifex.com/dash/teams/37570/zh_CN/)\n"
@@ -372,15 +372,30 @@ msgid ""
 "into another Dash wallet that is connected to the internet. We will use the "
 "Dash Core Wallet in this example, although Dash Electrum and mobile wallets "
 "are also supported. Open Dash Core Wallet, click **Settings** and **Unlock "
-"Wallet**. Enter your wallet passphrase. Then click **Tools > Console**. The "
-"console appears. Enter the following command::"
+"Wallet**. Enter your wallet passphrase. Then click **Window > Console**. The"
+" console appears. Enter the following command to calculate the checksum of a"
+" descriptor containing the key::"
 msgstr ""
 
-#: ../../docs/user/wallets/paper.rst:233
+#: ../../docs/user/wallets/paper.rst:231
+msgid ""
+"Copy the value of the ``checksum`` field from the result. Then enter the "
+"following command to import the key::"
+msgstr ""
+
+#: ../../docs/user/wallets/paper.rst:236
+msgid ""
+"The console keeps the commands you enter, including your private key, in its"
+" history until you close Dash Core, so restart Dash Core once the import "
+"finishes. If you are using a legacy wallet, enter ``importprivkey <your "
+"private key in WIF>`` instead."
+msgstr ""
+
+#: ../../docs/user/wallets/paper.rst:244
 msgid "Dash Core Wallet importing a private key"
 msgstr "Dash Core钱包导入私钥"
 
-#: ../../docs/user/wallets/paper.rst:235
+#: ../../docs/user/wallets/paper.rst:250
 msgid ""
 "This process requires rescanning the entire downloaded blockchain for "
 "transactions involving this address, and will therefore take some time. Be "
@@ -390,13 +405,13 @@ msgid ""
 msgstr ""
 "此过程需要对涉及此地址的交易重新扫描整个下载的区块链，因此需要花费一些时间。耐心点。一旦此过程完成，涉及导入地址的任何交易将出现在您的交易列表中。如果您使用货币控制控制，您还可以启用或禁用交易正在支出的地址。"
 
-#: ../../docs/user/wallets/paper.rst:248
+#: ../../docs/user/wallets/paper.rst:263
 msgid ""
 "Paper wallet address successfully imported into Dash Core Wallet from WIF "
 "private key"
 msgstr "从WIF私钥成功导入Dash Core钱包的纸钱包地址"
 
-#: ../../docs/user/wallets/paper.rst:251
+#: ../../docs/user/wallets/paper.rst:266
 msgid ""
 "Since the paper wallet public address still holds the funds, it can also be "
 "imported again into a second wallet if it is not destroyed. It is "
@@ -408,7 +423,7 @@ msgid ""
 msgstr ""
 "因为纸钱包的公共地址仍然持有资金，如果不销毁该公共地址，它也可以被再次导入到第二个钱包中。建议将余额从纸钱包转移到内部钱包地址或其他您对私钥有独占控制权的地址中。这将阻止第三方在您之前从纸钱包中获得对相同地址的未经授权的访问。然后您可以像往常一样支出您的余额。"
 
-#: ../../docs/user/wallets/paper.rst:259
+#: ../../docs/user/wallets/paper.rst:274
 msgid ""
 "Once the paper wallet is empty and you are sure it will not be receiving any"
 " further deposits, you can destroy the paper."

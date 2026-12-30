@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:55+0000\n"
 "Last-Translator: William <narutokun.me@gmail.com>, 2025\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/dash/teams/37570/zh_TW/)\n"
@@ -99,275 +99,185 @@ msgid "The voting address can be delegated to a third party"
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:40
-msgid "Votes can be changed at any time"
+msgid "Votes can be changed once per hour"
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:41
+msgid ""
+"A regular masternode's vote counts as one vote; an evonode's vote counts as "
+"four"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:43
 msgid "Votes are counted every 16616 blocks (approx. 30.29 days)"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:44
+#: ../../docs/user/governance/using.rst:46
 msgid "Budgets"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:46
+#: ../../docs/user/governance/using.rst:48
 msgid ""
 "Budgets are proposals which receive a net total of yes votes equal to or "
-"greater than 10% of the total possible votes (for example over 448 out of "
-"4480)"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:49
-msgid ""
-"Budgets can be nullified at any time if vote totals (cast or re-cast) fall "
-"below the approval threshold"
+"greater than 10% of the total eligible votes, rounded down, with a minimum "
+"of 10 votes on mainnet (for example, 448 out of 4480)"
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:51
+msgid ""
+"Budgets can lose approval if vote totals (cast or re-cast) fall below the "
+"approval threshold"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:53
 msgid ""
 "Budgets are processed (paid) in order of yes minus no votes. More popular "
 "budgets get payment priority."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:53
+#: ../../docs/user/governance/using.rst:55
 msgid ""
-"Approximately 7919 dash (in 2024) are available for each budget cycle, "
-"decreasing by 7.14% every 210240 blocks (approx. 383.25 days)."
+"The budget available for each cycle can be checked using the commands in "
+":ref:`budget-cycles`, and decreases by approximately 7.14% every 210240 "
+"blocks (approx. 383.25 days)."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:57
+#: ../../docs/user/governance/using.rst:60
 msgid "Object structure"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:59
+#: ../../docs/user/governance/using.rst:62
 msgid "The following information is required to create a proposal:"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:61
+#: ../../docs/user/governance/using.rst:64
 msgid "proposal-name: a unique label, 40 characters or less"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:62
+#: ../../docs/user/governance/using.rst:65
 msgid ""
 "url: a proposer-created webpage or forum post containing detailed proposal "
 "information"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:64
+#: ../../docs/user/governance/using.rst:67
 msgid "payment-count: how many cycles the proposal is requesting payment"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:65
+#: ../../docs/user/governance/using.rst:68
 msgid "block-start: the requested start of proposal payments"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:66
+#: ../../docs/user/governance/using.rst:69
 msgid "dash-address: the address to receive proposal payments"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:67
+#: ../../docs/user/governance/using.rst:70
 msgid "monthly-payment-dash: the requested payment amount"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:70
-msgid "Persistence"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:72
-msgid "Proposals become active one day after submission"
-msgstr ""
-
 #: ../../docs/user/governance/using.rst:73
-msgid ""
-"Proposals will remain visible on the network until they are either "
-"disapproved or the proposal's last payment-cycle is reached"
+msgid "Persistence"
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:75
 msgid ""
-"Approval occurs when yes votes minus no votes equals 10% or more of the "
-"total available votes."
+"Proposals become fully accepted after the proposal fee transaction has six "
+"confirmations"
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:77
 msgid ""
-"Disapproval occurs when no votes minus yes votes equals 10% or more of the "
-"total available votes."
+"Proposals remain on the network until their payment period ends or "
+"masternodes vote to remove them"
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:79
 msgid ""
-"The total available votes is the count of online and responding masternodes "
-"and can be seen by running the command ``masternode count`` in the Dash Core"
-" wallet debug window. A graph of the total masternode count can be found "
-"`here <http://178.254.23.111/~pub/masternode_count.png>`__"
+"Approval occurs when yes votes minus no votes meets the threshold described "
+"under Budgets"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:86
+#: ../../docs/user/governance/using.rst:81
+msgid "Falling below the approval threshold does not remove a proposal"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:82
+msgid ""
+"The total eligible votes comes from registered masternodes that are not "
+"banned for failing to provide service. Regular masternodes count as one vote"
+" each, and evonodes count as four."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:87
 msgid "Templates"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:88
+#: ../../docs/user/governance/using.rst:89
 msgid ""
 "The following two Microsoft Word templates are available from Dash Core "
 "Group to help facilitate standardized proposal submission and updates. Usage"
 " is recommended, but not required."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:92
+#: ../../docs/user/governance/using.rst:93
 msgid ""
 "`Project Proposal Template "
 "<https://github.com/dashpay/docs/raw/master/binary/Dash%20Project%20Proposal%20Template%20v2.0.docx>`_"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:93
+#: ../../docs/user/governance/using.rst:94
 msgid ""
 "`Project Status Update Template "
 "<https://github.com/dashpay/docs/raw/master/binary/Dash%20Project%20Status%20Update%20Template%20v2.0.docx>`_"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:98
+#: ../../docs/user/governance/using.rst:99
 msgid "Budget cycles"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:100
+#: ../../docs/user/governance/using.rst:101
 msgid ""
 "When preparing a proposal, be aware of when the next cycle will occur and "
 "plan accordingly. It is recommended to choose your proposal payment start "
 "block at least one cycle in the future to allow time for discussion and "
-"gathering support and votes. Note that votes will no longer be tallied 1662 "
-"blocks (approximately 3 days) prior to the superblock."
+"gathering support and votes. Vote at least 1662 blocks (approximately 3 "
+"days) before the superblock. After this point, masternodes begin choosing "
+"which proposals to pay, so later votes may not affect the upcoming payment."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:108
-msgid "Block height"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:108
-msgid "Approximate date"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:110
-msgid "1212968"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:110
-msgid "Thu Jan 30 02:38:52 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:112
-msgid "1229584"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:112
-msgid "Sat Feb 29 09:43:54 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:114
-msgid "1246200"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:114
-msgid "Mon Mar 30 16:48:56 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:116
-msgid "1262816"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:116
-msgid "Wed Apr 29 23:53:58 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:118
-msgid "1279432"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:118
-msgid "Sat May 30 06:59:00 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:120
-msgid "1296048"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:120
-msgid "Mon Jun 29 14:04:02 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:122
-msgid "1312664"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:122
-msgid "Wed Jul 29 21:09:04 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:124
-msgid "1329280"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:124
-msgid "Sat Aug 29 04:14:06 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:126
-msgid "1345896"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:126
-msgid "Mon Sep 28 11:19:08 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:128
-msgid "1362512"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:128
-msgid "Wed Oct 28 18:24:10 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:130
-msgid "1379128"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:130
-msgid "Sat Nov 28 01:29:12 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:132
-msgid "1395744"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:132
-msgid "Mon Dec 28 08:34:14 UTC 2020"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:135
+#: ../../docs/user/governance/using.rst:109
 msgid ""
-"You can view the source code for this calculation at this `GitHub gist "
-"<https://gist.github.com/strophy/9eb743f7bc717c17a2e776e461f24c49>`_"
+"To find the next superblock height, run the following command in the Dash "
+"Core wallet console::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:141
+#: ../../docs/user/governance/using.rst:114
+msgid ""
+"The ``nextsuperblock`` field gives the next superblock height. Subsequent "
+"mainnet superblocks occur every 16616 blocks. To check the maximum budget "
+"for a superblock, use that height in the following command::"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:123
 msgid "Creating proposals"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:143
+#: ../../docs/user/governance/using.rst:125
 msgid ""
 "Once you have prepared the text of your proposal and set up a website or "
-"forum post, it is time to submit your proposal to the blockchain for voting."
-" While all tasks involved with creating a budget proposal can be executed "
-"from the Dash Core wallet (:ref:`GUI <proposal-create-core-qt>` or "
-":ref:`console <proposal-create-core-console>`) or the :ref:`Dash Budget "
-"Proposal Generator <dash-budget-proposal-generator>`."
+"forum post, it is time to submit your proposal to the network for voting. "
+"You can create a budget proposal using the Dash Core wallet (:ref:`GUI "
+"<proposal-create-core-qt>` or :ref:`console <proposal-create-core-console>`)"
+" or the :ref:`Dash Budget Proposal Generator <dash-budget-proposal-"
+"generator>`."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:152
+#: ../../docs/user/governance/using.rst:134
 msgid "Dash Core Wallet"
 msgstr "達世幣核心錢包"
 
-#: ../../docs/user/governance/using.rst:154
+#: ../../docs/user/governance/using.rst:136
 msgid ""
 "Dash Core Wallet includes a built-in graphical interface for creating "
 "governance proposals directly from the Governance tab. This provides a user-"
@@ -376,196 +286,142 @@ msgid ""
 "balance to cover the 1 DASH proposal fee plus a small transaction fee."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:160
+#: ../../docs/user/governance/using.rst:142
 msgid "Accessing the Governance tab"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:162
+#: ../../docs/user/governance/using.rst:144
 msgid ""
 "Open your Dash Core Wallet and click on the **Governance** tab. This "
-"displays a list of existing proposals and provides a **Create Proposal** "
-"button in the upper right corner."
+"displays a list of existing proposals and provides **Create Proposal** and "
+"**Resume Proposal** buttons."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:168
+#: ../../docs/user/governance/using.rst:147
+msgid ""
+"The tab also shows the estimated voting deadline for the current superblock "
+"cycle. If your wallet contains masternode voting keys, you can use the **My "
+"Votes** column and the **Votes…** button to review and cast votes. See "
+":ref:`proposal-vote-core-qt` for details."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:155
 msgid ""
 "The Governance tab showing existing proposals and the Create Proposal button"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:171
+#: ../../docs/user/governance/using.rst:158
 msgid "Creating a new proposal"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:173
+#: ../../docs/user/governance/using.rst:160
 msgid ""
 "Click the **Create Proposal** button to open the proposal creation dialog. "
 "Enter your proposal details:"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:176
-msgid "**Proposal name**: A unique identifier"
+#: ../../docs/user/governance/using.rst:163
+msgid "**Proposal name**: A label of 40 characters or less"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:177
-msgid ""
-"**URL**: Link to detailed proposal information (use a URL shortener if "
-"needed)"
+#: ../../docs/user/governance/using.rst:164
+msgid "**Description URL**: Link to detailed proposal information"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:178
+#: ../../docs/user/governance/using.rst:165
 msgid "**Payment address**: The Dash address that will receive payments"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:179
+#: ../../docs/user/governance/using.rst:166
 msgid "**Payment amount**: Amount requested per payment cycle"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:167
+msgid "**Payment date**: Select the first payment"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:168
+msgid "**Payments**: Number of payment cycles requested"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:173
+msgid "Entering proposal details in the creation dialog"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:176
+msgid ""
+"The dialog displays the total amount requested. Check your proposal details "
+"carefully before proceeding. **View JSON** and **View Payload** let you "
+"inspect the data that will be submitted to the network."
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:180
 msgid ""
-"**First payment date**: Select the superblock date for the first payment"
+"Then, click **Create Proposal**, unlock the wallet if prompted, and review "
+"the proposal confirmation screen."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:181
-msgid "**# of payments**: Number of payment cycles requested"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:183
+#: ../../docs/user/governance/using.rst:185
 msgid ""
-"The dialog displays the total amount requested and notes the 1 DASH proposal"
-" fee that will be burned. Click **Next** when all fields are complete."
+"Creating the proposal permanently spends the 1 DASH proposal fee, plus a "
+"transaction fee. The proposal fee cannot be refunded. Verify all proposal "
+"details before proceeding."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:189
-msgid "Entering proposal details in the creation dialog"
+#: ../../docs/user/governance/using.rst:191
+msgid "Proposal create confirmation screen"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:192
-msgid "Validating the proposal"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:194
+#: ../../docs/user/governance/using.rst:193
 msgid ""
-"The wallet will generate and display your proposal data in JSON format along"
-" with the proposal hash. Review the information carefully to ensure "
-"accuracy."
+"Click **Send** on the confirmation dialog to broadcast the fee transaction."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:197
+#: ../../docs/user/governance/using.rst:198
+msgid "Proposal created"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:200
 msgid ""
-"Click **Validate** to check the format of the proposal data. If the data is "
-"valid, click **Next** to proceed to the next step. Otherwise, click **Back**"
-" to adjust your proposal data."
+"After successful creation, the wallet opens a dialog to monitor and "
+"broadcast the proposal. You can return to pending proposals later using "
+"**Resume Proposal** from the Governance tab."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:203
-msgid "Validating the proposal JSON and hash"
+#: ../../docs/user/governance/using.rst:204
+msgid "Broadcasting the proposal"
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:206
-msgid "Preparing the proposal fee"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:210
 msgid ""
-"The following step will create a transaction burning 1 DASH as the proposal "
-"submission fee. This transaction is irreversible once broadcast. Verify all "
-"proposal details are correct before proceeding."
+"The proposal initially shows a **Pending** collateral status. After the fee "
+"transaction has one confirmation, the status changes to **Ready** and the "
+"**Broadcast** button becomes available. Click **Broadcast** to submit the "
+"proposal. A successful submission displays your proposal ID, which you can "
+"use to track voting on the proposal."
 msgstr ""
 
 #: ../../docs/user/governance/using.rst:214
 msgid ""
-"After validation, you will see a screen prompting you to prepare and burn "
-"the 1 DASH proposal fee. This fee is required to prevent spam and is "
-"permanently removed from circulation. Click **Prepare proposal** to create "
-"the fee transaction."
+"The proposal becomes fully accepted by the network after the fee payment has"
+" six confirmations."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:221
-msgid "Proposal fee burn preparation screen"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:223
+#: ../../docs/user/governance/using.rst:218
 msgid ""
-"Click **Yes** on the confirmation dialog to broadcast the fee transaction."
+"You can use the proposal ID to identify your proposal on DashCentral. "
+"Consult the service's current instructions for claiming it."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:228
-msgid "Confirmation dialog for burning the proposal fee"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:230
-msgid "The transaction ID will be generated and displayed in the TxID field."
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:235
-msgid "Transaction ID generated for the proposal fee"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:238
-msgid "Waiting for confirmations"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:240
-msgid ""
-"The wallet will display the confirmation progress for your fee transaction. "
-"One confirmation is required before you can submit the proposal to the "
-"network. After the first confirmation, click the **Next** button to move to "
-"the proposal submission screen."
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:247
-msgid "Waiting for confirmations (1 of 6)"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:250
-msgid "Submitting the proposal"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:252
-msgid ""
-"Click **Submit Proposal** to broadcast your governance object to the "
-"network."
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:257
-msgid "Submitting proposal with 5 of 6 confirmations"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:259
-msgid ""
-"If successful, a message will be displayed with your proposal ID. Click "
-"**OK** to close the message."
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:264
-msgid "Proposal successfully submitted to the network"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:266
-msgid ""
-"The proposal ID will also be shown on the submission screen. The proposal ID"
-" can be used to track voting on the proposal."
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:272
-msgid "Proposal submitted with proposal ID shown"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:276
-msgid ""
-"You can submit your proposal ID to DashCentral to claim ownership and enable"
-" simplified voting for masternodes using DashCentral voting services."
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:282
+#: ../../docs/user/governance/using.rst:224
 msgid "Dash Budget Proposal Generator"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:284
+#: ../../docs/user/governance/using.rst:226
 msgid "https://proposal.dash.org"
 msgstr "https://proposal.dash.org"
 
-#: ../../docs/user/governance/using.rst:286
+#: ../../docs/user/governance/using.rst:228
 msgid ""
 "The `Dash Budget Proposal Generator <https://proposal.dash.org>`__ supports "
 "creating budget proposals on both mainnet and testnet. In the first step, "
@@ -582,11 +438,11 @@ msgid ""
 "been submitted to the blockchain."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:307
+#: ../../docs/user/governance/using.rst:249
 msgid "Steps 1 & 2: Creating your proposal and preparing the command"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:309
+#: ../../docs/user/governance/using.rst:251
 msgid ""
 "Next, the proposal generator will provide you with a command to run from the"
 " console of your Dash Core wallet to prepare your budget proposal governance"
@@ -594,11 +450,11 @@ msgid ""
 "or permanently removed from circulation. This one-time fee protects the "
 "governance system from becoming overwhelmed by spam, poorly thought out "
 "proposals or users not acting in good faith. A small transaction fee is "
-"charged as well, so make sure slightly more than 5 DASH is available in your"
+"charged as well, so make sure slightly more than 1 DASH is available in your"
 " wallet. Many budget proposals request reimbursement of the 1 DASH fee."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:319
+#: ../../docs/user/governance/using.rst:261
 msgid ""
 "First unlock your wallet by clicking **Settings > Unlock wallet**, then open"
 " the console by clicking **Window > Console** and paste the generated "
@@ -607,24 +463,24 @@ msgid ""
 "show a progress bar as it waits for 6 confirmations as follows:"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:332
+#: ../../docs/user/governance/using.rst:274
 msgid ""
 "Step 3: Creating the proposal transaction and waiting for 6 confirmations of"
 " the transaction ID"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:335
+#: ../../docs/user/governance/using.rst:277
 msgid ""
 "Once 6 block confirmations exist, another command will appear to submit the "
 "prepared governance object to the network for voting. Copy and paste this "
 "command, and your governance object ID will appear as follows:"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:345
+#: ../../docs/user/governance/using.rst:287
 msgid "Step 4: Submitting the governance object to the network"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:347
+#: ../../docs/user/governance/using.rst:289
 msgid ""
 "You can use this ID to track voting on the proposal until the budget closes "
 "and you receive your payout. You can also submit the ID to DashCentral to "
@@ -632,32 +488,32 @@ msgid ""
 "DashCentral voting services."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:355
+#: ../../docs/user/governance/using.rst:297
 msgid "Dash Core Wallet Console"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:357
+#: ../../docs/user/governance/using.rst:299
 msgid ""
 "Creating a proposal using the wallet console follows the same process as "
 "using the Dash budget proposal generator, but it requires several additional"
 " steps to manually construct the proposal governance object."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:362
+#: ../../docs/user/governance/using.rst:304
 msgid "Assemble the proposal data"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:364
+#: ../../docs/user/governance/using.rst:306
 msgid ""
 "To prepare a proposal, put the proposal details such as name and payout "
 "address into a JSON object similar to the example shown below."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:379
+#: ../../docs/user/governance/using.rst:321
 msgid "Set the ``type`` field to ``1`` for all proposals."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:381
+#: ../../docs/user/governance/using.rst:323
 msgid ""
 "The ``start_epoch`` and ``end_epoch`` fields are Unix epoch timestamps "
 "indicating the time range in which the proposal can receive payments. "
@@ -668,28 +524,28 @@ msgid ""
 "to convert the start and end dates to the epoch values for these fields."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:390
+#: ../../docs/user/governance/using.rst:332
 msgid "Serialize the proposal data"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:392
+#: ../../docs/user/governance/using.rst:334
 msgid ""
 "The proposal information must be serialized to hex before it can be "
 "submitted to the network. Remove all spaces from the JSON object::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:397
+#: ../../docs/user/governance/using.rst:339
 msgid ""
 "Convert the resulting JSON to its hex equivalent. Sites like "
 "https://codebeautify.org/string-hex-converter provide an easy way to do "
 "this::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:403
+#: ../../docs/user/governance/using.rst:345
 msgid "Prepare the fee transaction"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:405
+#: ../../docs/user/governance/using.rst:347
 msgid ""
 "Finally, open your Dash Core wallet console and use the ``gobject prepare`` "
 "command to complete the proposal preparation and submit the fee transaction "
@@ -697,7 +553,7 @@ msgid ""
 "dash-gobject-prepare>` for additional details."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:411
+#: ../../docs/user/governance/using.rst:353
 msgid ""
 "Running this command will create a transaction burning 1 DASH from the "
 "wallet as the proposal fee. This burn is irreversible. Only run this command"
@@ -705,154 +561,150 @@ msgid ""
 " reversible once sent."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:420
+#: ../../docs/user/governance/using.rst:362
 msgid "``parent-hash`` - set to ``0``"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:421
+#: ../../docs/user/governance/using.rst:363
 msgid "``revision`` - set to ``1``"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:422
+#: ../../docs/user/governance/using.rst:364
 msgid ""
 "``time`` - set to the current Unix epoch time (does not have to be precise)"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:423
+#: ../../docs/user/governance/using.rst:365
 msgid "``data-hex`` - set to the hex string from the previous step"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:425
-#: ../../docs/user/governance/using.rst:451
+#: ../../docs/user/governance/using.rst:367
+#: ../../docs/user/governance/using.rst:395
 msgid "Example command::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:429
+#: ../../docs/user/governance/using.rst:371
 msgid ""
 "The command will execute and respond with a transaction ID for the fee "
 "burn::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:434
+#: ../../docs/user/governance/using.rst:376
 msgid "Submit the proposal"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:436
+#: ../../docs/user/governance/using.rst:378
 msgid ""
 "Once the transaction has six confirmations, use the ``gobject submit`` "
 "command to submit the prepared governance object to the network for voting. "
-"See the :ref:`Core developer documentation <api-rpc-dash-gobject-submit>` "
-"for additional details."
+"Submission after one confirmation is also possible, but the proposal remains"
+" postponed until the fee transaction has six confirmations. See the "
+":ref:`Core developer documentation <api-rpc-dash-gobject-submit>` for "
+"additional details."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:445
+#: ../../docs/user/governance/using.rst:389
 msgid ""
 "``parent-hash`` - use the same value as in the ``gobject prepare`` command"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:446
+#: ../../docs/user/governance/using.rst:390
 msgid ""
 "``revision`` - use the same value as in the ``gobject prepare`` command"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:447
+#: ../../docs/user/governance/using.rst:391
 msgid "``time`` - use the same value as in the ``gobject prepare`` command"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:448
+#: ../../docs/user/governance/using.rst:392
 msgid ""
 "``data-hex`` - use the same value as in the ``gobject prepare`` command"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:449
+#: ../../docs/user/governance/using.rst:393
 msgid ""
 "``fee-txid`` - the transaction ID returned by the ``gobject prepare`` "
 "command in the previous step"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:455
+#: ../../docs/user/governance/using.rst:399
 msgid ""
-"The command will execute and respond with a transaction ID for the proposal "
-"which can be used to track voting on the proposal::"
+"The command will respond with the governance object hash, which can be used "
+"to track voting on the proposal::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:461
+#: ../../docs/user/governance/using.rst:405
 msgid "Voting on proposals"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:463
+#: ../../docs/user/governance/using.rst:407
 msgid ""
-"**You must vote at least three days before the superblock is created or your"
-" vote will not be counted. The exact deadline is 1662 blocks before the "
-"superblock.**"
+"**Vote at least 1662 blocks (approximately three days) before the "
+"superblock. Masternodes begin choosing which proposals to pay at this point,"
+" so later votes may not affect the upcoming payment.**"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:467
+#: ../../docs/user/governance/using.rst:411
 msgid ""
 "Voting on DAO proposals is an important part of operating a masternode. "
 "Since masternodes are heavily invested in Dash, they are expected to "
 "critically appraise proposals each month and vote in a manner they perceive "
-"to be consistent with the best interests of the network. Each masternode may"
-" vote once on each proposal, and the vote can be changed at any time before "
-"the voting deadline. The following sites and tools are available to view and"
-" manage proposals and voting:"
+"to be consistent with the best interests of the network. Each masternode can"
+" vote yes, no or abstain on each proposal. You can normally change your vote"
+" on a proposal once per hour. A regular masternode's vote counts as one "
+"vote, while an evonode's vote counts as four. The following sites and tools "
+"are available to view and manage proposals and voting:"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:475
+#: ../../docs/user/governance/using.rst:420
 msgid "`DashCentral <https://www.dashcentral.org/budget>`__"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:476
-msgid "`Dash Ninja - Governance <https://www.dashninja.pl/governance.html>`__"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:477
+#: ../../docs/user/governance/using.rst:421
 msgid ""
 "`Dash Masternode Tool - Proposals <https://github.com/Bertrand256/dash-"
 "masternode-tool/releases>`__"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:479
+#: ../../docs/user/governance/using.rst:422
+msgid ":ref:`Dash Core wallet Governance tab <proposal-vote-core-qt>`"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:424
 msgid ""
 "For information on how to create a proposal, see :ref:`here <creating-"
 "proposals>`."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:483
+#: ../../docs/user/governance/using.rst:428
 msgid "DashCentral"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:485
+#: ../../docs/user/governance/using.rst:430
 msgid ""
-"Many masternode operators store their password-protected masternode private "
-"key on `DashCentral <https://www.dashcentral.org>`__ to enable simple voting"
-" with a user-friendly interface. The popularity of this site has made it a "
-"common place for discussion of the proposals after they are submitted to the"
-" governance system. To vote from the DashCentral web interface, first add "
-"your masternode private key to your account according to the instructions "
-"here. Note that the masternode private key is not the same as the private "
-"key controlling the 1000 DASH collateral, so there is no risk of losing your"
-" collateral. A separate password is required to unlock the masternode "
-"private key for voting, so the risk of the site operator voting in your name"
-" is minimal."
+"`DashCentral <https://www.dashcentral.org>`__ provides proposal discussion "
+"and voting services. Follow the service's current instructions to configure "
+"voting. Use your masternode's voting key when setting up voting services. "
+"Anyone with access to this key can vote on your behalf."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:497
+#: ../../docs/user/governance/using.rst:434
 msgid ""
 "When you are ready to vote, go to the `budget proposals page "
 "<https://www.dashcentral.org/budget>`_. Simply click to view the proposals, "
 "then click either **Vote YES**, **Vote ABSTAIN** or **Vote NO**."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:505
+#: ../../docs/user/governance/using.rst:442
 msgid "Voting interface on DashCentral"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:508
+#: ../../docs/user/governance/using.rst:445
 msgid "Dash Masternode Tool (DMT)"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:510
+#: ../../docs/user/governance/using.rst:447
 msgid ""
 "If you started your masternode from a hardware wallet using `DMT "
 "<https://github.com/Bertrand256/dash-masternode-tool/releases>`_, you can "
@@ -863,63 +715,140 @@ msgid ""
 "**Vote No** or **Vote Abstain** directly from DMT."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:521
+#: ../../docs/user/governance/using.rst:458
 msgid "Voting interface in DMT"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:526
+#: ../../docs/user/governance/using.rst:463
+msgid "Dash Core wallet Governance tab"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:467
+msgid "Votes can be cast from the Governance tab of the Dash Core wallet."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:469
+msgid ""
+"The Governance tab of the Dash Core wallet can vote with any masternode "
+"whose voting key is in the loaded wallet. Voting is available once the "
+"wallet has finished synchronizing governance data. If the wallet is "
+"encrypted, you will be asked to unlock it when you submit your votes."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:474
+msgid ""
+"The Governance tab shows the estimated voting deadline for the current "
+"superblock cycle above the list of proposals, for example **Voting deadline:"
+" ~3 days left (1728 blocks, block 2345678)**. The estimate is based on the "
+"remaining blocks and the target block time. Votes cast after the deadline "
+"are still relayed, but may not affect the payment for the current cycle."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:480
+msgid ""
+"The **My Votes** column summarizes the current votes cast on each proposal "
+"by the masternodes whose voting keys are in your wallet. Votes are counted "
+"by weight, so an evonode counts as four votes. For example, **4Y, 0N, 0A / 1"
+" unvoted** means that four votes were cast for **Yes** and one vote has not "
+"been cast. Hover over the column to see the vote of each masternode. **No "
+"voting keys** means that the wallet does not contain a voting key for any "
+"eligible masternode."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:488
+msgid "To vote on a proposal:"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:490
+msgid ""
+"Select the proposal and click **Votes…**. Alternatively, right-click the "
+"proposal and click **Vote Yes**, **Vote No** or **Vote Abstain**."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:492
+msgid ""
+"In the **Proposal Votes** dialog, confirm or change the vote outcome in the "
+"dropdown box. The dialog lists each eligible masternode, along with its "
+"voting address, vote weight, current vote, the time of its current vote and "
+"its ProTx hash."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:496
+msgid ""
+"Select the checkbox next to each masternode you want to vote with, or click "
+"**Select All**. The number of selected masternodes and their total vote "
+"weight are shown below the list."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:499
+msgid ""
+"Click the vote button (for example, **Vote Yes**) and unlock the wallet if "
+"prompted."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:505
+msgid "Selecting masternodes to vote with in the Proposal Votes dialog"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:507
+msgid ""
+"Dash Core displays a summary showing how many votes succeeded and lists any "
+"errors. Changing a vote replaces that masternode's previous vote on the "
+"proposal. The network only accepts a changed vote from the same masternode "
+"once per hour."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:515
 msgid "Dash Core wallet or masternode"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:528
+#: ../../docs/user/governance/using.rst:517
 msgid ""
-"If you started your masternode using the Dash Core Wallet (not recommended),"
-" you can vote manually from **Window > Console**, or directly from your "
-"masternode via SSH using ``dash-cli``. First click on the proposal you want "
-"to vote on at either `DashCentral <https://www.dashcentral.org/budget>`__ or"
-" `Dash Ninja <https://www.dashninja.pl/governance.html>`__. You will see a "
-"command for manual voting below the proposal description. Copy and paste the"
-" command and modify it as necessary. As an example, take this proposal from "
-"`Dash Ninja "
-"<https://www.dashninja.pl/proposaldetails.html?proposalhash=6ed741 "
-"8455e07f4b30b99f0d4a24a2b83282e12b26fe3415673ecbea04ff6c9d>`__ (or "
-"`DashCentral "
-"<https://www.dashcentral.org/p/ScalingUpPublicityWithAmandaPMBC>`__). The "
-"voting code for Dash Core Wallet is as follows::"
+"To vote from the Dash Core wallet console or through ``dash-cli``, the "
+"wallet must contain the private key for your masternode's registered voting "
+"address. Unlock an encrypted wallet before voting."
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:547
+#: ../../docs/user/governance/using.rst:521
 msgid ""
-"Note that to vote from your masternode directly, you need to prefix the "
-"command with ``dash-cli``, which is usually found in the ``.dashcore`` "
-"folder. The command should be similar to the following::"
+"Use ``gobject list`` to find proposals and their IDs (shown as hashes)::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:555
+#: ../../docs/user/governance/using.rst:525
 msgid ""
-"Note this command will trigger a vote from all masternodes configured in "
-"``dash.conf``. If you have multiple masternodes each with its own .conf "
-"file, or if you want to vote with only some of your masternodes, you must "
-"change the command from ``vote-many`` to ``vote``. If your vote was "
-"successful, you should see a confirmation message reading **Voted "
-"successfully**."
+"To vote with every valid masternode whose voting key is present in the "
+"wallet, use one of these commands, replacing ``<proposal-hash>`` with the "
+"proposal's actual proposal ID::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:565
-msgid "Voting from the debug console in Dash Core Wallet"
-msgstr ""
-
-#: ../../docs/user/governance/using.rst:567
+#: ../../docs/user/governance/using.rst:533
 msgid ""
-"You can also view a list of proposals in JSON format from the console to "
-"copy and paste the proposal hash for voting as follows::"
+"To vote with one masternode, use ``vote-alias`` and supply its ProTx hash::"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:575
+#: ../../docs/user/governance/using.rst:537
+msgid ""
+"Replace ``yes`` with ``no`` or ``abstain`` as appropriate. The ProTx hash "
+"identifies the masternode registration; it is not the proposal hash."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:540
+msgid ""
+"For command-line use, prefix the command with ``dash-cli`` and run it "
+"against the node with the wallet containing the voting key::"
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:545
+msgid ""
+"Check the response to confirm that your votes succeeded and review any error"
+" messages."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:551
 msgid "Delegating votes"
 msgstr ""
 
-#: ../../docs/user/governance/using.rst:577
+#: ../../docs/user/governance/using.rst:553
 msgid ""
 "Masternodes feature a key designated only for voting, which makes it "
 "possible to delegate your vote to a representative. Simply enter a Dash "
@@ -930,4 +859,10 @@ msgid ""
 "behalf of this masternode owner simply by following the :ref:`Dash Core "
 "voting procedure <dash-core-voting>` described above. No further "
 "configuration is required."
+msgstr ""
+
+#: ../../docs/user/governance/using.rst:563
+msgid ""
+"Delegates can also vote from the :ref:`Governance tab <proposal-vote-core-"
+"qt>` of the Dash Core wallet."
 msgstr ""

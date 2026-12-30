@@ -29,7 +29,7 @@ _Result:_
 | →→→→`hex`                    | string  | Required<br>(0 or more)  | Public key ID, hash160 of the public key, of a public key whose BIP 32 derivation path is missing.                       |
 | →→→`signatures`              | array   | Optional (0 or 1)        | Array containing public key data                                                                                         |
 | →→→→`hex`                    | string  | Required<br>(0 or more)  | Public key ID, hash160 of the public key, of a public key whose signature is missing.                                    |
-| →→→ `"redeemscript" : "hex"` | string  | Optional<br>(0 or 1)     | Hash160 of the redeemScript that is missing.                                                                             |
+| →→→ `"redeemscript" : "hex"` | string  | Optional<br>(0 or 1)     | Hash160 of the redeem script that is missing. |
 | →→ `"next" : "str"`          | string  | Optional<br>(0 or 1)     | Role of the next person that this input needs to go to                                                                   |
 | → `estimated_vsize`          | numeric | Optional (0 or 1)        | Estimated vsize of the final signed transaction                                                                          |
 | → `estimated_feerate`        | numeric | Optional (0 or 1)        | Estimated feerate of the final signed transaction in DASH/kB. Shown only if all UTXO slots in the PSBT have been filled. |
@@ -351,7 +351,7 @@ _Result---the decoded transaction_
 | Name                             | Type         | Presence                | Description                                                                                                                                                                                                                                                                             |
 | -------------------------------- | ------------ | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `result`                         | object       | Required<br>(exactly 1) | An object describing the decoded transaction, or JSON `null` if the transaction could not be decoded                                                                                                                                                                                    |
-| →<br>`tx`                        | string (hex) | Required<br>(exactly 1) | The decoded network-serialized unsigned transaction. The layout is the same as the output of [decoderawtransaction](#decoderawtransaction).                                                                                                                                             |
+| →<br>`tx`                        | object       | Required<br>(exactly 1) | The decoded network-serialized unsigned transaction. The layout is the same as the output of [decoderawtransaction](#decoderawtransaction).                                                                                                                                             |
 | →<br>`unknown`                   | object       | Required<br>(exactly 1) | The unknown global fields                                                                                                                                                                                                                                                               |
 | →→<br>Unknown                    | object       | Required<br>(0 or more) | An unknown key-value pair                                                                                                                                                                                                                                                               |
 | →<br>`inputs`                    | array        | Required<br>(exactly 1) | An array of objects with each object being an input vector (vin) for this transaction                                                                                                                                                                                                   |
@@ -373,9 +373,9 @@ _Result---the decoded transaction_
 | → → → →<br>`hex`                 | string (hex) | Required<br>(exactly 1) | The signature script encoded as hex                                                                                                                                                                                                                                                     |
 | → → →<br>`unknown`               | object       | Optional<br>(0 or more) | The unknown global fields                                                                                                                                                                                                                                                               |
 | → → → →<br>Unknown               | object       | Required<br>(0 or more) | An unknown key-value pair                                                                                                                                                                                                                                                               |
-| →<br>`vout`                      | array        | Required<br>(exactly 1) | An array of objects each describing an output vector (vout) for this transaction.  Output objects will have the same order within the array as they have in the transaction, so the first output listed will be output 0                                                                |
+| →<br>`outputs`                   | array        | Required<br>(exactly 1) | An array of objects, one per transaction output, holding the PSBT output data. Output objects will have the same order within the array as they have in the transaction, so the first output listed will be output 0                                                                    |
 | → →<br>Output                    | object       | Required<br>(1 or more) | An object describing one of this transaction's outputs                                                                                                                                                                                                                                  |
-| → → →<br>`redeem_script`         | object       | Required<br>(exactly 1) | An object describing the pubkey script                                                                                                                                                                                                                                                  |
+| → → →<br>`redeem_script`         | object       | Optional<br>(0 or 1)    | An object describing the pubkey script                                                                                                                                                                                                                                                  |
 | → → → →<br>`asm`                 | string       | Required<br>(exactly 1) | The pubkey script in decoded form with non-data-pushing opcodes listed                                                                                                                                                                                                                  |
 | → → → →<br>`hex`                 | string (hex) | Required<br>(exactly 1) | The pubkey script encoded as hex                                                                                                                                                                                                                                                        |
 | → → → →<br>`type`                | string       | Optional<br>(0 or 1)    | The type of script.  This will be one of the following:<br>• `pubkey` for a P2PK script<br>• `pubkeyhash` for a P2PKH script<br>• `scripthash` for a P2SH script<br>• `multisig` for a bare multisig script<br>• `nulldata` for nulldata scripts<br>• `nonstandard` for unknown scripts |
@@ -522,10 +522,6 @@ _Result---the decoded transaction_
 | → → → →<br>`asm`        | string         | Required<br>(exactly 1) | The signature script in decoded form with non-data-pushing opcodes listed                                                                                                                                                                                                                                                        |
 | → → → →<br>`hex`        | string (hex)   | Required<br>(exactly 1) | The signature script encoded as hex                                                                                                                                                                                                                                                                                              |
 | → → →<br>`coinbase`     | string (hex)   | Optional<br>(0 or 1)    | The coinbase (similar to the hex field of a scriptSig) encoded as hex.  Only present if this is a coinbase transaction                                                                                                                                                                                                           |
-| → → →<br>`value`        | number (Dash)  | Optional<br>(exactly 1) | The number of Dash paid to this output.  May be `0`.<br><br>Only present if `spentindex` enabled                                                                                                                                                                                                                                 |
-| → → →<br>`valueSat`     | number (duffs) | Optional<br>(exactly 1) | The number of duffs paid to this output.  May be `0`.<br><br>Only present if `spentindex` enabled                                                                                                                                                                                                                                |
-| → → → →<br>`addresses`  | string : array | Optional<br>(0 or 1)    | The P2PKH or P2SH addresses used in this transaction, or the computed P2PKH address of any pubkeys in this transaction.  This array will not be returned for `nulldata` or `nonstandard` script types.<br><br>Only present if `spentindex` enabled                                                                               |
-| → → → → →<br>Address    | string         | Required<br>(1 or more) | A P2PKH or P2SH address                                                                                                                                                                                                                                                                                                          |
 | → → →<br>`sequence`     | number (int)   | Required<br>(exactly 1) | The input sequence number                                                                                                                                                                                                                                                                                                        |
 | →<br>`vout`             | array          | Required<br>(exactly 1) | An array of objects each describing an output vector (vout) for this transaction.  Output objects will have the same order within the array as they have in the transaction, so the first output listed will be output 0                                                                                                         |
 | → →<br>Output           | object         | Required<br>(1 or more) | An object describing one of this transaction's outputs                                                                                                                                                                                                                                                                           |
@@ -536,10 +532,12 @@ _Result---the decoded transaction_
 | → → → →<br>`asm`        | string         | Required<br>(exactly 1) | The pubkey script in decoded form with non-data-pushing opcodes listed                                                                                                                                                                                                                                                           |
 | → → → →<br>`desc`       | string         | Required<br>(exactly 1) | **Added in Dash Core 23.0.0**<br>Inferred descriptor for the output |
 | → → → →<br>`hex`        | string (hex)   | Required<br>(exactly 1) | The pubkey script encoded as hex                                                                                                                                                                                                                                                                                                 |
-| → → → →<br>`type`       | string         | Optional<br>(0 or 1)    | The type of script.  This will be one of the following:<br>• `pubkey` for a P2PK script<br>• `pubkeyhash` for a P2PKH script<br>• `scripthash` for a P2SH script<br>• `multisig` for a bare multisig script<br>• `nulldata` for nulldata scripts<br>• `nonstandard` for unknown scripts                                          |
-| → → →<br>`address` | string | Optional<br>(0 or 1) | Dash address (only if a well-defined address exists) |
+| → → → →<br>`type`       | string         | Required<br>(exactly 1) | The type of script.  This will be one of the following:<br>• `pubkey` for a P2PK script<br>• `pubkeyhash` for a P2PKH script<br>• `scripthash` for a P2SH script<br>• `multisig` for a bare multisig script<br>• `nulldata` for nulldata scripts<br>• `nonstandard` for unknown scripts                                          |
+| → → → →<br>`address` | string | Optional<br>(0 or 1) | Dash address (only if a well-defined address exists) |
 | →<br>`extraPayloadSize` | number (int)   | Optional<br>(0 or 1)    | _Added in Dash Core 0.13.0.0_<br><br>Size of the DIP2 extra payload. Only present if it's a DIP2 special transaction                                                                                                                                                                                                             |
 | →<br>`extraPayload`     | string (hex)   | Optional<br>(0 or 1)    | _Added in Dash Core 0.13.0.0_<br><br>Hex encoded DIP2 extra payload data. Only present if it's a DIP2 special transaction                                                                                                                                                                                                        |
+| →<br>Payload object | object | Optional<br>(0 or 1) | The decoded special transaction payload, named after the transaction type (for example, `proRegTx` or `cbTx`). Only present if it's a DIP2 special transaction. See [Special Transactions](../reference/transactions-special-transactions.md) |
+| →<br>`instanceHash` | string (hex) | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Full-serialization hash distinguishing this re-signed instance of the withdrawal; the txid is shared by all instances. Only present for version 2 Asset Unlock special TXs |
 
 _Example from Dash Core 23.0.0_
 
@@ -692,11 +690,11 @@ _Result---the decoded script_
 | `result`         | object       | Required<br>(exactly 1) | An object describing the decoded script, or JSON `null` if the script could not be decoded                                                                                                                                                    |
 | →<br>`asm`       | string       | Required<br>(exactly 1) | The redeem script in decoded form with non-data-pushing opcodes listed.  May be empty                                                                                                                                                         |
 | →<br>`desc`      | string       | Required<br>(exactly 1) | **Added in Dash Core 23.0.0**<br>Inferred descriptor for the script |
-| →<br>`type`      | string       | Optional<br>(0 or 1)    | The type of script.  This will be one of the following:<br>• `pubkey` for a P2PK script inside P2SH<br>• `pubkeyhash` for a P2PKH script inside P2SH<br>• `multisig` for a multisig script inside P2SH<br>• `nonstandard` for unknown scripts |
+| →<br>`type`      | string       | Required<br>(exactly 1) | The type of script.  This will be one of the following:<br>• `pubkey` for a P2PK script inside P2SH<br>• `pubkeyhash` for a P2PKH script inside P2SH<br>• `scripthash` for a P2SH script<br>• `multisig` for a multisig script inside P2SH<br>• `nulldata` for a null data (`OP_RETURN`) script<br>• `nonstandard` for unknown scripts |
 | →<br>`address`   | string       | Optional<br>(0 or 1)    | The Dash address (only if a well-defined address exists) |
 | →<br>`reqSigs`   | number (int) | Optional<br>(0 or 1)    | **Removed in Dash Core 23.0.0** (previously deprecated in 21.0.0) |
 | →<br>`addresses` | array        | Optional<br>(0 or 1)    | **Removed in Dash Core 23.0.0** (previously deprecated in 21.0.0) |
-| →<br>`p2sh`      | string (hex) | Optional<br>(0 or 1)    | **Removed in Dash Core 23.0.0** |
+| →<br>`p2sh`      | string       | Optional<br>(0 or 1)    | Address of P2SH script wrapping this redeem script (not returned for types that should not be wrapped) |
 
 _Example from Dash Core 23.0.0_
 
@@ -723,6 +721,77 @@ Result:
 _See also:_
 
 * [CreateMultiSig](../api/remote-procedure-calls-util.md#createmultisig): creates a P2SH multi-signature address.
+
+## DescriptorProcessPSBT
+
+:::{versionadded} 24.1.0
+:::
+
+The [`descriptorprocesspsbt` RPC](../api/remote-procedure-calls-raw-transactions.md#descriptorprocesspsbt) updates all inputs in a PSBT with information from output descriptors, the UTXO set or the mempool. Then, it signs the inputs we are able to with information from the output descriptors.
+
+_Parameter #1---PSBT_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `psbt` | string (base64) | Required<br>(exactly 1) | The transaction base64 string |
+
+_Parameter #2---descriptors_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `descriptors` | array | Required<br>(exactly 1) | An array of either strings or objects |
+| →<br>Descriptor | string | Optional<br>(0 or more) | An output descriptor |
+| →<br>Descriptor object | object | Optional<br>(0 or more) | An object with an output descriptor and extra information |
+| → →<br>`desc` | string | Required<br>(exactly 1) | An output descriptor |
+| → →<br>`range` | number or array | Optional<br>(0 or 1) | Up to what index HD chains should be explored (either end or `[begin,end]`). Default: `1000` |
+
+_Parameter #3---signature hash type_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `sighashtype` | string | Optional<br>(0 or 1) | The signature hash type to sign with if not specified by the PSBT. Must be one of:<br>`ALL`<br>`NONE`<br>`SINGLE`<br>`ALL\|ANYONECANPAY`<br>`NONE\|ANYONECANPAY`<br>`SINGLE\|ANYONECANPAY`<br>Default: `ALL` |
+
+_Parameter #4---BIP 32 derivation paths_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `bip32derivs` | bool | Optional<br>(0 or 1) | Include BIP 32 derivation paths for public keys if we know them. Default: `true` |
+
+_Parameter #5---finalize_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `finalize` | bool | Optional<br>(0 or 1) | Also finalize inputs if possible. Default: `true` |
+
+_Result---the processed PSBT_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | The processed PSBT |
+| →<br>`psbt` | string (base64) | Required<br>(exactly 1) | The base64-encoded partially signed transaction |
+| →<br>`complete` | bool | Required<br>(exactly 1) | If the transaction has a complete set of signatures |
+| →<br>`hex` | string (hex) | Optional<br>(0 or 1) | The hex-encoded network transaction if complete |
+
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest descriptorprocesspsbt cHNidP8BAFUCAAAAAeISi7j9RFJaNt4U+M6c1Bql1TMFU9vt6gxJei2u/WM9AAAAAAD/////ARhwO6QLAAAAGXapFDotQUWk8JhSOz6BJ/Hah8/FW455iKwAAAAAAAAA '["pkh(cMvdAragzPXRBtuZ1bLqYP3gSMmYddKyXPA24hxjRSChpd7hk9JV)"]'
+```
+
+Result:
+
+```json
+{
+  "psbt": "cHNidP8BAFUCAAAAAeISi7j9RFJaNt4U+M6c1Bql1TMFU9vt6gxJei2u/WM9AAAAAAD/////ARhwO6QLAAAAGXapFDotQUWk8JhSOz6BJ/Hah8/FW455iKwAAAAAAAEAVwIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AlMA/////wEAdDukCwAAABl2qRQyrplnnqhDCfgDc2kc8rt7DamuFoisAAAAAAEHakcwRAIgYXqogo0slDh75mF6I4GC8UbEZJsWDJpn3GYK+KqhaB4CIBo5+TPrjo8W7GI4qdIqy9S+RI1SiIr7jszjSk22u4k3ASECzeiKi2f4WqCN+vDBBxTVr0MbiQnqWi2kVRWE41M7YhsAAA==",
+  "complete": true,
+  "hex": "0200000001e2128bb8fd44525a36de14f8ce9cd41aa5d5330553dbedea0c497a2daefd633d000000006a4730440220617aa8828d2c94387be6617a238182f146c4649b160c9a67dc660af8aaa1681e02201a39f933eb8e8f16ec6238a9d22acbd4be448d52888afb8ecce34a4db6bb8937012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff0118703ba40b0000001976a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac00000000"
+}
+```
+
+_See also:_
+
+* [UTXOUpdatePSBT](../api/remote-procedure-calls-raw-transactions.md#utxoupdatepsbt): updates a PSBT with data from output descriptors, the UTXO set, txindex, or the mempool.
+* [WalletProcessPSBT](../api/remote-procedure-calls-wallet.md#walletprocesspsbt): updates a PSBT with input information from a wallet and then allows the signing of inputs.
 
 ## FinalizePSBT
 
@@ -797,12 +866,16 @@ Note: For backwards compatibility, passing in a `true` instead of an object will
 
 | Name                           | Type               | Presence                | Description|
 | ------------------------------ | ------------------ | ----------------------- | ---------- |
-| Options                        | Object             | Optional<br>(0 or 1)    | Additional options. For backward compatibility: passing in a true instead of an object will result in {"includeWatching":true} |
+| Options                        | Object             | Optional<br>(0 or 1)    | **Updated in Dash Core 24.1.0**<br>Options object that can be used to pass named arguments, listed below. For backward compatibility: passing in a true instead of an object will result in {"includeWatching":true} |
 | → <br>`add_inputs`             | bool               | Optional<br>(0 or 1)    | If inputs are specified, automatically include more if they are not enough. Defaults to `true`. |
+| → <br>`include_unsafe`         | bool               | Optional<br>(0 or 1)    | Include inputs that are not safe to spend (unconfirmed transactions from outside keys and unconfirmed replacement transactions). Defaults to `false`.<br>Warning: the resulting transaction may become invalid if one of the unsafe inputs disappears. If that happens, you will need to fund the transaction with different inputs and republish it. |
+| → <br>`minconf`                | numeric (int)      | Optional<br>(0 or 1)    | **Added in Dash Core 24.0.0**<br>If `add_inputs` is specified, require inputs with at least this many confirmations. Defaults to `0`. |
+| → <br>`maxconf`                | numeric (int)      | Optional<br>(0 or 1)    | **Added in Dash Core 24.0.0**<br>If `add_inputs` is specified, require inputs with at most this many confirmations. |
 | → <br>`changeAddress`          | string             | Optional<br>(0 or 1)    | **Updated in Dash Core 23.0.0**<br><br>The address to receive the change. If not set, the address is chosen automatically |
-| → <br>`changePosition`         | nummeric (int)     | Optional<br>(0 or 1)    | The index of the change output. If not set, the change position is randomly chosen |
-| `includeWatching`              | bool               | Optional<br>(0 or 1)    | Inputs from watch-only addresses are also considered. The default is `false` for non-watching-only wallets and `true` for watching-only wallets                                                                           |
-| → <br>`lockUnspent`            | bool               | Optional<br>(0 or 1)    | The selected outputs are locked after running the rpc call. The default is `false`. This applies to manually selected coins also since Dash Core 20.1.0. |
+| → <br>`changePosition` | numeric (int) | Optional<br>(0 or 1)    | The index of the change output. If not set, the change position is randomly chosen |
+| → <br>`includeWatching` | bool | Optional<br>(0 or 1)    | Inputs from watch-only addresses are also considered. The default is `false` for non-watching-only wallets and `true` for watching-only wallets                                                                           |
+| → <br>`lockUnspents`           | bool               | Optional<br>(0 or 1)    | The selected outputs are locked after running the rpc call. The default is `false`. This applies to manually selected coins also since Dash Core 20.1.0. |
+| → <br>`fee_rate`               | numeric or string  | Optional<br>(0 or 1)    | Specify a fee rate in duff/B. If not set, falls back to wallet fee estimation |
 | → <br>`feeRate`                | numeric (bitcoins) | Optional<br>(0 or 1)    | The specific feerate  you are willing to pay (BTC per KB). If not set, the wallet determines the fee |
 | → <br>`subtractFeeFromOutputs` | array              | Optional<br>(0 or 1)    | A json array of integers. The fee will be equally deducted from the amount of each specified output. The outputs are specified by their zero-based index, before any change output is added.                              |
 | → →<br>Output index            | numeric (int)      | Optional<br>(0 or more) | A output index number (vout) from which the fee should be subtracted. If multiple vouts are provided, the total fee will be divided by the number of vouts listed and each vout will have that amount subtracted from it. |
@@ -811,8 +884,9 @@ Note: For backwards compatibility, passing in a `true` instead of an object will
 | → → →<br>`txid`                | string (hex)       | Required<br>(exactly 1) | The transaction id |
 | → → →<br>`vout`                | numeric (int)      | Required<br>(exactly 1) | The output index |
 | → → →<br>`size`                | numeric (int)      | Required<br>(exactly 1) | The maximum size for this input, including the size of the outpoint and sequence number. Note that serialized signature sizes are not guaranteed to be consistent, so the maximum DER signatures size of 73 bytes should be used when considering ECDSA signatures. |
-| → <br>`conf_target`            | numberic (int)     | Optional<br>(0 or 1)    | Confirmation target (in blocks), or fee rate (for DASH/kB or duff/B estimate modes) |
-| → <br>`estimate_mode`          | string             | Optional<br>(0 or 1)    | The fee estimate mode, must be one of (case insensitive):<br>`unset`<br>`economical`<br>`conservative`<br>`DASH/kB`<br>`duff/B` |
+| → <br>`use_cj`                 | bool               | Optional<br>(0 or 1)    | **Added in Dash Core 24.0.0**<br>Use CoinJoin funds only. Defaults to `false`. |
+| → <br>`conf_target` | numeric (int) | Optional<br>(0 or 1) | Confirmation target (in blocks) |
+| → <br>`estimate_mode`          | string             | Optional<br>(0 or 1)    | The fee estimate mode, must be one of (case insensitive):<br>`unset`<br>`economical`<br>`conservative` |
 | → <br>`solving_data`           | object             | Optional<br>(0 or 1)    | **Added in Dash Core 23.0.0**<br><br>Keys and scripts needed for producing a final transaction with a dummy signature. Used for fee estimation during coin selection. |
 | → → <br>`pubkeys`              | array              | Optional<br>(0 or 1)    | Public keys involved in this transaction |
 | → → →<br>pubkey                | string             | Optional<br>(0 or more) | A public key |
@@ -867,7 +941,7 @@ _Parameters_
 
 | Name    | Type  | Presence | Description |
 | ------- | ----- | -------- | ----------- |
-| Indexes | array | Required | An array of Asset Unlock indexes (no more than 100). Each element is a numeric Asset Unlock index. |
+| Indexes | array | Required | An array of Asset Unlock indexes (no more than 100). Each element is an Asset Unlock index passed as a string (for example `"1"`); JSON numbers are rejected. |
 | height | numeric | Optional (0 or 1) | The maximum block height to check. If not specified, the chain's tip is used. |
 
 _Result---Status of the Asset Unlock indexes_
@@ -878,6 +952,7 @@ _Result---Status of the Asset Unlock indexes_
 | → Index data | object | Required<br>(1 or more) | Details for an Asset Unlock index |
 | → → <br>index | numeric | Required<br>(Exactly 1) | The Asset Unlock index |
 | → → <br>status | string | Required<br>(Exactly 1) | Status of the Asset Unlock index. The possible outcomes per each index are:<br>- `chainlocked`: If the Asset Unlock index is mined on a ChainLocked block or up to the given block height.<br>- `mined`: If no ChainLock information is available for the mined Asset Unlock index.<br>- `mempooled`: If the Asset Unlock index is in the mempool.<br>- `unknown`: If none of the above are valid.<br>Note: If a specific block height is passed on request, then only `chainlocked` and `unknown` outcomes are possible. |
+| → → <br>instantlock | bool | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Whether the mempooled Asset Unlock transaction is InstantSend-locked (only for status `mempooled`) |
 
 _Example from Dash Core 20.1.0_
 
@@ -985,11 +1060,11 @@ _Parameter #1---the TXID of the transaction to get_
 | ---- | ------------ | ----------------------- | -------------------------------------------------------------------- |
 | TXID | string (hex) | Required<br>(exactly 1) | The TXID of the transaction to get, encoded as hex in RPC byte order |
 
-_Parameter #2---whether to get the serialized or decoded transaction_
+_Parameter #2---the verbosity level of the result_
 
-| Name    | Type | Presence             | Description                                                                                                                                                                                                                                |
-| ------- | ---- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbose | bool | Optional<br>(0 or 1) | _Updated in Dash Core 0.12.3 / Bitcoin Core 0.14.0_<br><br>Set to `false` (the default) to return the serialized transaction as hex.  Set to `true` to return a decoded transaction in JSON.  Before 0.12.3, use `0` and `1`, respectively |
+| Name        | Type         | Presence             | Description |
+| ----------- | ------------ | -------------------- | ----------- |
+| `verbosity` | number (int) | Optional<br>(0 or 1) | **Updated in Dash Core 24.0.0** (renamed from `verbose`)<br>`0` (the default) for hex-encoded data, `1` for a JSON object, and `2` for JSON object with fee and prevout. For backwards compatibility, `false` and `true` are still accepted as `0` and `1` |
 
 _Parameter #3---hash of a block to look in for the transaction_
 
@@ -1007,7 +1082,7 @@ _Result (if transaction not found)---`null`_
 .. _rpc-raw-txs-getrawtx-hex:
 ```
 
-_Result (if verbose=`false`)---the serialized transaction_
+_Result (if verbosity=`0`)---the serialized transaction_
 
 | Name     | Type         | Presence                | Description                                                                          |
 | -------- | ------------ | ----------------------- | ------------------------------------------------------------------------------------ |
@@ -1017,12 +1092,12 @@ _Result (if verbose=`false`)---the serialized transaction_
 .. _rpc-raw-txs-getrawtx-decoded:
 ```
 
-_Result (if verbose=`true`)---the decoded transaction_
+_Result (if verbosity=`1`)---the decoded transaction_
 
 | Name                        | Type           | Presence                | Description                                                                                                                                                                                                                                                                                                                      |
 | --------------------------- | -------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `result`                    | object         | Required<br>(exactly 1) | If the transaction was found, this will be an object describing it                                                                                                                                                                                                                                                               |
-| →<br>`in_active_chain`      | bool           | Optional<br>(0 or 1)    | ) Whether specified block is in the active chain or not (only present with explicit `blockhash` argument) |
+| →<br>`in_active_chain`      | bool           | Optional<br>(0 or 1)    | Whether specified block is in the active chain or not (only present with explicit `blockhash` argument) |
 | →<br>`txid`                 | string (hex)   | Required<br>(exactly 1) | The transaction's TXID encoded as hex in RPC byte order                                                                                                                                                                                                                                                                          |
 | →<br>`size`                 | number (int)   | Required<br>(exactly 1) | _Added in Bitcoin Core 0.12.0_<br><br>The serialized transaction size                                                                                                                                                                                                                                                            |
 | →<br>`version`              | number (int)   | Required<br>(exactly 1) | The transaction format version number                                                                                                                                                                                                                                                                                            |
@@ -1036,10 +1111,9 @@ _Result (if verbose=`true`)---the decoded transaction_
 | → → → →<br>`asm`            | string         | Required<br>(exactly 1) | The signature script in decoded form with non-data-pushing opcodes listed                                                                                                                                                                                                                                                        |
 | → → → →<br>`hex`            | string (hex)   | Required<br>(exactly 1) | The signature script encoded as hex                                                                                                                                                                                                                                                                                              |
 | → → →<br>`coinbase`         | string (hex)   | Optional<br>(0 or 1)    | The coinbase (similar to the hex field of a scriptSig) encoded as hex.  Only present if this is a coinbase transaction                                                                                                                                                                                                           |
-| → → →<br>`value`            | number (Dash)  | Optional<br>(exactly 1) | The number of Dash paid to this output.  May be `0`.<br><br>Only present if `spentindex` enabled                                                                                                                                                                                                                                 |
-| → → →<br>`valueSat`         | number (duffs) | Optional<br>(exactly 1) | The number of duffs paid to this output.  May be `0`.<br><br>Only present if `spentindex` enabled                                                                                                                                                                                                                                |
-| → → → →<br>`addresses`      | string : array | Optional<br>(0 or 1)    | The P2PKH or P2SH addresses used in this transaction, or the computed P2PKH address of any pubkeys in this transaction.  This array will not be returned for `nulldata` or `nonstandard` script types.<br><br>Only present if `spentindex` enabled                                                                               |
-| → → → → →<br>Address        | string         | Required<br>(1 or more) | A P2PKH or P2SH address                                                                                                                                                                                                                                                                                                          |
+| → → →<br>`value`            | number (Dash)  | Optional<br>(0 or 1)    | The number of Dash paid to this output.  May be `0`.<br><br>Only present if `spentindex` enabled                                                                                                                                                                                                                                 |
+| → → →<br>`valueSat`         | number (duffs) | Optional<br>(0 or 1)    | The number of duffs paid to this output.  May be `0`.<br><br>Only present if `spentindex` enabled                                                                                                                                                                                                                                |
+| → → →<br>`address` | string | Optional<br>(0 or 1) | The Dash address of the spent output (only if spentindex is enabled and a well-defined address exists) |
 | → → →<br>`sequence`         | number (int)   | Required<br>(exactly 1) | The input sequence number                                                                                                                                                                                                                                                                                                        |
 | →<br>`vout`                 | array          | Required<br>(exactly 1) | An array of objects each describing an output vector (vout) for this transaction.  Output objects will have the same order within the array as they have in the transaction, so the first output listed will be output 0                                                                                                         |
 | → →<br>Output               | object         | Required<br>(1 or more) | An object describing one of this transaction's outputs                                                                                                                                                                                                                                                                           |
@@ -1050,10 +1124,15 @@ _Result (if verbose=`true`)---the decoded transaction_
 | → → → →<br>`asm`            | string         | Required<br>(exactly 1) | The pubkey script in decoded form with non-data-pushing opcodes listed                                                                                                                                                                                                                                                           |
 | → → → →<br>`desc`           | string         | Required<br>(exactly 1) | **Added in Dash Core 23.0.0**<br>Inferred descriptor for the output |
 | → → → →<br>`hex`            | string (hex)   | Required<br>(exactly 1) | The pubkey script encoded as hex                                                                                                                                                                                                                                                                                                 |
-| → → → →<br>`type`           | string         | Optional<br>(0 or 1)    | The type of script.  This will be one of the following:<br>• `pubkey` for a P2PK script<br>• `pubkeyhash` for a P2PKH script<br>• `scripthash` for a P2SH script<br>• `multisig` for a bare multisig script<br>• `nulldata` for nulldata scripts<br>• `nonstandard` for unknown scripts                                          |
-| → → →<br>`address` | string | Optional<br>(0 or 1) | Dash address (only if a well-defined address exists) |
+| → → → →<br>`type`           | string         | Required<br>(exactly 1) | The type of script.  This will be one of the following:<br>• `pubkey` for a P2PK script<br>• `pubkeyhash` for a P2PKH script<br>• `scripthash` for a P2SH script<br>• `multisig` for a bare multisig script<br>• `nulldata` for nulldata scripts<br>• `nonstandard` for unknown scripts                                          |
+| → → → →<br>`address` | string | Optional<br>(0 or 1) | Dash address (only if a well-defined address exists) |
+| → → →<br>`spentTxId` | string (hex) | Optional<br>(0 or 1) | The transaction id that spent this output (only if spentindex is enabled) |
+| → → →<br>`spentIndex` | number (int) | Optional<br>(0 or 1) | The input index of the spending transaction (only if spentindex is enabled) |
+| → → →<br>`spentHeight` | number (int) | Optional<br>(0 or 1) | The block height of the spending transaction, or `-1` if the spending transaction is in the mempool (only if spentindex is enabled) |
 | →<br>`extraPayloadSize`     | number (int)   | Optional<br>(0 or 1)    | _Added in Dash Core 0.13.0.0_<br><br>Size of the DIP2 extra payload. Only present if it's a DIP2 special transaction                                                                                                                                                                                                             |
 | →<br>`extraPayload`         | string (hex)   | Optional<br>(0 or 1)    | _Added in Dash Core 0.13.0.0_<br><br>Hex encoded DIP2 extra payload data. Only present if it's a DIP2 special transaction                                                                                                                                                                                                        |
+| →<br>Payload object | object | Optional<br>(0 or 1) | The decoded special transaction payload, named after the transaction type (for example, `proRegTx` or `cbTx`). Only present if it's a DIP2 special transaction. See [Special Transactions](../reference/transactions-special-transactions.md) |
+| →<br>`instanceHash` | string (hex) | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Full-serialization hash distinguishing this re-signed instance of the withdrawal; the txid is shared by all instances. Only present for version 2 Asset Unlock special TXs |
 | →<br>`hex`                  | string (hex)   | Required<br>(exactly 1) | The serialized, hex-encoded data for the provided `txid`                                                                                                                                                                                                                                                                         |
 | →<br>`blockhash`            | string (hex)   | Optional<br>(0 or 1)    | If the transaction has been included in a block on the local best block chain, this is the hash of that block encoded as hex in RPC byte order                                                                                                                                                                                   |
 | →<br>`height`               | number (int)   | Optional<br>(0 or 1)    |  If the transaction has been included in a block on the local best block chain, this is the block height where the transaction was mined.  Otherwise, this is `-1`. Not shown for mempool transactions. |
@@ -1063,6 +1142,29 @@ _Result (if verbose=`true`)---the decoded transaction_
 | →<br>`instantlock`          | bool           | Required<br>(exactly 1) | If set to `true`, this transaction is either protected by an [InstantSend](../resources/glossary.md#instantsend) lock or it is in a block that has received a [ChainLock](../resources/glossary.md#chainlock) |
 | →<br>`instantlock_internal` | bool           | Required<br>(exactly 1) | If set to `true`, this transaction has an [InstantSend](../resources/glossary.md#instantsend) lock |
 | →<br>`chainlock`            | bool           | Required<br>(exactly 1) | If set to `true`, this transaction is in a block that is locked (not susceptible to a chain re-org)                                                                                                                                                                                           |
+
+_Result (if verbosity=`2`)---the decoded transaction with fee and prevout information_
+
+**Added in Dash Core 24.0.0**
+
+Same output as verbosity = `1`, plus the following fields. If block undo data is not available (for example, for mempool transactions, coinbase transactions, or pruned blocks), the result is the same as verbosity = `1`.
+
+| Name                          | Type          | Presence                | Description |
+| ----------------------------- | ------------- | ----------------------- | ----------- |
+| `result`                      | object        | Required<br>(exactly 1) | If the transaction was found, this will be an object describing it |
+| →<br>`fee`                    | number (Dash) | Optional<br>(0 or 1)    | Transaction fee in DASH, omitted if block undo data is not available |
+| →<br>`vin`                    | array         | Required<br>(exactly 1) | An array of objects with each object being an input vector (vin) for this transaction |
+| → →<br>Input                  | object        | Required<br>(1 or more) | Same output as verbosity = `1`, plus `prevout` |
+| → → →<br>`prevout`            | object        | Optional<br>(0 or 1)    | The previous output, omitted if block undo data is not available |
+| → → → →<br>`generated`        | bool          | Required<br>(exactly 1) | Coinbase or not |
+| → → → →<br>`height`           | number (int)  | Required<br>(exactly 1) | The height of the prevout |
+| → → → →<br>`value`            | number (Dash) | Required<br>(exactly 1) | The value in DASH |
+| → → → →<br>`scriptPubKey`     | object        | Required<br>(exactly 1) | An object describing the pubkey script |
+| → → → → →<br>`asm`            | string        | Required<br>(exactly 1) | Disassembly of the public key script |
+| → → → → →<br>`desc`           | string        | Required<br>(exactly 1) | Inferred descriptor for the output |
+| → → → → →<br>`hex`            | string (hex)  | Required<br>(exactly 1) | The raw public key script bytes, hex-encoded |
+| → → → → →<br>`address`        | string        | Optional<br>(0 or 1)    | The Dash address (only if a well-defined address exists) |
+| → → → → →<br>`type`           | string        | Required<br>(exactly 1) | The type, eg 'pubkeyhash' |
 
 _Examples from Dash Core 23.0.0_
 
@@ -1269,31 +1371,31 @@ _Parameter #1---block hashes and transaction hash list_
 |→<br>Block Hash | array | Required<br>(1 or more) | The block hash and the list of transaction ids to fetch. Note: if a block hash of `0` is provided, mempool transactions will be returned. |
 |→ →<br>Transaction ID | string | Required<br>(1 or more) | A transaction ID |
 
-_Parameter #2---whether to get the serialized or decoded transaction_
+_Parameter #2---the verbosity level of the result_
 
-| Name    | Type | Presence             | Description |
-| ------- | ---- | -------------------- | ----------- |
-| Verbose | bool | Optional<br>(0 or 1) | Set to `false` (the default) to return the serialized transaction as hex.  Set to `true` to return a decoded transaction in JSON. |
+| Name        | Type         | Presence             | Description |
+| ----------- | ------------ | -------------------- | ----------- |
+| `verbosity` | number (int) | Optional<br>(0 or 1) | **Updated in Dash Core 24.0.0** (renamed from `verbose`)<br>`0` (the default) for hex-encoded data, otherwise a JSON object. For backwards compatibility, `false` and `true` are still accepted as `0` and `1` |
 
-_Result (if transactions not found)---`null`_
+_Result (if transactions not found)---`"None"` values_
 
 | Name     | Type | Presence                | Description |
 | -------- | ---- | ----------------------- | ----------- |
-| `result` | null | Required<br>(exactly 1) | If no transactions were found, the result will be JSON `null`.  This can occur because the transactions don't exist in the block chain or memory pool, or because it isn't part of the transaction index.  See the Dash Core `-help` entry for `-txindex` |
+| `result` | object | Required<br>(exactly 1) | If none of the requested transactions were found, the result is still an object, with each requested transaction ID mapped to the string `"None"` (not JSON `null`).  This can occur because the transactions don't exist in the block chain or memory pool, or because it isn't part of the transaction index.  See the Dash Core `-help` entry for `-txindex`<br><br>Any individual transaction that is unknown is returned with the string `"None"` as its value |
 
-_Result (if verbose=`false`)---the serialized transactions_
+_Result (if verbosity=`0`)---the serialized transactions_
 
 | Name     | Type         | Presence                | Description |
 | -------- | ------------ | ----------------------- | ----------- |
 | `result` | object | Required<br>(exactly 1) | If the transaction was found, this will be an object containing the serialized transaction encoded as hex. |
 |→<br>TXID / Raw tx | string:string | Required<br>(1 or more) | A key/value pair with the transaction ID (key) and raw transaction data (value). See the [`getrawtransaction` RPC](../api/remote-procedure-calls-raw-transactions.md#getrawtransaction) for an example of the hex transaction data. |
 
-_Result (if verbose=`true`)---the decoded transactions_
+_Result (if verbosity is greater than `0`)---the decoded transactions_
 
 | Name                        | Type           | Presence                | Description |
 | --------------------------- | -------------- | ----------------------- | ----------- |
 | `result`                    | object         | Required<br>(exactly 1) | If the transaction was found, this will be an object describing it |
-|→<br>TXID / Decoded tx | string : object | Required<br>(1 or more) | A key/value pair with the transaction ID (key) and decoded transaction data represented in JSON (value). See the [`getrawtransaction` RPC](../api/remote-procedure-calls-raw-transactions.md#getrawtransaction) for an example of the decoded transaction data. |
+|→<br>TXID / Decoded tx | string : object | Required<br>(1 or more) | A key/value pair with the transaction ID (key) and decoded transaction data represented in JSON (value). The layout is the same as the output of the [`getrawtransaction` RPC](../api/remote-procedure-calls-raw-transactions.md#getrawtransaction) with verbosity `1`; `verbosity=2` fee and prevout data is not returned. See the [`getrawtransaction` RPC](../api/remote-procedure-calls-raw-transactions.md#getrawtransaction) for an example of the decoded transaction data. |
 
 _Examples from Dash Core 20.1.0_
 
@@ -1384,9 +1486,9 @@ _Result---transaction information_
 | -------------------- | ------- | ----------------------- | ----------- |
 | `result`             | array   | Required<br>(exactly 1) | An array of objects providing transaction information for each transaction ID in the input array. |
 | →<br>Transaction info | object | Optional<br>(0 or more) | An object containting transaction details |
-| →<br>`height`        | number  | Required<br>(exactly 1) | Height of the block containing the transaction (-1 if the transaction is not in a block) |
-| →<br>`chainlock`     | bool    | Required<br>(exactly 1) | ChainLock status for the block containing the transaction |
-| →<br>`mempool`       | bool    | Required<br>(exactly 1) | **Added in Dash Core 20.1.0**<br><br>Mempool status for the transaction |
+| → →<br>`height`      | number  | Required<br>(exactly 1) | Height of the block containing the transaction (-1 if the transaction is not in a block) |
+| → →<br>`chainlock`   | bool    | Required<br>(exactly 1) | ChainLock status for the block containing the transaction |
+| → →<br>`mempool`     | bool    | Required<br>(exactly 1) | **Added in Dash Core 20.1.0**<br><br>Mempool status for the transaction |
 
 _Example from Dash Core 20.1.0_
 
@@ -1465,7 +1567,7 @@ _Parameter #2--whether to allow high fees_
 
 | Name         | Type   | Presence             | Description                                                                                                                                                                                                                                                                                                                            |
 | ------------ | ------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `maxfeerate` | number | Optional<br>(0 or 1) | Reject transactions whose fee rate is higher than the specified value, expressed in DASH/kB. **Breaking change: parameter changed from `allowhighfees` to `maxfeerate` in Dash Core 18.0.0.** |
+| `maxfeerate` | number | Optional<br>(0 or 1) | **Updated in Dash Core 24.0.0**<br>Reject transactions whose fee rate is higher than the specified value, expressed in DASH/kB. Fee rates larger than 1DASH/kB are rejected. Set to 0 to accept any fee rate. Default: `0.10`. **Breaking change: parameter changed from `allowhighfees` to `maxfeerate` in Dash Core 18.0.0.** |
 
 _Parameter #3--whether to use InstantSend_
 
@@ -1478,6 +1580,12 @@ _Parameter #4--whether to bypass policy limits_
 | Name          | Type | Presence             | Description                      |
 | ------------- | ---- | -------------------- | -------------------------------- |
 | Bypass Limits | bool | Optional<br>(0 or 1) | Bypass transaction policy limits |
+
+_Parameter #5---the maximum burn amount_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `maxburnamount` | number or string | Optional<br>(0 or 1) | **Added in Dash Core 24.1.0**<br>Reject transactions with provably unspendable outputs (e.g. 'datacarrier' outputs that use the OP_RETURN opcode) greater than the specified value, expressed in DASH. If burning funds through unspendable outputs is desired, increase this value. This check is based on heuristics and does not guarantee spendability of outputs. Asset lock transactions are exempt from this check. Default: `0.00` |
 
 _Result---a TXID or error message_
 
@@ -1538,15 +1646,15 @@ _Parameter #3---unspent transaction output details_
 | →<br>Output           | object       | Optional<br>(0 or more) | An output being spent                                                                                  |
 | → →<br>`txid`         | string (hex) | Required<br>(exactly 1) | The TXID of the transaction the output appeared in.  The TXID must be encoded in hex in RPC byte order |
 | → →<br>`vout`         | number (int) | Required<br>(exactly 1) | The index number of the output (vout) as it appeared in its transaction, with the first output being 0 |
-| → →<br>`scriptPubKey` | string (hex) | Required<br>(exactly 1) | The output's pubkey script encoded as hex                                                              |
+| → →<br>`scriptPubKey` | string (hex) | Required<br>(exactly 1) | The output script |
 | → →<br>`redeemScript` | string (hex) | Optional<br>(0 or 1)    | If the pubkey script was a script hash, this must be the corresponding redeem script                   |
-| → →<br>`amount`       | numeric      | Required<br>(exactly 1) | The amount of Dash spent                                                                               |
+| → →<br>`amount`       | numeric      | Optional<br>(0 or 1)    | The amount of Dash spent                                                                               |
 
 _Parameter #4---signature hash type_
 
 | Name    | Type   | Presence             | Description                                                                                                                                                                                                                                                                                                                                                |
 | :------ | :----- | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SigHash | string | Optional<br>(0 or 1) | The type of signature hash to use for all of the signatures performed.  (You must use separate calls to the [`signrawtransactionwithkey` RPC](../api/remote-procedure-calls-raw-transactions.md#signrawtransactionwithkey) if you want to use different signature hash types for different signatures.  The allowed values are: `ALL`, `NONE`, `SINGLE`, `ALL \| ANYONECANPAY`,`NONE \| ANYONECANPAY`, and `SINGLE \| ANYONECANPAY` |
+| SigHash | string | Optional<br>(0 or 1) | The type of signature hash to use for all of the signatures performed.  (You must use separate calls to the [`signrawtransactionwithkey` RPC](../api/remote-procedure-calls-raw-transactions.md#signrawtransactionwithkey) if you want to use different signature hash types for different signatures.  The allowed values are: `ALL`, `NONE`, `SINGLE`, `ALL\|ANYONECANPAY`, `NONE\|ANYONECANPAY`, and `SINGLE\|ANYONECANPAY` |
 
 _Result---the transaction with any signatures made_
 
@@ -1555,6 +1663,13 @@ _Result---the transaction with any signatures made_
 | `result`        | object       | Required<br>(exactly 1) | The results of the signature                                                                                                                                                                           |
 | →<br>`hex`      | string (hex) | Required<br>(exactly 1) | The resulting serialized transaction encoded as hex with any signatures made inserted.  If no signatures were made, this will be the same transaction provided in parameter #1                         |
 | →<br>`complete` | bool         | Required<br>(exactly 1) | The value `true` if transaction is fully signed; the value `false` if more signatures are required. Once `true` the transaction can be sent using the [`sendrawtransaction` RPC](#sendrawtransaction). |
+| →<br>`errors`   | array        | Optional<br>(0 or 1)    | Script verification errors (if there are any)                                                                                                                                                          |
+| → →<br>Error    | object       | Required<br>(1 or more) | An input that failed verification or signing                                                                                                                                                           |
+| → → →<br>`txid` | string (hex) | Required<br>(exactly 1) | The hash of the referenced, previous transaction                                                                                                                                                       |
+| → → →<br>`vout` | number (int) | Required<br>(exactly 1) | The index of the output to spent and used as input                                                                                                                                                     |
+| → → →<br>`scriptSig` | string (hex) | Required<br>(exactly 1) | The hex-encoded signature script                                                                                                                                                                       |
+| → → →<br>`sequence` | number (int) | Required<br>(exactly 1) | Script sequence number                                                                                                                                                                                 |
+| → → →<br>`error` | string       | Required<br>(exactly 1) | Verification or signing error related to the input                                                                                                                                                     |
 
 _Example from Dash Core 0.17.0_
 
@@ -1583,6 +1698,83 @@ _See also:_
 * [DecodeRawTransaction](../api/remote-procedure-calls-raw-transactions.md#decoderawtransaction): decodes a serialized transaction hex string into a JSON object describing the transaction.
 * [SendRawTransaction](../api/remote-procedure-calls-raw-transactions.md#sendrawtransaction): validates a transaction and broadcasts it to the peer-to-peer network.
 
+## SubmitPackage
+
+:::{versionadded} 24.1.0
+:::
+
+:::{attention}
+This RPC is experimental and the interface may be unstable. Refer to [doc/policy/packages.md](https://github.com/dashpay/dash/blob/master/doc/policy/packages.md) for documentation on package policies.
+:::
+
+The [`submitpackage` RPC](../api/remote-procedure-calls-raw-transactions.md#submitpackage) submits a package of raw transactions (serialized, hex-encoded) to local node. The package will be validated according to consensus and mempool policy rules. If all transactions pass, they will be accepted to mempool. If the RPC returns an error, some of the transactions may still have been accepted to the mempool.
+
+Warning: successful submission does not mean the transactions will propagate throughout the network.
+
+_Parameter #1---package_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `package` | array | Required<br>(exactly 1) | An array of raw transactions.<br>The package must solely consist of a child and its parents. None of the parents may depend on each other.<br>The package must be topologically sorted, with the child being the last element in the array. |
+| →<br>`rawtx` | string (hex) | Required<br>(2 to 25) | A raw transaction |
+
+_Result---transaction results_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | The transaction results |
+| →<br>`tx-results` | object | Required<br>(exactly 1) | Transaction results keyed by txid |
+| → →<br>Transaction | object | Optional<br>(0 or more) | The result of one transaction. The key is the transaction txid |
+| → → →<br>`txid` | string (hex) | Required<br>(exactly 1) | The transaction hash in hex |
+| → → →<br>`size` | number (int) | Optional<br>(0 or 1) | Size of transaction in bytes |
+| → → →<br>`fees` | object | Optional<br>(0 or 1) | Transaction fees |
+| → → → →<br>`base` | number (Dash) | Required<br>(exactly 1) | Transaction fee in DASH |
+| → → → →<br>`effective-feerate` | number (Dash) | Optional<br>(0 or 1) | If the transaction was not already in the mempool, the effective feerate in DASH per KvB. For example, the package feerate and/or feerate with modified fees from [`prioritisetransaction`](../api/remote-procedure-calls-mining.md#prioritisetransaction). |
+| → → → →<br>`effective-includes` | array | Optional<br>(0 or 1) | If `effective-feerate` is provided, the txids of the transactions whose fees and vsizes are included in `effective-feerate`. |
+| → → → → →<br>TXID | string (hex) | Optional<br>(0 or more) | Transaction txid in hex |
+
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest submitpackage '["0200000001412fd0bfbc0e089ce58dadb70486f9b9a9cd84a0f7d00d776c0303f51cec7e0000000000694630430220585f14596f838497b61fcc652ba764558389ec0cefe41b2d571fa9325409f6af021f530d10748e95a5eb424bbb32de55bb001ea0484d9705942141124dc3aeaeb6012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff020065cd1d000000001976a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac180b6e860b0000001976a91432ae99679ea84309f80373691cf2bb7b0da9ae1688ac00000000","02000000016dfbfd71746b93c24f2a67928dbeb0eb446a6d746775f666617376abea59332a010000006a473044022013c6be7c683c1fddb29c6b99fe3bf0922fb48e3d07c3d729d7dfe6d51ea40f2d0220413d9cb1a74805281a951de730f8e00769b84d5db60a3fcc94a7e59227fa72ab012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff0130076e860b0000001976a91432ae99679ea84309f80373691cf2bb7b0da9ae1688ac00000000"]'
+```
+
+Result:
+
+```json
+{
+  "tx-results": {
+    "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d": {
+      "txid": "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d",
+      "size": 224,
+      "fees": {
+        "base": 0.00001000,
+        "effective-feerate": 0.00004464,
+        "effective-includes": [
+          "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d"
+        ]
+      }
+    },
+    "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285": {
+      "txid": "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285",
+      "size": 191,
+      "fees": {
+        "base": 0.00001000,
+        "effective-feerate": 0.00005235,
+        "effective-includes": [
+          "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285"
+        ]
+      }
+    }
+  }
+}
+```
+
+_See also:_
+
+* [SendRawTransaction](../api/remote-procedure-calls-raw-transactions.md#sendrawtransaction): validates a transaction and broadcasts it to the peer-to-peer network.
+* [TestMempoolAccept](../api/remote-procedure-calls-raw-transactions.md#testmempoolaccept): returns the results of mempool acceptance tests indicating if raw transaction (serialized, hex-encoded) would be accepted by mempool.
+
 ## TestMemPoolAccept
 
 The [`testmempoolaccept` RPC](../api/remote-procedure-calls-raw-transactions.md#testmempoolaccept) returns the results of mempool acceptance tests indicating if raw transaction (serialized, hex-encoded) would be accepted by mempool.
@@ -1591,25 +1783,28 @@ _Parameter #1---raw txs_
 
 | Name     | Type  | Presence                | Description |
 | -------- | ----- | ----------------------- | ----------- |
-| `rawtxs` | array | Required<br>(exactly 1) | An array of hex strings of raw transactions (the length must be one for now) |
+| `rawtxs` | array | Required<br>(exactly 1) | An array of hex strings of raw transactions. If multiple transactions are passed in, parents must come before children and package policies apply: the transactions cannot conflict with any mempool transactions or each other. The maximum number of transactions allowed is 25 |
 
 _Parameter #2---set max fee rate_
 
 | Name         | Type   | Presence             | Description |
 | ------------ | ------ | -------------------- | ----------- |
-| `maxfeerate` | number | Optional<br>(0 or 1) | Reject transactions whose fee rate is higher than the specified value, expressed in DASH/kB. Changed from `allowhighfees` in Dash Core 18.0.0. |
+| `maxfeerate` | number | Optional<br>(0 or 1) | **Updated in Dash Core 24.0.0**<br>Reject transactions whose fee rate is higher than the specified value, expressed in DASH/kB. Fee rates larger than 1DASH/kB are rejected. Set to 0 to accept any fee rate. Default: `0.10`. Changed from `allowhighfees` in Dash Core 18.0.0. |
 
 _Result---mempool acceptance test results_
 
 | Name                 | Type         | Presence                | Description |
 | -------------------- | ------------ | ----------------------- | ----------- |
 | `result`             | array        | Required<br>(exactly 1) | The result of the mempool acceptance test for each raw transaction in the input array. |
-| →<br>`txid`          | string (hex) | Required<br>(exactly 1) | The TXID of the transaction the output appeared in.  The TXID must be encoded in hex in RPC byte order |
-| `package-error` | string | Optional<br>(0 or 1) | Package validation error, if any (only possible if rawtxs had more than 1 transaction). |
-| →<br>`allowed`       | bool         | Required<br>(exactly 1) | Whether this tx would be accepted to the mempool and pass client-specified maxfeerate. If not present, the tx was not fully validated due to a failure in another tx in the list. |
-| `vsize`         | number (int) | Required<br>(exactly 1) | Virtual transaction size. |
-| `fees`          | object       | Optional<br>(0 or 1)    | Transaction fees (only present if 'allowed' is true). |
-| →<br>`base`     | number       | Required<br>(exactly 1) | Transaction fee in DASH. |
+| →<br>`txid`          | string (hex) | Required<br>(exactly 1) | The transaction hash in hex |
+| →<br>`package-error` | string | Optional<br>(0 or 1) | Package validation error, if any (only possible if rawtxs had more than 1 transaction). |
+| →<br>`allowed`       | bool         | Optional<br>(0 or 1) | Whether this tx would be accepted to the mempool and pass client-specified maxfeerate. If not present, the tx was not fully validated due to a failure in another tx in the list. |
+| →<br>`vsize`         | number (int) | Optional<br>(0 or 1) | Virtual transaction size. |
+| →<br>`fees`          | object       | Optional<br>(0 or 1)    | Transaction fees (only present if 'allowed' is true). |
+| → →<br>`base`     | number       | Required<br>(exactly 1) | Transaction fee in DASH. |
+| → →<br>`effective-feerate` | number | Required<br>(exactly 1) | **Added in Dash Core 24.0.0**<br>The effective feerate in DASH per KvB. May differ from the base feerate if, for example, there are modified fees from prioritisetransaction or a package feerate was used. |
+| → →<br>`effective-includes` | array | Required<br>(exactly 1) | **Added in Dash Core 24.0.0**<br>Transactions whose fees and vsizes are included in effective-feerate. |
+| → → →<br>TXID | string (hex) | Optional<br>(0 or more) | Transaction txid in hex |
 | →<br>`reject-reason` | string       | Optional<br>(0 or 1)    | A rejection string that is only present when 'allowed' is false. |
 
 _Example from Dash Core 18.0.0_
@@ -1640,7 +1835,9 @@ _See also:_
 
 ## UTXOUpdatePSBT
 
-The [`utxoupdatepsbt` RPC](../api/remote-procedure-calls-raw-transactions.md#utxoupdatepsbt) updates a PSBT with  data from output descriptors, UTXOs retrieved from the UTXO set or the mempool.
+The [`utxoupdatepsbt` RPC](../api/remote-procedure-calls-raw-transactions.md#utxoupdatepsbt) updates a PSBT with data from output descriptors, the UTXO set, txindex, or the mempool.
+
+**Updated in Dash Core 24.0.0:** Previous transactions are now also looked up in the txindex (if enabled).
 
 _Parameter #1---psbt_
 
@@ -1652,7 +1849,7 @@ _Parameter #2---descriptors_
 
 | Name                               | Type             | Presence                | Description                                                                              |
 | ---------------------------------- | ---------------- | ----------------------- | ---------------------------------------------------------------------------------------- |
-| psbt                               | array            | Optional<br>(0 or 1)    | An array of either strings or objects                                                    |
+| descriptors                        | array            | Optional<br>(0 or 1)    | An array of either strings or objects                                                    |
 | →<br>Output descriptor             | string           | Optional<br>(0 or 1)    | An output descriptor                                                                     |
 | →<br>Output object                 | object           | Optional<br>(0 or 1)    | An object with an output descriptor and extra information                                |
 | → →<br>`desc`                      | string           | Required<br>(exactly 1) | An output descriptor                                                                     |

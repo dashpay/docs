@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:55+0000\n"
 "Language-Team: Korean (https://app.transifex.com/dash/teams/37570/ko/)\n"
 "MIME-Version: 1.0\n"
@@ -62,17 +62,24 @@ msgstr ""
 
 #: ../../docs/user/masternodes/maintenance.rst:32
 msgid ""
+"Major releases can be mandatory and can change configuration requirements, "
+"so read the `release notes "
+"<https://github.com/dashpay/dash/releases/latest>`__ before upgrading."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:36
+msgid ""
 "To update Dash manually, log in to your server using ssh or PuTTY. If your "
 "crontab contains an entry to automatically restart dashd, invoke ``crontab "
 "-e`` and comment out the appropriate line by adding the ``#`` character. It "
 "should look something like this::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:39
+#: ../../docs/user/masternodes/maintenance.rst:43
 msgid "Then stop Dash running::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:43
+#: ../../docs/user/masternodes/maintenance.rst:47
 msgid ""
 "Visit the `GitHub releases page "
 "<https://github.com/dashpay/dash/releases/latest>`_ and copy the link to the"
@@ -81,40 +88,40 @@ msgid ""
 " Dash Core by right clicking or pressing **Ctrl + V**::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:52
+#: ../../docs/user/masternodes/maintenance.rst:56
 msgid ""
 "Verify the authenticity of your download by checking its detached signature "
 "against the public key published by the Dash Core development team. All "
 "releases of Dash since 0.16.0 are signed using GPG with the following key:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:57
+#: ../../docs/user/masternodes/maintenance.rst:61
 msgid ""
 "Pasta (pasta) with the key ``5252 7BED ABE8 7984``, `verifiable on Keybase "
 "<https://keybase.io/pasta>`__ (`download "
 "<https://keybase.io/pasta/pgp_keys.asc>`__)"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:66
+#: ../../docs/user/masternodes/maintenance.rst:70
 msgid ""
 "Extract the compressed archive and copy the new files to the directory::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:72
+#: ../../docs/user/masternodes/maintenance.rst:76
 msgid "Restart Dash::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:76
+#: ../../docs/user/masternodes/maintenance.rst:80
 msgid ""
 "You will see a message reading \"Dash Core server starting\". The Dash "
 "software on the masternode is now updated."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:83
+#: ../../docs/user/masternodes/maintenance.rst:87
 msgid "Updating Masternode Information"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:85
+#: ../../docs/user/masternodes/maintenance.rst:89
 msgid ""
 "Periodically, it may be necessary to update masternode information if any "
 "information relating to the owner or operator changes. Examples may include "
@@ -124,7 +131,7 @@ msgid ""
 "example) to force both owner and operator to update their details."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:93
+#: ../../docs/user/masternodes/maintenance.rst:97
 msgid ""
 "Changing the BLS operator key or creating a new ProTx based on the same "
 "collateral transaction will reset your position in the payment queue. "
@@ -132,11 +139,151 @@ msgid ""
 "addresses will not reset your position in the payment queue."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:101
+#: ../../docs/user/masternodes/maintenance.rst:105
+msgid "Using the Dash Core wallet"
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:107
+msgid ""
+"Starting with Dash Core v24.0.0, the transactions described below can also "
+"be created from the **Masternodes** tab of the Dash Core wallet. Right-click"
+" a masternode in the list to open the context menu and select one of the "
+"following actions. Check **Owned** to show only the masternodes this wallet "
+"has keys for."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:115
+msgid "Masternode list context menu in Dash Core"
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:117
+msgid ""
+"**Update Service…**: Creates a :ref:`ProUpServTx <dip3-update-service>`. "
+"Every current value is prefilled, so only change the fields you want to "
+"update, such as the **Service addresses** or, for evonodes, the Platform "
+"fields. Enter the operator BLS secret key in the **Operator key** field. If "
+"the masternode has a non-zero operator reward, the **Operator payout "
+"address** can also be set. A successful update also revives a PoSe-banned "
+"masternode."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:123
+msgid ""
+"**Update Registrar…**: Creates a :ref:`ProUpRegTx <dip3-update-registrar>` "
+"to change the **Operator public key**, **Voting address** or **Payout "
+"address**. The owner key must be present in this wallet. Changing the "
+"operator key immediately PoSe-bans the masternode, and the new operator must"
+" then send an Update Service transaction to revive it."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:128
+msgid ""
+"**Revoke…**: Creates a :ref:`ProUpRevTx <dip3-revoke>`. Select a **Reason** "
+"(**Not specified**, **Termination of service**, **Compromised keys** or "
+"**Change of keys**) and enter the operator BLS secret key in the **Operator "
+"key** field. Revoking clears the service address and PoSe-bans the "
+"masternode until its owner changes the operator key. The collateral is not "
+"affected."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:134
+msgid ""
+"Each dialog also has a **Fee source** field. For **Update Service…** and "
+"**Revoke…**, **Automatic (recommended)** pays the fee from the current "
+"operator payout address, then the masternode payout address. For **Update "
+"Registrar…**, it uses the masternode's current payout address. Select an "
+"address only to override that choice. For shared masternodes, select an "
+"address of your wallet instead. Click **Send Update** (or **Revoke**) to "
+"sign and broadcast the transaction. If your wallet is encrypted, you will be"
+" asked to unlock it. The transaction ID is shown once the transaction has "
+"been sent."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:146
+msgid ""
+"The operator key is entered manually and is not stored in the wallet. The "
+"wallet sending the transaction only needs to be able to sign transactions to"
+" pay the fee, except for **Update Registrar…**, which also requires the "
+"owner key. The payout address of a masternode with multiple payouts cannot "
+"be changed from this dialog. Use the ``protx update_registrar`` command "
+"instead."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:155
+msgid "Shared masternodes"
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:157
+msgid ""
+":ref:`Shared masternodes <shared-masternode-setup>` appear in the list with "
+"the type **Shared (you hold k of n)**. The context menu of a shared "
+"masternode offers the following actions instead of **Update Registrar…**. "
+"They require one of the masternode's share owner keys in this wallet. For "
+"**Change Reward Address…** and **Rotate Keys…**, the fee is paid from an "
+"address of your wallet that you select in **Fee source**. Dissolution fees "
+"are deducted from a participant's refunded principal."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:165
+msgid ""
+"**Change Reward Address…**: Changes where your share of the masternode's "
+"rewards is paid. Enter the **New reward address**, or click **Use new "
+"address** or **Use refund address**, then click **Send Update**. Only your "
+"share is affected. The amount and refund address of a share never change."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:169
+msgid ""
+"**Rotate Keys…**: Changes the operator key and/or voting address. Every "
+"share owner must approve the change. One person enters the **New operator "
+"key** and/or **New voting address** and clicks **Prepare Request**, then "
+"sends the same request to every share owner. The others paste the request, "
+"click **Approve and Copy Reply** and send back their reply. When all "
+"approvals are in, the person who prepared the request clicks **Send "
+"Rotation**. The masternode is PoSe-banned as soon as the operator key "
+"changes, until the new operator sends an Update Service transaction."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:177
+msgid ""
+"**Dissolve…**: Ends the masternode and returns every participant's principal"
+" to their refund address. This cannot be undone. Select **Dissolve Now** to "
+"dissolve on your own. During the early period, you pay the early-exit "
+"penalty and must confirm this before continuing. Select **Dissolve "
+"Together** to dissolve for free at any time with the approval of every share"
+" owner, using the same prepare and approve steps as **Rotate Keys…**, then "
+"click **Send Dissolution**."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:184
+msgid ""
+"**Create Standby Dissolution…**: Creates a signed dissolution file that you "
+"keep offline and only broadcast if you need it. It never expires and "
+"recovers your principal even if your wallet is lost. The file holds two "
+"transactions: one that returns your full principal once the early period has"
+" ended, and one that is valid immediately but pays the early-exit penalty. "
+"Store the file with your refund address backup, separately from your wallet."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:191
+msgid ""
+"The dissolution actions are available once the registration has at least one"
+" confirmation."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:194
+msgid ""
+"To continue a request you received from another share owner, open the "
+"**Shared Masternode…** wizard and paste the message on the landing page. "
+"Dash Core opens the matching dialog. If you paste a standby dissolution, "
+"Dash Core asks whether to broadcast it."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:202
 msgid "ProUpServTx"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:103
+#: ../../docs/user/masternodes/maintenance.rst:204
 msgid ""
 "The Provider Update Service Transaction (ProUpServTx) is used to update "
 "information relating to the operator. An operator can update the IP address "
@@ -148,53 +295,49 @@ msgid ""
 " owner gets the full masternode reward."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:113
+#: ../../docs/user/masternodes/maintenance.rst:214
 msgid "Regular masternodes"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:115
+#: ../../docs/user/masternodes/maintenance.rst:216
 msgid ""
 "A masternode ProUpServTx can be created from DMT by clicking the **Update "
 "service** button, or from Dash Core using the following syntax::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:120
-#: ../../docs/user/masternodes/maintenance.rst:162
-#: ../../docs/user/masternodes/maintenance.rst:218
-#: ../../docs/user/masternodes/maintenance.rst:248
+#: ../../docs/user/masternodes/maintenance.rst:221
+#: ../../docs/user/masternodes/maintenance.rst:260
+#: ../../docs/user/masternodes/maintenance.rst:318
+#: ../../docs/user/masternodes/maintenance.rst:349
 msgid "Where:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:124
-msgid ""
-"As of Dash Core v23.0, the ``coreP2PAddrs`` field accepts backwards-"
-"compatible input."
-msgstr ""
-
-#: ../../docs/user/masternodes/maintenance.rst:127
-#: ../../docs/user/masternodes/maintenance.rst:169
-#: ../../docs/user/masternodes/maintenance.rst:220
-#: ../../docs/user/masternodes/maintenance.rst:250
+#: ../../docs/user/masternodes/maintenance.rst:223
+#: ../../docs/user/masternodes/maintenance.rst:262
+#: ../../docs/user/masternodes/maintenance.rst:320
+#: ../../docs/user/masternodes/maintenance.rst:351
 msgid "``proTxHash``: The transaction id of the initial ProRegTx"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:128
-#: ../../docs/user/masternodes/maintenance.rst:170
+#: ../../docs/user/masternodes/maintenance.rst:224
+#: ../../docs/user/masternodes/maintenance.rst:263
 msgid ""
 "``coreP2PAddrs``: Array of masternode address(es), in the format "
-"``x.x.x.x:yyyy``"
+"``x.x.x.x:yyyy``. A single address string is also accepted. On mainnet, the "
+"first address must be an IPv4 address using port 9999. Private (RFC 1918) "
+"addresses are rejected."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:130
-#: ../../docs/user/masternodes/maintenance.rst:172
-#: ../../docs/user/masternodes/maintenance.rst:251
+#: ../../docs/user/masternodes/maintenance.rst:228
+#: ../../docs/user/masternodes/maintenance.rst:267
+#: ../../docs/user/masternodes/maintenance.rst:352
 msgid ""
 "``operatorKey``: The operator BLS private key associated with the registered"
 " operator public key"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:132
-#: ../../docs/user/masternodes/maintenance.rst:177
+#: ../../docs/user/masternodes/maintenance.rst:230
+#: ../../docs/user/masternodes/maintenance.rst:277
 msgid ""
 "``operatorPayoutAddress`` (optional): The address used for operator reward "
 "payments. Only allowed when the ProRegTx had a non-zero ``operatorReward`` "
@@ -202,72 +345,69 @@ msgid ""
 "as a placeholder when specifying a ``feeSourceAddress``."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:137
-#: ../../docs/user/masternodes/maintenance.rst:182
+#: ../../docs/user/masternodes/maintenance.rst:235
+#: ../../docs/user/masternodes/maintenance.rst:282
 msgid ""
 "``feeSourceAddress`` (optional): An address used to fund ProTx fee. "
 "``operatorPayoutAddress`` will be used if not specified."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:140
-#: ../../docs/user/masternodes/maintenance.rst:185
-#: ../../docs/user/masternodes/maintenance.rst:256
+#: ../../docs/user/masternodes/maintenance.rst:238
+#: ../../docs/user/masternodes/maintenance.rst:285
+#: ../../docs/user/masternodes/maintenance.rst:357
 msgid "Example::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:149
+#: ../../docs/user/masternodes/maintenance.rst:247
 msgid ""
 "The masternode is now removed from the PoSe-banned list, and the IP:port and"
 " operator reward addresses are updated."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:155
+#: ../../docs/user/masternodes/maintenance.rst:253
 msgid "Evonodes"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:157
+#: ../../docs/user/masternodes/maintenance.rst:255
 msgid ""
 "An evonode ProUpServTx can be created from DMT by clicking the **Update "
 "service** button, or from Dash Core using the following syntax::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:166
-msgid ""
-"As of Dash Core v23.0, ``coreP2PAddrs``, ``platformP2PAddrs``, and "
-"``platformHTTPSAddrs`` fields accept backwards-compatible input."
-msgstr ""
-
-#: ../../docs/user/masternodes/maintenance.rst:174
+#: ../../docs/user/masternodes/maintenance.rst:269
 msgid ""
 "``platformNodeId``: The Platform node ID derived from Platform P2P public "
 "key."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:175
+#: ../../docs/user/masternodes/maintenance.rst:270
 msgid ""
-"``platformP2PAddrs``: Array of addresses in the form \"ADDR:PORT\" used by "
-"Platform for peer-to-peer connection (must include 26656 for mainnet). Must "
-"be unique on the network."
+"``platformP2PAddrs``: Array of addresses in the form \"ADDR:PORT\", or a "
+"bare port number such as ``26656``, used by Platform for peer-to-peer "
+"connection. On mainnet, the first entry must use port 26656 and the same "
+"IPv4 address as the first ``coreP2PAddrs`` entry. Must be unique on the "
+"network."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:176
+#: ../../docs/user/masternodes/maintenance.rst:274
 msgid ""
-"``platformHTTPSAddrs``: Array of addresses in the form \"ADDR:PORT\" used by"
-" Platform for their HTTPS API (must include 443 for mainnet). Must be unique"
-" on the network."
+"``platformHTTPSAddrs``: Array of addresses in the form \"ADDR:PORT\", or a "
+"bare port number such as ``443``, used by Platform for their HTTPS API. On "
+"mainnet, the first entry must use port 443 and the same IPv4 address as the "
+"first ``coreP2PAddrs`` entry. Must be unique on the network."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:194
+#: ../../docs/user/masternodes/maintenance.rst:294
 msgid ""
 "The evonode is now removed from the PoSe-banned list. The IP:port, Platform "
 "HTTP and P2P port and operator reward addresses are updated."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:200
+#: ../../docs/user/masternodes/maintenance.rst:300
 msgid "ProUpRegTx"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:202
+#: ../../docs/user/masternodes/maintenance.rst:302
 msgid ""
 "A Provider Update Registrar Transaction (ProUpRegTx) is used to update "
 "information relating to the owner. An owner can update the operator's BLS "
@@ -277,7 +417,7 @@ msgid ""
 "buttons, or from Dash Core using the following syntax::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:213
+#: ../../docs/user/masternodes/maintenance.rst:313
 msgid ""
 "Previously, ``protx update_registrar_legacy`` could be used to register a "
 "masternode with a legacy scheme BLS key. The legacy commands were deprecated"
@@ -286,39 +426,39 @@ msgid ""
 "BLS key pair <bls-generation>` instructions."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:221
+#: ../../docs/user/masternodes/maintenance.rst:321
 msgid ""
 "``operatorKeyAddr``: An updated BLS public key, or ``\"\"`` to use the last "
 "on-chain operator key"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:222
+#: ../../docs/user/masternodes/maintenance.rst:322
 msgid ""
 "``votingKeyAddr``: An updated voting key address, or ``\"\"`` to use the "
 "last on-chain voting key"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:223
+#: ../../docs/user/masternodes/maintenance.rst:323
 msgid ""
 "``payoutAddress``: An updated Dash address for owner payments, or ``\"\"`` "
 "to use the currently active payout address"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:225
+#: ../../docs/user/masternodes/maintenance.rst:325
 msgid ""
 "``feeSourceAddress`` (optional): An address used to fund ProTx fee. "
 "``payoutAddress`` will be used if not specified."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:228
+#: ../../docs/user/masternodes/maintenance.rst:328
 msgid "Example to update payout address::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:234
+#: ../../docs/user/masternodes/maintenance.rst:335
 msgid "ProUpRevTx"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:236
+#: ../../docs/user/masternodes/maintenance.rst:337
 msgid ""
 "A Provider Update Revocation Transaction (ProUpRevTx) is used by the "
 "operator to terminate service or signal the owner that a new BLS key is "
@@ -331,35 +471,35 @@ msgid ""
 "syntax::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:253
+#: ../../docs/user/masternodes/maintenance.rst:354
 msgid ""
 "``reason``: Integer value indicating the revocation `reason "
 "<https://github.com/dashpay/dips/blob/master/dip-0003.md#appendix-a-reasons-"
 "for-self-revocation-of-operators>`__"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:254
+#: ../../docs/user/masternodes/maintenance.rst:355
 msgid ""
 "``feeSourceAddress`` (optional): An address used to fund ProTx fee. If not "
 "specified, ``operatorPayoutAddress`` will be used."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:261
+#: ../../docs/user/masternodes/maintenance.rst:362
 msgid "Dashmate troubleshooting"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:263
+#: ../../docs/user/masternodes/maintenance.rst:364
 msgid ""
 "If you have trouble with a dashmate-based masternode, use the ``dashmate "
 "doctor`` command to collect debug information for troubleshooting. See the "
 ":ref:`dashmate page <dashmate-doctor>` for details."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:267
+#: ../../docs/user/masternodes/maintenance.rst:368
 msgid "Proof of Service Bans"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:269
+#: ../../docs/user/masternodes/maintenance.rst:370
 msgid ""
 "If your masternode fails to provide service to the network in accordance "
 "with the current consensus rules, it will receive a :ref:`Proof of Service "
@@ -367,50 +507,59 @@ msgid ""
 "status, you should check the following settings are configured correctly:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:274
+#: ../../docs/user/masternodes/maintenance.rst:375
 msgid ""
-"Ensure you are running the :ref:`latest version of Dash <masternode-update>`"
+"Ensure you are running the :ref:`latest version of Dash <masternode-"
+"update>`. During DKG, quorum members vote against a masternode that runs an "
+"outdated protocol version."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:275
+#: ../../docs/user/masternodes/maintenance.rst:378
+msgid ""
+"Ensure your masternode relays transactions (``blocksonly`` is not enabled) "
+"and serves compact block filters to other masternodes. See the "
+":ref:`masternode requirements <masternode-config-requirements>`."
+msgstr ""
+
+#: ../../docs/user/masternodes/maintenance.rst:381
 msgid ""
 "Ensure your masternode has sufficient memory, swap, processing power and "
 "hard drive space"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:277
+#: ../../docs/user/masternodes/maintenance.rst:383
 msgid ""
 "Ensure you are fully synced to the `correct blockheight "
 "<https://insight.dash.org/insight/>`__, and that you are on the correct "
 "chain and not forked off"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:279
+#: ../../docs/user/masternodes/maintenance.rst:385
 msgid ""
 "Ensure that a BLS private key is specified using the "
 "``masternodeblsprivkey`` option in the masternode's ``dash.conf`` file"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:281
+#: ../../docs/user/masternodes/maintenance.rst:387
 msgid ""
 "Ensure that the BLS private key on the masternode is unique on the network "
 "and not shared with any other masternodes"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:283
+#: ../../docs/user/masternodes/maintenance.rst:389
 msgid ""
 "Ensure that the BLS private key on the masternode corresponds to the BLS "
 "public key registered on the blockchain in the ``ProRegTx`` or "
 "``ProUpRegTx``"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:286
+#: ../../docs/user/masternodes/maintenance.rst:392
 msgid ""
 "Ensure that the ``externalip`` (and ``port`` if using testnet) are specified"
 " correctly and not blocked by a firewall or port forwarding service"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:290
+#: ../../docs/user/masternodes/maintenance.rst:396
 msgid ""
 "Once you are certain these settings are correct, you can update your service"
 " status on the network and return to the valid set of masternodes by "
@@ -421,11 +570,11 @@ msgid ""
 " will be banned again if it continues to fail to provide service."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:301
+#: ../../docs/user/masternodes/maintenance.rst:407
 msgid "DashCentral voting, verification and monitoring"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:303
+#: ../../docs/user/masternodes/maintenance.rst:409
 msgid ""
 "DashCentral is a community-supported website managed by community member "
 "Rango. It has become a *de facto* site for discussion of budget proposals "
@@ -433,11 +582,11 @@ msgid ""
 "functions to monitor masternodes."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:309
+#: ../../docs/user/masternodes/maintenance.rst:415
 msgid "Adding your masternode to DashCentral"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:311
+#: ../../docs/user/masternodes/maintenance.rst:417
 msgid ""
 "`Dashcentral <https://www.dashcentral.org/>`_ allows you to vote on "
 "proposals from the comfort of your browser. After completing `registration "
@@ -447,20 +596,20 @@ msgid ""
 "screen:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:321
+#: ../../docs/user/masternodes/maintenance.rst:427
 msgid "Adding a masternode to DashCentral"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:323
+#: ../../docs/user/masternodes/maintenance.rst:429
 msgid ""
 "Click **Add masternode**. Your masternode has now been added to DashCentral."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:327
+#: ../../docs/user/masternodes/maintenance.rst:433
 msgid "Enabling voting from DashCentral"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:329
+#: ../../docs/user/masternodes/maintenance.rst:435
 msgid ""
 "Click **Edit** under **Voting privkeys** to enter your masternode private "
 "key to enable voting through the DashCentral web interface. Enter a voting "
@@ -469,11 +618,11 @@ msgid ""
 " file on your masternode) on the following screen:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:339
+#: ../../docs/user/masternodes/maintenance.rst:445
 msgid "Adding voting privkeys to DashCentral"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:341
+#: ../../docs/user/masternodes/maintenance.rst:447
 msgid ""
 "It is important to note that the private key to start your masternode is "
 "unrelated to the private keys to the collateral address storing your 1000 "
@@ -485,22 +634,22 @@ msgid ""
 " interface."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:351
+#: ../../docs/user/masternodes/maintenance.rst:457
 msgid "Verifying ownership"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:353
+#: ../../docs/user/masternodes/maintenance.rst:459
 msgid ""
 "You can also issue a message from your address to verify ownership of your "
 "masternode to DashCentral. Click **Unverified** under **Ownership** and the "
 "following screen will appear:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:360
+#: ../../docs/user/masternodes/maintenance.rst:466
 msgid "Verifying ownership of your masternode to DashCentral"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:362
+#: ../../docs/user/masternodes/maintenance.rst:468
 msgid ""
 "Instructions on how to sign your collateral address using a software wallet "
 "appear. If you are using a hardware wallet other than Trezor, you will need "
@@ -511,11 +660,11 @@ msgid ""
 "address you wish to sign:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:373
+#: ../../docs/user/masternodes/maintenance.rst:479
 msgid "Signing a message from the Trezor Wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:375
+#: ../../docs/user/masternodes/maintenance.rst:481
 msgid ""
 "Click **Sign**, confirm on your Trezor device and enter your PIN to sign the"
 " message. A message signature will appear in the **Signature** box. Copy "
@@ -523,15 +672,15 @@ msgid ""
 "ownership**. Verification is now complete."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:383
+#: ../../docs/user/masternodes/maintenance.rst:489
 msgid "Masternode ownership has been successfully verified"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:386
+#: ../../docs/user/masternodes/maintenance.rst:492
 msgid "Installing the DashCentral monitoring script"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:388
+#: ../../docs/user/masternodes/maintenance.rst:494
 msgid ""
 "DashCentral offers a service to monitor your masternode, automatically "
 "restart dashd in the event of a crash and send email in the event of an "
@@ -541,34 +690,34 @@ msgid ""
 "screen:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:398
+#: ../../docs/user/masternodes/maintenance.rst:504
 msgid "Setting up the DashCentral monitoring script"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:400
+#: ../../docs/user/masternodes/maintenance.rst:506
 msgid ""
 "Copy the link to the current version of the dashcentral script by right- "
 "click and selecting **Copy link address**. Open PuTTY and connect to your "
 "masternode, then type::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:406
+#: ../../docs/user/masternodes/maintenance.rst:512
 msgid ""
 "Replace the link with the current version of dashcentral-updater as "
 "necessary. Decompress the archive using the following command::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:411
+#: ../../docs/user/masternodes/maintenance.rst:517
 msgid "View your masternode configuration details by typing::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:415
+#: ../../docs/user/masternodes/maintenance.rst:521
 msgid ""
 "Copy the values for ``rpcuser`` and ``rpcpassword``. Then edit the "
 "dashcentral configuration by typing::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:420
+#: ../../docs/user/masternodes/maintenance.rst:526
 msgid ""
 "Replace the values for ``api_key``, your masternode collateral address, "
 "``rpc_user``, ``rpc_password``, ``daemon_binary`` and ``daemon_datadir`` "
@@ -576,11 +725,11 @@ msgid ""
 "name of the Linux user, may look like this:"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:428
+#: ../../docs/user/masternodes/maintenance.rst:534
 msgid "DashCentral updater configuration file"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:453
+#: ../../docs/user/masternodes/maintenance.rst:559
 msgid ""
 "Press **Ctrl + X** to exit, confirm you want save with **Y** and press "
 "**Enter**. Test your configuration by running the dashcentral script, then "
@@ -588,15 +737,15 @@ msgid ""
 "been sent::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:463
+#: ../../docs/user/masternodes/maintenance.rst:569
 msgid "Manually testing the DashCentral updater"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:468
+#: ../../docs/user/masternodes/maintenance.rst:574
 msgid "DashCentral updater has successfully sent data to the DashCentral site"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:471
+#: ../../docs/user/masternodes/maintenance.rst:577
 msgid ""
 "Once you have verified your configuration is working, we can edit the "
 "crontab on your system to schedule the dcupdater script to run every 2 "
@@ -606,38 +755,38 @@ msgid ""
 "the following command::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:480
+#: ../../docs/user/masternodes/maintenance.rst:586
 msgid ""
 "Select an editor if necessary and add the following line at the end of your "
 "crontab, replacing lwhite with your username on your system::"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:489
+#: ../../docs/user/masternodes/maintenance.rst:595
 msgid "Editing crontab to run the DashCentral updater automatically"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:491
+#: ../../docs/user/masternodes/maintenance.rst:597
 msgid ""
 "Press **Ctrl + X** to exit, confirm you want save with **Y** and press "
 "**Enter**. The dcupdater script will now run every two minutes, restart "
 "dashd whenever necessary and email you in the event of an error."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:496
+#: ../../docs/user/masternodes/maintenance.rst:602
 msgid "Masternode monitoring tools"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:498
+#: ../../docs/user/masternodes/maintenance.rst:604
 msgid ""
 "Several sites operated by community members are available to monitor key "
 "information and statistics relating to the masternode network."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:502
+#: ../../docs/user/masternodes/maintenance.rst:608
 msgid "Block Explorers"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:504
+#: ../../docs/user/masternodes/maintenance.rst:610
 msgid ""
 "Since Dash is a public blockchain, it is possible to use block explorers to "
 "view the balances of any Dash public address, as well as examine the "
@@ -646,13 +795,13 @@ msgid ""
 "Dash network."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:510
+#: ../../docs/user/masternodes/maintenance.rst:616
 msgid ""
 "`Blockchair <https://blockchair.com/dash>`__ offers a block explorer with "
 "detailed visualizations to analyse the Dash blockchain."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:512
+#: ../../docs/user/masternodes/maintenance.rst:618
 msgid ""
 "`CryptoID <https://chainz.cryptoid.info/>`__ offers a `Dash blockchain "
 "explorer <https://chainz.cryptoid.info/dash/>`__ and a `function "
@@ -660,35 +809,35 @@ msgid ""
 "masternodes."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:516
+#: ../../docs/user/masternodes/maintenance.rst:622
 msgid ""
 "`BitInfoCharts <https://bitinfocharts.com>`_ offers a `page "
 "<https://bitinfocharts.com/dash/>`_ of price statistics and information and "
 "a `blockchain explorer <https://bitinfocharts.com/dash/explorer/>`__."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:520
+#: ../../docs/user/masternodes/maintenance.rst:626
 msgid ""
 "`CoinCheckup <https://coincheckup.com/coins/dash/charts>`__ offers a range "
 "of statistics and data on most blockchains, including Dash."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:522
+#: ../../docs/user/masternodes/maintenance.rst:628
 msgid ""
 "`Dash.org <https://www.dash.org/>`__ includes a blockchain explorer at "
 "`explorer.dash.org <https://explorer.dash.org/insight/>`__ and "
 "`insight.dash.org <https://insight.dash.org/insight/>`__."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:527
+#: ../../docs/user/masternodes/maintenance.rst:633
 msgid "Dash Masternode Tool"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:529
+#: ../../docs/user/masternodes/maintenance.rst:635
 msgid "https://github.com/Bertrand256/dash-masternode-tool"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:531
+#: ../../docs/user/masternodes/maintenance.rst:637
 msgid ""
 "Written and maintained by community member Bertrand256, Dash Masternode Tool"
 " (DMT) allows you to start a masternode from all major hardware wallets such"
@@ -697,47 +846,48 @@ msgid ""
 "transaction."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:538
-msgid "DASH Ninja"
+#: ../../docs/user/masternodes/maintenance.rst:644
+msgid "DashHQ Radar"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:540
-msgid "https://www.dashninja.pl"
+#: ../../docs/user/masternodes/maintenance.rst:646
+msgid "https://radar.dashhq.org"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:542
+#: ../../docs/user/masternodes/maintenance.rst:648
 msgid ""
-"DASH Ninja, operated by forum member and Dash Core developer elbereth, "
-"offers key statistics on the adoption of different versions of Dash across "
-"the masternode network. Several features to monitor governance of the Dash, "
-"the masternode payment schedule and the geographic distribution of "
-"masternodes are also available, as well as a simple blockchain explorer."
+"DashHQ Radar is a free, `open-source "
+"<https://github.com/PastaPastaPasta/dash-nodes>`__ monitor of the Dash "
+"network. It has a page for each masternode, checks whether masternodes can "
+"be reached, and tracks the adoption of Dash Core versions and user agents. "
+"It also breaks the network down by hosting provider and country and shows "
+"the masternodes on a map."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:550
+#: ../../docs/user/masternodes/maintenance.rst:656
 msgid "DashCentral"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:552
+#: ../../docs/user/masternodes/maintenance.rst:658
 msgid "https://www.dashcentral.org"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:554
+#: ../../docs/user/masternodes/maintenance.rst:660
 msgid ""
 "DashCentral, operated by forum member rango, offers an advanced service to "
 "monitor masternodes and vote on budget proposals through an advanced web "
 "interface."
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:559
+#: ../../docs/user/masternodes/maintenance.rst:665
 msgid "Dash Masternode Information"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:561
+#: ../../docs/user/masternodes/maintenance.rst:667
 msgid "http://178.254.23.111/~pub/Dash/Dash_Info.html"
 msgstr ""
 
-#: ../../docs/user/masternodes/maintenance.rst:563
+#: ../../docs/user/masternodes/maintenance.rst:669
 msgid ""
 "This site, operated by forum member and Dash Core developer crowning, offers"
 " a visual representation of many key statistics of the Dash masternode "

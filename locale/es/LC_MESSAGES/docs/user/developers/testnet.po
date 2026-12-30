@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:55+0000\n"
 "Last-Translator: Jorge <jorgesumle@freakspot.net>, 2025\n"
 "Language-Team: Spanish (https://app.transifex.com/dash/teams/37570/es/)\n"
@@ -83,19 +83,20 @@ msgstr ""
 "0xbf0c6bbd)"
 
 #: ../../docs/user/developers/testnet.rst:23
-msgid ""
-"Bootstrapping uses different DNS seeds: test.dnsseed.masternode.io, testnet-"
-"seed.darkcoin.qa, testnet-seed.dashpay.io"
+msgid "Bootstrapping uses a different DNS seed: testnet-seed.dashdot.io"
 msgstr ""
-"Bootstrapping utiliza diferentes semillas de DNS: "
-"test.dnsseed.masternode.io, testnet-seed.darkcoin.qa, testnet-"
-"seed.dashpay.io"
 
-#: ../../docs/user/developers/testnet.rst:25
+#: ../../docs/user/developers/testnet.rst:24
+msgid ""
+"Non-standard transactions are rejected by default, as on mainnet, but can be"
+" accepted by starting Dash Core with ``-acceptnonstdtxn=1``"
+msgstr ""
+
+#: ../../docs/user/developers/testnet.rst:26
 msgid "Launching Dash Core in testnet mode shows an orange tray icon"
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:27
+#: ../../docs/user/developers/testnet.rst:28
 msgid ""
 "To start Dash Core in testnet mode, find your dash.conf file and enter the "
 "following line::"
@@ -103,7 +104,7 @@ msgstr ""
 "Para iniciar el Dash Core en el modo red de prueba, busca tu archivo "
 "dash.conf e ingresa la siguiente línea::"
 
-#: ../../docs/user/developers/testnet.rst:32
+#: ../../docs/user/developers/testnet.rst:33
 msgid ""
 "With the release of Dash Core 12.3, Dash added support for a great new "
 "feature - **named devnets**. Devnets are developer networks that combine "
@@ -116,11 +117,11 @@ msgid ""
 "devnets-bc27ecbf0085>`__."
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:43
+#: ../../docs/user/developers/testnet.rst:44
 msgid "Tools and links"
 msgstr "Herramientas y enlaces"
 
-#: ../../docs/user/developers/testnet.rst:45
+#: ../../docs/user/developers/testnet.rst:46
 msgid ""
 "The links below were collected from various community sources and may not "
 "necessarily be online or functioning at any given time. Please join `Dash "
@@ -129,57 +130,61 @@ msgid ""
 "specific service."
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:51
+#: ../../docs/user/developers/testnet.rst:52
 msgid ""
 "**Nightly builds:** https://github.com/dashpay/dash-dev-branches/releases"
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:52
+#: ../../docs/user/developers/testnet.rst:53
 msgid "**Bugtracker:** https://github.com/dashpay/dash/issues/new"
 msgstr "**Bugtracker:** https://github.com/dashpay/dash/issues/new"
 
-#: ../../docs/user/developers/testnet.rst:53
+#: ../../docs/user/developers/testnet.rst:54
 msgid ""
 "**Discussion and help:** "
 "https://www.dash.org/forum/index.php?forums/testing.53/"
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:54
+#: ../../docs/user/developers/testnet.rst:55
 msgid ""
 "**Android wallet:** https://github.com/dashpay/dash-wallet/releases/latest"
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:55
+#: ../../docs/user/developers/testnet.rst:56
 msgid "**Testnet for Bitcoin:** https://en.bitcoin.it/wiki/Testnet"
 msgstr "**Red de prueba para Bitcoin:** https://en.bitcoin.it/wiki/Testnet"
 
-#: ../../docs/user/developers/testnet.rst:56
+#: ../../docs/user/developers/testnet.rst:57
 msgid ""
 "**Release notes for previous versions:** "
 "https://github.com/dashpay/dash/tree/master/doc/release-notes/dash"
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:59
+#: ../../docs/user/developers/testnet.rst:60
 msgid "Faucets"
 msgstr "Grifo"
 
-#: ../../docs/user/developers/testnet.rst:61
+#: ../../docs/user/developers/testnet.rst:62
 msgid "https://faucet.testnet.networks.dash.org - by Dash Core Group"
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:64
+#: ../../docs/user/developers/testnet.rst:63
+msgid "https://faucet.dashhq.org"
+msgstr ""
+
+#: ../../docs/user/developers/testnet.rst:66
 msgid "Explorers"
 msgstr "Exploradores"
 
-#: ../../docs/user/developers/testnet.rst:66
+#: ../../docs/user/developers/testnet.rst:68
 msgid "https://insight.testnet.networks.dash.org/insight"
 msgstr "https://insight.testnet.networks.dash.org/insight"
 
-#: ../../docs/user/developers/testnet.rst:69
+#: ../../docs/user/developers/testnet.rst:71
 msgid "Masternodes"
 msgstr "Masternodes"
 
-#: ../../docs/user/developers/testnet.rst:71
+#: ../../docs/user/developers/testnet.rst:73
 msgid ""
 "Installing a masternode under testnet generally follows the same steps as "
 "the :ref:`mainnet masternode installation guide <masternode-setup>`, but "
@@ -189,14 +194,14 @@ msgstr ""
 "mismos pasos que la :ref:`guía de instalación de la red principal de "
 "masternode <masternode-setup>`, con algunas diferencias claves:"
 
-#: ../../docs/user/developers/testnet.rst:75
+#: ../../docs/user/developers/testnet.rst:77
 msgid ""
 "You will probably be running a development version of Dash instead of the "
 "stable release. Choose the latest `nightly build "
 "<https://github.com/dashpay/dash-dev-branches/releases>`__ on GitHub."
 msgstr ""
 
-#: ../../docs/user/developers/testnet.rst:78
+#: ../../docs/user/developers/testnet.rst:80
 msgid ""
 "When opening the firewall, port 19999 must be opened instead of (or in "
 "addition to) 9999. Use this command: ``ufw allow 19999/tcp``"
@@ -204,7 +209,7 @@ msgstr ""
 "Al abrir el firewall, el puerto 19999 debe ser abierto en lugar del (o "
 "además de) 9999. Usa este comando: ``ufw allow 19999/tcp``"
 
-#: ../../docs/user/developers/testnet.rst:80
+#: ../../docs/user/developers/testnet.rst:82
 msgid ""
 "Your desktop wallet must be running in testnet mode. Add the following line "
 "to *dash.conf*: ``testnet = 1``"
@@ -212,7 +217,7 @@ msgstr ""
 "Tu billetera de escritorio debe estar ejecutándose en modo red de prueba. "
 "Agrega la siguiente línea a *dash.conf*: ``testnet = 1``"
 
-#: ../../docs/user/developers/testnet.rst:82
+#: ../../docs/user/developers/testnet.rst:84
 msgid ""
 "When sending the collateral, you can get the 1000 tDASH for free from a "
 "faucet (see above)"
@@ -220,7 +225,7 @@ msgstr ""
 "Al enviar la garantía, puedes obtener 1000 tDASH gratis de un grifo (ver "
 "arriba)"
 
-#: ../../docs/user/developers/testnet.rst:84
+#: ../../docs/user/developers/testnet.rst:86
 msgid ""
 "Your masternode configuration file must also specify testnet mode. Add the "
 "following line when setting up *dash.conf* on the masternode: ``testnet = "
@@ -230,7 +235,7 @@ msgstr ""
 "red de prueba. Agregue la siguiente linea cuando configures *dash.conf* en "
 "el masternode: ``testnet = 1``"
 
-#: ../../docs/user/developers/testnet.rst:87
+#: ../../docs/user/developers/testnet.rst:89
 msgid ""
 "As for mainnet masternodes, the RPC username and password must contain "
 "alphanumeric characters only"

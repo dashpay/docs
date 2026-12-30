@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2023-05-23 19:50+0000\n"
 "Language-Team: Portuguese (https://app.transifex.com/dash/teams/37570/pt/)\n"
 "MIME-Version: 1.0\n"
@@ -339,97 +339,91 @@ msgstr ""
 
 #: ../../docs/user/masternodes/setup-evonode.rst:243
 msgid ""
-"Download the dashmate installation package for your CPU architecture from "
-"the `GitHub releases page "
-"<https://github.com/dashpay/platform/releases/latest>`__ and install it "
-"using apt::"
+"Install dashmate from the :ref:`Dash apt repository <dashmate-install-apt>` "
+"on Debian or Ubuntu. Use the stable suite for a mainnet evonode."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:250
+#: ../../docs/user/masternodes/setup-evonode.rst:248
 msgid ""
-"At the end of the installation process, ``apt`` may display an error due to "
-"installing a downloaded package. You can ignore this error message:"
+"For prereleases, :ref:`enable the testing suite <dashmate-install-testing>`."
+" For a standalone Debian package, follow the :ref:`verified GitHub download "
+"<dashmate-install-deb>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:252
-msgid ""
-"``N: Download is performed unsandboxed as root as file "
-"'/home/ubuntu/dashmate_3.0.1.0a60b4dd1-1_amd64.deb' couldn't be accessed by "
-"user '_apt'. - pkgAcquire::Run (13: Permission denied)``"
-msgstr ""
-
-#: ../../docs/user/masternodes/setup-evonode.rst:254
-msgid ""
-"Alternative installation options are available on the :hoverxref:`dashmate "
-"page <dashmate-install>`."
-msgstr ""
-
-#: ../../docs/user/masternodes/setup-evonode.rst:257
+#: ../../docs/user/masternodes/setup-evonode.rst:251
 msgid ""
 "Continue with the :ref:`Registration step <register-evonode>` to setup the "
 "collateral, keys and construct the ProTx transaction required to enable your"
 " masternode."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:265
+#: ../../docs/user/masternodes/setup-evonode.rst:259
 msgid "Register your masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:267
+#: ../../docs/user/masternodes/setup-evonode.rst:261
 msgid ""
 "The keys required for the different masternode roles are described briefly "
 "under :ref:`mn-concepts` in this documentation."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:273
+#: ../../docs/user/masternodes/setup-evonode.rst:266
+msgid ""
+"Starting with Dash Core v24.0.0, evonodes can also be registered from the "
+"Dash Core wallet using the **Register Masternode…** wizard. Select "
+"**EvoNode** on the first page of the wizard. See :ref:`Registering with the "
+"Dash Core wizard <dashcore-mn-wizard>` for details."
+msgstr ""
+
+#: ../../docs/user/masternodes/setup-evonode.rst:274
 msgid "Option 1: Registering from a hardware wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:275
+#: ../../docs/user/masternodes/setup-evonode.rst:276
 msgid ""
 "Go back to DMT and ensure that all fields from the previous step are still "
 "filled out correctly.  Click **Generate new** for the private keys required "
 "for the masternode:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:279
+#: ../../docs/user/masternodes/setup-evonode.rst:280
 msgid "Owner private key"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:280
+#: ../../docs/user/masternodes/setup-evonode.rst:281
 msgid "Operator private key"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:281
+#: ../../docs/user/masternodes/setup-evonode.rst:282
 msgid "Voting private key"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:282
+#: ../../docs/user/masternodes/setup-evonode.rst:283
 msgid "Platform Node private key (evonodes only)"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:284
+#: ../../docs/user/masternodes/setup-evonode.rst:285
 msgid ""
 "For evonodes, click the button beside the **Platform P2P port** and "
 "**Platform HTTP port** fields to set the default values."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:287
+#: ../../docs/user/masternodes/setup-evonode.rst:288
 msgid "Click **Apply changes** when these fields have been set."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:292
+#: ../../docs/user/masternodes/setup-evonode.rst:293
 msgid "Dash Masternode Tool ready to register a new masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:294
+#: ../../docs/user/masternodes/setup-evonode.rst:295
 msgid ""
 "Then click **MN actions** and select **Register masternode**. Optionally "
 "specify a different **Payout address** and/or **Operator reward**, then "
 "click **Continue**."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:299
+#: ../../docs/user/masternodes/setup-evonode.rst:300
 msgid ""
 "Assigning a payout address from a non-hardware wallet like :ref:`Dash Core "
 "<evonode-get-addresses>` is recommended for the initial release of Dash "
@@ -437,7 +431,7 @@ msgid ""
 "withdraw process that will be used to transfer Dash Platform rewards."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:304
+#: ../../docs/user/masternodes/setup-evonode.rst:305
 msgid ""
 "Select **Remote Dash RPC Node (automatic method)**. (For details about using"
 " your own local RPC node, see the `Dash Masternode Tool documentation "
@@ -445,15 +439,15 @@ msgid ""
 "connection-direct.md>`__.) Confirm the following two messages:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:315
+#: ../../docs/user/masternodes/setup-evonode.rst:316
 msgid "Dash Masternode Tool confirmation dialogs to register a masternode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:319
+#: ../../docs/user/masternodes/setup-evonode.rst:322
 msgid "Complete server configuration"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:321
+#: ../../docs/user/masternodes/setup-evonode.rst:324
 msgid ""
 "At this point the masternode registration is complete, but the BLS private "
 "key must be added to the server so it can become operational. The BLS key "
@@ -462,35 +456,35 @@ msgid ""
 "signed ProRegTx is broadcast by the owner, as we just did above."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:327
+#: ../../docs/user/masternodes/setup-evonode.rst:330
 msgid ""
 "Take note of your BLS private key and then proceed with the relevant "
 "instructions below."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:331
+#: ../../docs/user/masternodes/setup-evonode.rst:334
 msgid "Dashmate"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:333
+#: ../../docs/user/masternodes/setup-evonode.rst:336
 msgid ""
 "For dashmate-based masternodes, enter the BLS private key during the initial"
 " dashmate setup process. Run the dashmate setup wizard on your server::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:338
+#: ../../docs/user/masternodes/setup-evonode.rst:341
 msgid ""
 "Select the network and masternode type. Select **Yes** when asked if your "
 "masternode is already registered since this was done earlier in the section."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:341
+#: ../../docs/user/masternodes/setup-evonode.rst:344
 msgid ""
 "Enter the **BLS private key** and the **Platform node key** from DMT when "
 "requested by dashmate."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:344
+#: ../../docs/user/masternodes/setup-evonode.rst:347
 msgid ""
 "Dashmate will automatically detect the external IP address and select the "
 "default ports for the network you are setting up. You can modify these "
@@ -498,27 +492,27 @@ msgid ""
 " be used."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:348
-#: ../../docs/user/masternodes/setup-evonode.rst:416
+#: ../../docs/user/masternodes/setup-evonode.rst:351
+#: ../../docs/user/masternodes/setup-evonode.rst:419
 msgid ""
 "Once the dashmate wizard has completed successfully, start your node as "
 "follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:353
-#: ../../docs/user/masternodes/setup-evonode.rst:420
+#: ../../docs/user/masternodes/setup-evonode.rst:356
+#: ../../docs/user/masternodes/setup-evonode.rst:423
 msgid ""
 "You can manage your masternode status, configuration, and running state "
 "entirely from within dashmate. See the dashmate :hoverxref:`node operation "
 "documentation <dashmate-node-operation>` for details."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:362
+#: ../../docs/user/masternodes/setup-evonode.rst:365
 msgid "Option 2: Registering from dashmate"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:365
-#: ../../docs/user/masternodes/setup-evonode.rst:430
+#: ../../docs/user/masternodes/setup-evonode.rst:368
+#: ../../docs/user/masternodes/setup-evonode.rst:433
 msgid ""
 "For mainnet masternodes, it highly is recommended to :ref:`store the "
 "collateral on a hardware wallet <evonode-send-collateral-hardware>` and use "
@@ -526,7 +520,7 @@ msgid ""
 "Registering from a hardware wallet <register-evonode-hardware>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:370
+#: ../../docs/user/masternodes/setup-evonode.rst:373
 msgid ""
 "Dashmate can assist with masternode registration by requesting the "
 "parameters necessary to construct a valid protx command that can be sent "
@@ -535,11 +529,11 @@ msgid ""
 "hardware wallet."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:376
+#: ../../docs/user/masternodes/setup-evonode.rst:379
 msgid "Collect required information"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:378
+#: ../../docs/user/masternodes/setup-evonode.rst:381
 msgid ""
 "Prior to running the dashmate setup wizard you should obtain the "
 ":hoverxref:`collateral transaction info <evonode-mn-outputs>` and the owner,"
@@ -548,17 +542,17 @@ msgid ""
 "masternode addresses section <evonode-get-addresses>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:385
+#: ../../docs/user/masternodes/setup-evonode.rst:388
 msgid "Run the setup wizard"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:387
+#: ../../docs/user/masternodes/setup-evonode.rst:390
 msgid ""
 "To begin masternode setup, run ``dashmate setup`` to start the interactive "
 "wizard::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:391
+#: ../../docs/user/masternodes/setup-evonode.rst:394
 msgid ""
 "You will be prompted to select a network, node type, IP address and BLS "
 "private key. When setting up an unregistered masternode, you will also be "
@@ -566,18 +560,18 @@ msgid ""
 "payout addresses."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:395
+#: ../../docs/user/masternodes/setup-evonode.rst:398
 msgid ""
 "Enter the requested information or accept the detected/generated defaults. "
 "For an example showing all steps of the setup wizard, refer to the "
 ":hoverxref:`dashmate section <dashmate-wizard-walkthrough>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:400
+#: ../../docs/user/masternodes/setup-evonode.rst:403
 msgid "Submit the ProRegTx"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:402
+#: ../../docs/user/masternodes/setup-evonode.rst:405
 msgid ""
 "The dashmate wizard will output a command you can use to submit the provider"
 " registration special transaction that registers the masternode on the "
@@ -585,51 +579,51 @@ msgid ""
 "Dash Core console."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:411
+#: ../../docs/user/masternodes/setup-evonode.rst:414
 msgid "Registration command"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:414
+#: ../../docs/user/masternodes/setup-evonode.rst:417
 msgid "Start the node"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:427
+#: ../../docs/user/masternodes/setup-evonode.rst:430
 msgid "Option 3: Registering from Dash Core wallet"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:435
+#: ../../docs/user/masternodes/setup-evonode.rst:438
 msgid ""
 "If you prefer managing the collateral and keys using Dash Core, the "
 "following sections show how to generate and retrieve information that may be"
 " required by dashmate or the Dash Masternode Tool."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:441
+#: ../../docs/user/masternodes/setup-evonode.rst:444
 msgid "Identify the funding transaction"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:443
+#: ../../docs/user/masternodes/setup-evonode.rst:446
 msgid ""
 "If you used an address in Dash Core wallet for your collateral transaction, "
 "you now need to find the txid of the transaction. Click **Window > Console**"
 " and enter the following command::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:449
+#: ../../docs/user/masternodes/setup-evonode.rst:452
 msgid "This should return a string of characters similar to the following::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:455
+#: ../../docs/user/masternodes/setup-evonode.rst:458
 msgid ""
 "The first long string is your ``collateralHash``, while the last number is "
 "the ``collateralIndex``."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:462
+#: ../../docs/user/masternodes/setup-evonode.rst:465
 msgid "Generate a BLS key pair"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:464
+#: ../../docs/user/masternodes/setup-evonode.rst:467
 msgid ""
 "A public/private BLS key pair is required to operate a masternode. The "
 "private key is specified on the masternode itself, and allows it to be "
@@ -637,64 +631,64 @@ msgid ""
 "transaction with the corresponding public key has been created."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:469
+#: ../../docs/user/masternodes/setup-evonode.rst:472
 msgid ""
 "If you are using a hosting service, they may provide you with their public "
 "key, and you can skip this step. If you are hosting your own masternode or "
 "have agreed to provide your host with the BLS private key, generate a BLS "
-"public/private keypair in Dash Core by clicking **Tools > Console** and "
+"public/private keypair in Dash Core by clicking **Window > Console** and "
 "entering the following command::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:485
-#: ../../docs/user/masternodes/setup-evonode.rst:514
+#: ../../docs/user/masternodes/setup-evonode.rst:488
+#: ../../docs/user/masternodes/setup-evonode.rst:517
 msgid ""
 "**These keys are NOT stored by the wallet and must be backed up and kept "
 "secure.**"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:492
+#: ../../docs/user/masternodes/setup-evonode.rst:495
 msgid "Generate a Platform Node ID"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:494
+#: ../../docs/user/masternodes/setup-evonode.rst:497
 msgid ""
 "The following command will generate new P2P key using Tenderdash and display"
 " it on the screen::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:501
+#: ../../docs/user/masternodes/setup-evonode.rst:504
 msgid ""
 "Save the value contained in the ``id`` field for use as your "
 "``platformNodeID``."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:504
+#: ../../docs/user/masternodes/setup-evonode.rst:507
 msgid ""
 "Alternatively, the following commands can be used generate P2P key, save it "
 "to `privkey.pem`, and generate ``platformNodeID`` in hex format::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:521
+#: ../../docs/user/masternodes/setup-evonode.rst:524
 msgid "Get masternode addresses"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:525
+#: ../../docs/user/masternodes/setup-evonode.rst:528
 msgid "Owner address"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:527
+#: ../../docs/user/masternodes/setup-evonode.rst:530
 msgid ""
 "First, we need to get a new, unused address from the wallet to serve as the "
 "**owner key address** (``ownerKeyAddr``). This is not the same as the "
 "collateral address holding 4000 Dash. Generate a new address as follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:537
+#: ../../docs/user/masternodes/setup-evonode.rst:540
 msgid "Voting address"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:539
+#: ../../docs/user/masternodes/setup-evonode.rst:542
 msgid ""
 "This address can also be used as the **voting key address** "
 "(``votingKeyAddr``). Alternatively, you can specify an address provided to "
@@ -702,28 +696,28 @@ msgid ""
 "address as follows::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:549
+#: ../../docs/user/masternodes/setup-evonode.rst:552
 msgid "Payout address"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:550
+#: ../../docs/user/masternodes/setup-evonode.rst:553
 msgid ""
 "Then either generate or choose an existing address to receive the **owner's "
 "masternode payouts** (``payoutAddress``). It is also possible to use an "
 "address external to the wallet::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:562
+#: ../../docs/user/masternodes/setup-evonode.rst:565
 msgid "Upgrade Core-only evonode"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:564
+#: ../../docs/user/masternodes/setup-evonode.rst:567
 msgid ""
 "There are three options to proceed with upgrading an existing Core-only "
 "evonode to support Platform. Please choose one which is suitable for you:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:567
+#: ../../docs/user/masternodes/setup-evonode.rst:570
 msgid ""
 "Upgrade an existing dashmate node. If you already have a dashmate-based "
 "evonode that meets the :ref:`minimum system requirements <evonode-hardware-"
@@ -732,7 +726,7 @@ msgid ""
 "dashmate-v1>`."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:571
+#: ../../docs/user/masternodes/setup-evonode.rst:574
 msgid ""
 ":ref:`Set up a dashmate node on a new host <evonode-upgrade-new-host>`. If "
 "you are running an evonode with dashd on a host that does not meet the "
@@ -741,32 +735,32 @@ msgid ""
 " the following details when evaluating this option:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:576
+#: ../../docs/user/masternodes/setup-evonode.rst:579
 msgid ""
 "You will need to set up a new server and keep the existing and new servers "
 "running while Core is syncing on the new server."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:578
+#: ../../docs/user/masternodes/setup-evonode.rst:581
 msgid ""
 "You must either be able to move your current public IP to the new server or "
 "update the IP address using a :ref:`ProUpServTx <dip3-update-service>` "
 "update."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:580
+#: ../../docs/user/masternodes/setup-evonode.rst:583
 msgid ""
 "Your existing node will continue to operate while you set up the new server,"
 " so any problems with the new node will not affect the existing one."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:582
+#: ../../docs/user/masternodes/setup-evonode.rst:585
 msgid ""
 "This is a good opportunity to upgrade the OS and software to current "
 "versions."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:583
+#: ../../docs/user/masternodes/setup-evonode.rst:586
 msgid ""
 ":ref:`Set up a dashmate node on your existing host <evonode-upgrade-"
 "existing-host>`. If you prefer to install dashmate on the same server as "
@@ -775,66 +769,66 @@ msgid ""
 "mins)."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:589
+#: ../../docs/user/masternodes/setup-evonode.rst:592
 msgid "Prerequisites"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:591
+#: ../../docs/user/masternodes/setup-evonode.rst:594
 msgid ""
 "ARM64 or x86-64 Linux host (Ubuntu is recommended) that meets the "
 ":ref:`minimum requirements <evonode-hardware-reqs-table>`"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:593
+#: ../../docs/user/masternodes/setup-evonode.rst:596
 msgid "Public IPv4 address"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:594
+#: ../../docs/user/masternodes/setup-evonode.rst:597
 msgid ""
 "Network configuration (firewall, security groups) allowing public access to "
 "the following TCP ports:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:597
+#: ../../docs/user/masternodes/setup-evonode.rst:600
 msgid "9999/tcp"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:598
+#: ../../docs/user/masternodes/setup-evonode.rst:601
 msgid "443/tcp"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:599
+#: ../../docs/user/masternodes/setup-evonode.rst:602
 msgid "26656/tcp"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:600
+#: ../../docs/user/masternodes/setup-evonode.rst:603
 msgid "80/tcp (required for Let's Encrypt or ZeroSSL certificate validation)"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:601
+#: ../../docs/user/masternodes/setup-evonode.rst:604
 msgid ""
 "Backup of any existing Dash Core and dashmate configuration data, including "
 "private keys"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:602
+#: ../../docs/user/masternodes/setup-evonode.rst:605
 msgid ""
 "An email address for Let's Encrypt certificate registration, or a `ZeroSSL "
 "API access key <https://app.zerossl.com/developer>`_, or an SSL certificate "
 "for the public IPv4 address (not DNS name)"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:609
+#: ../../docs/user/masternodes/setup-evonode.rst:612
 msgid "SSL certificates"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:611
+#: ../../docs/user/masternodes/setup-evonode.rst:614
 msgid ""
 "An SSL certificate is required for your evonode to communicate securely with"
 " the Dash Platform network. There are three ways to get SSL certificates:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:614
+#: ../../docs/user/masternodes/setup-evonode.rst:617
 msgid ""
 "**Let's Encrypt (recommended)**. Let's Encrypt is a free, automated "
 "certificate authority that provides SSL certificates at no cost and with no "
@@ -845,21 +839,21 @@ msgid ""
 "notifications."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:620
+#: ../../docs/user/masternodes/setup-evonode.rst:623
 msgid ""
 "During ``dashmate setup``, select **Let's Encrypt** as the SSL provider and "
 "enter your email address when prompted. Dashmate will handle the rest, "
 "including automatic renewal before certificates expire."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:626
+#: ../../docs/user/masternodes/setup-evonode.rst:629
 msgid ""
 "Let's Encrypt requires port 80/tcp to be open for the ACME HTTP-01 challenge"
 " used to validate your server's IP address during certificate issuance and "
 "renewal."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:629
+#: ../../docs/user/masternodes/setup-evonode.rst:632
 msgid ""
 "**ZeroSSL**. ZeroSSL provides an API that allows dashmate to obtain and "
 "update your certificates automatically. The free plan provides 3 free "
@@ -868,27 +862,27 @@ msgid ""
 "following steps:"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:634
+#: ../../docs/user/masternodes/setup-evonode.rst:637
 msgid ""
 "Register on `https://zerossl.com/ <https://zerossl.com/>`_. *We recommend "
 "not using your personal email address.*"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:636
+#: ../../docs/user/masternodes/setup-evonode.rst:639
 msgid "Log in and click ``Developer`` on the left sidebar."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:637
+#: ../../docs/user/masternodes/setup-evonode.rst:640
 msgid ""
 "Copy your ZeroSSL API key to provide to dashmate later. *Do not create a "
 "\"New certificate\".*"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:642
+#: ../../docs/user/masternodes/setup-evonode.rst:645
 msgid "ZeroSSL Developer tab showing the API key"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:644
+#: ../../docs/user/masternodes/setup-evonode.rst:647
 msgid ""
 "**Manual certificate upload**. Obtain SSL certificates for your IP address "
 "using any available provider and upload the certificate files to your "
@@ -897,7 +891,7 @@ msgid ""
 "accept cryptocurrency."
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:649
+#: ../../docs/user/masternodes/setup-evonode.rst:652
 msgid ""
 "Please make sure that the certificate chain file contains your server "
 "certificate at the top and intermediate/root certificates if present. If a "
@@ -905,12 +899,12 @@ msgid ""
 "file::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:655
+#: ../../docs/user/masternodes/setup-evonode.rst:658
 msgid ""
 "Verify the validity of the private key and certificate chain by running "
 "these commands::"
 msgstr ""
 
-#: ../../docs/user/masternodes/setup-evonode.rst:660
+#: ../../docs/user/masternodes/setup-evonode.rst:663
 msgid "The output of these two commands should be the same."
 msgstr ""

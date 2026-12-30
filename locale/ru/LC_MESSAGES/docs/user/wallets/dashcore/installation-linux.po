@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:57+0000\n"
 "Last-Translator: VONCAN, 2024\n"
 "Language-Team: Russian (https://app.transifex.com/dash/teams/37570/ru/)\n"
@@ -53,14 +53,10 @@ msgstr "Процедура скачивания кошелька Dash Core"
 
 #: ../../docs/user/wallets/dashcore/installation-linux.rst:17
 msgid ""
-"Visit https://www.dash.org/downloads/ to download the latest Dash Core "
+"Visit https://www.dash.org/download/ to download the latest Dash Core "
 "wallet. In most cases, the website will properly detect which version you "
 "need. Click the Dash Core button to download the package directly."
 msgstr ""
-"Чтобы скачать последнюю версию кошелька Dash Core, зайдите на "
-"https://www.dash.org/downloads/. В большинстве случаев, сайт самостоятельно "
-"определит, какая версия вам необходима. Нажмите на кнопку **Скачать "
-"установщик**, чтобы скачать пакет установки напрямую."
 
 #: ../../docs/user/wallets/dashcore/installation-linux.rst:25
 msgid "The website properly detects the wallet appropriate for your system"
@@ -84,12 +80,8 @@ msgid ""
 "If the response is ``x86_64``, download **Dash Core x64**. If the response "
 "is ``aarch64``, download **Dash Core ARM**. Once you know which version you "
 "need, download the Dash Core TGZ file to your computer from "
-"https://www.dash.org/downloads/ and save it to your Downloads folder."
+"https://www.dash.org/download/ and save it to your Downloads folder."
 msgstr ""
-"Если ответ ``x86_64``, загрузите **Dash Core x64**. Если ответ ``aarch64``, "
-"загрузите **Dash Core ARM**. После того как вы узнаете, какая версия вам "
-"нужна, скачайте файл Dash Core TGZ на свой компьютер с сайта "
-"https://www.dash.org/downloads/ и сохраните его в папке Downloads."
 
 #: ../../docs/user/wallets/dashcore/installation-linux.rst:40
 msgid ""
@@ -185,7 +177,7 @@ msgstr "Извлеките Dash Core следующим образом::"
 
 #: ../../docs/user/wallets/dashcore/installation-linux.rst:92
 msgid ""
-"This will create a folder named ``dashcore-23.1.0`` in the current working "
+"This will create a folder named ``dashcore-24.0.3`` in the current working "
 "directory. We will now install the executable binaries to ``/usr/local/bin``"
 " using the ``install`` command::"
 msgstr ""
@@ -320,25 +312,16 @@ msgstr ""
 msgid "Creating your Dash Wallet"
 msgstr "Создание вашего Dash кошелька"
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:195
-msgid "HD wallets are now created by default."
-msgstr "Теперь HD-кошельки создаются по умолчанию."
-
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:197
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:193
 msgid ""
 "If no wallet files are loaded, you will get this prompt in the Overview tab."
 " To create a wallet, click the **Create a new wallet** button or click "
-"**File** -> **Create Wallet**. HD wallets are created by default. See the "
-":hoverxref:`advanced topics section <dashcore-hd>` for information about HD "
-"wallets."
+"**File** -> **Create Wallet**. New wallets are HD descriptor wallets. See "
+"the :hoverxref:`advanced topics section <dashcore-hd>` for information about"
+" HD wallets."
 msgstr ""
-"Если файлы кошельков не загружены, вы получите это сообщение на вкладке "
-"Обзор. Чтобы создать кошелек, нажмите кнопку **Создать новый кошелек** или "
-"**Файл** -> **Создать кошелек**. По умолчанию создаются HD-кошельки. "
-"Информацию о HD-кошельках см. в :hoverxref:`разделе дополнительных тем "
-"<dashcore-hd>`."
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:206
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:202
 msgid ""
 "You will be prompted to create a new wallet with a custom wallet name. By "
 "default, your wallet will be encrypted. You may choose to uncheck the box "
@@ -350,11 +333,20 @@ msgstr ""
 "зашифровать кошелек позже. В следующем разделе мы приводим инструкции по "
 "шифрованию кошелька."
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:215
-msgid "Setting your password"
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:207
+msgid ""
+"Click **Show Advanced Options** to see the wallet type. The **Descriptor "
+"Wallet** box is checked by default. Unchecking it creates a legacy wallet, "
+"which is only needed for commands that do not support descriptor wallets. "
+"Dash Core does not create automatic backups of descriptor wallets, so make "
+"your own :ref:`backup <dashcore-backup>` and keep your recovery phrase safe."
 msgstr ""
 
 #: ../../docs/user/wallets/dashcore/installation-linux.rst:217
+msgid "Setting your password"
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:219
 msgid ""
 "If you do choose to encrypt now, you will be asked to enter and verify a "
 "password."
@@ -362,32 +354,32 @@ msgstr ""
 "Если вы выберете шифрование сейчас, то вам будет предложено ввести и "
 "подтвердить пароль."
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:222
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:224
 msgid "Enter a password"
 msgstr "Введите пароль"
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:224
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:226
 msgid ""
 "Following that, you will get a standard warning. Click **Yes** to continue."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:229
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:303
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:231
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:306
 msgid "Confirm you want to encrypt your wallet"
 msgstr "Подтвердите, что вы хотите зашифровать кошелёк"
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:234
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:236
 msgid "Backing up your mnemonic"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:236
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:238
 msgid ""
 "Dash Core will display your mnemonic phrase (also called a recovery phrase) "
 "for all wallets (encrypted or not). This phrase can be used to restore your "
 "wallet if you lose access to your device."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:242
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:244
 msgid ""
 "**CRITICAL**: If you lose your mnemonic seed phrase, you will permanently "
 "lose access to your wallet and all funds. Write it down on paper (not "
@@ -395,47 +387,47 @@ msgid ""
 "mnemonic with anyone."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:249
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:251
 msgid "Mnemonic phrase backup prompt"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:251
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:253
 msgid ""
 "Click the **Show** button to reveal your mnemonic phrase. Then, write down "
 "all the words in order and check the \"I have written down my mnemonic\" "
 "checkbox to continue."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:257
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:259
 msgid "Revealing the mnemonic phrase"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:259
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:261
 msgid ""
 "Dash Core will then ask you to verify that you correctly saved the phrase by"
 " entering specific words from your mnemonic. Enter the requested words to "
 "confirm you have properly saved your mnemonic phrase."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:263
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:265
 msgid ""
 "As you enter each word correctly, a green checkmark will appear beside it. "
 "Once you have successfully verified your mnemonic, click **Continue** to "
 "complete the wallet creation process."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:270
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:272
 msgid "Mnemonic verification"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:274
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:276
 msgid ""
-"For more information about HD wallets and how to view or restore your "
-"mnemonic phrase later, see the :hoverxref:`advanced topics section "
-"<dashcore-hd>`."
+"To view your mnemonic phrase later, click **Settings > Show Recovery "
+"Phrase…**. For more information about HD wallets and how to restore your "
+"mnemonic phrase, see the :hoverxref:`advanced topics section <dashcore-hd>`."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:277
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:280
 msgid ""
 "The following section will detail the steps you need to follow if you choose"
 " to encrypt your Dash wallet later."
@@ -443,29 +435,29 @@ msgstr ""
 "В следующем разделе подробно описаны действия, которые необходимо выполнить,"
 " если вы решите зашифровать свой кошелек Dash позже."
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:284
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:287
 msgid "Encrypting your Dash wallet"
 msgstr "Шифрование паролем кошелька Dash Core"
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:286
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:289
 msgid "To encrypt your wallet, click **Settings** > **Encrypt wallet**."
 msgstr ""
 "Для того, чтобы зашифровать кошелёк, кликните **Настройки > Зашифровать "
 "кошелёк**  "
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:291
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:294
 msgid "Encrypting the Dash wallet with a password"
 msgstr "Шифрование паролем кошелька Dash"
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:293
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:296
 msgid "You will be asked to enter and verify a password."
 msgstr "Вам поступит запрос ввести и подтвердить пароль."
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:298
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:301
 msgid "Entering a password"
 msgstr "Ввод пароля"
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:305
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:308
 msgid ""
 "When the encryption process is complete, you will see a warning that past "
 "backups of your wallet will no longer be usable, and be asked to shut down "
@@ -478,6 +470,6 @@ msgstr ""
 "кошелёк Dash Core, то увидите небольшой зеленый знак замка в нижней правой "
 "части экрана."
 
-#: ../../docs/user/wallets/dashcore/installation-linux.rst:313
+#: ../../docs/user/wallets/dashcore/installation-linux.rst:316
 msgid "Fully encrypted and synchronized Dash Core wallet"
 msgstr "Кошелёк Dash Core полностью зашифрован и синхронизирован"

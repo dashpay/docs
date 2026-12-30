@@ -41,34 +41,174 @@ Install and configure Docker::
 Install dashmate
 ----------------
 
-There are several methods available for installing dashmate. Installing the Linux, MacOS, or Windows
-packages from the `GitHub releases page <https://github.com/dashpay/platform/releases/latest>`__ is
-recommended for mainnet masternodes.
+On Debian and Ubuntu, use Dash's signed apt repository for mainnet masternodes. Linux, macOS
+and Windows packages are also available on the `GitHub releases page
+<https://github.com/dashpay/platform/releases/latest>`__.
+
+.. _dashmate-install-apt:
+
+Dash apt repository
+^^^^^^^^^^^^^^^^^^^
+
+The ``stable`` suite provides final releases for amd64 and arm64. Add the repository once.
+This block checks the signing key's SHA-256 before installing it and stops on error::
+
+   (
+   set -e
+   keyring=$(mktemp)
+   trap 'rm -f "$keyring"' EXIT
+   curl --proto '=https' -fsSL https://apt.services.dash.org/dashmate/dashmate-archive-keyring.gpg -o "$keyring"
+   echo "08006df56f24e282f19012a29e539dad431654abefefd697832ac61918b01230  $keyring" | sha256sum -c -
+   sudo install -d -m 0755 /etc/apt/keyrings
+   sudo install -m 0644 "$keyring" /etc/apt/keyrings/dashmate-archive-keyring.gpg
+   sudo tee /etc/apt/sources.list.d/dashmate.sources > /dev/null <<'EOF'
+   Types: deb
+   URIs: https://apt.services.dash.org/dashmate
+   Suites: stable
+   Components: main
+   Architectures: amd64 arm64
+   Signed-By: /etc/apt/keyrings/dashmate-archive-keyring.gpg
+   EOF
+   sudo apt update
+   )
+
+To check the primary key fingerprint, run ``gpg --show-keys /etc/apt/keyrings/dashmate-archive-keyring.gpg``
+(from the ``gnupg`` package). The fingerprint is ``A5F9 0926 475E F253 46DC E268 36EF 5BF8 53D1 00FE``.
+
+On a **new host**, install dashmate::
+
+   sudo apt update && sudo apt install dashmate
+
+Check the installed version with ``dashmate --version``. For a running node, follow
+:ref:`dashmate-node-update` so the new package is downloaded before you stop the node.
+
+From 5.1.0-rc.2 onward, the Debian package ships the source file and keyring shown above.
+It also installs ``/etc/apt/preferences.d/dashmate.pref``, which limits apt's package
+selection from this repository to dashmate. Keep the source file as shown so dpkg can take
+it over without prompting. Removing the package leaves these files in place. Purging it
+removes them.
+
+.. _dashmate-install-testing:
+
+Following prereleases
+^^^^^^^^^^^^^^^^^^^^^
+
+To follow betas and release candidates as well as final releases, add the ``testing`` suite
+in its own source file. For development builds, use ``Suites: dev`` in the block below.
+Both sources use the package's keyring, so a key renewal applies to both::
+
+   (
+   set -e
+   if [ ! -e /etc/apt/keyrings/dashmate-archive-keyring.gpg ]; then
+     keyring=$(mktemp)
+     trap 'rm -f "$keyring"' EXIT
+     curl --proto '=https' -fsSL https://apt.services.dash.org/dashmate/dashmate-archive-keyring.gpg -o "$keyring"
+     echo "08006df56f24e282f19012a29e539dad431654abefefd697832ac61918b01230  $keyring" | sha256sum -c -
+     sudo install -d -m 0755 /etc/apt/keyrings
+     sudo install -m 0644 "$keyring" /etc/apt/keyrings/dashmate-archive-keyring.gpg
+   fi
+   sudo tee /etc/apt/sources.list.d/dashmate-testing.sources > /dev/null <<'EOF'
+   Types: deb
+   URIs: https://apt.services.dash.org/dashmate
+   Suites: testing
+   Components: main
+   Architectures: amd64 arm64
+   Signed-By: /etc/apt/keyrings/dashmate-archive-keyring.gpg
+   EOF
+   sudo rm -f /etc/apt/keyrings/dashmate-testing-archive-keyring.gpg
+   sudo apt update
+   )
+
+On a new host, install dashmate with ``sudo apt install dashmate``. The package adds the
+``stable`` source automatically. With both suites enabled, apt selects the highest
+version either offers. On a running node, continue with :ref:`dashmate-node-update`.
+
+To stop following prereleases, remove the extra source and any key or pin left by earlier
+instructions. Keep the shared keyring for ``stable``. The installed version stays in place
+until ``stable`` offers a newer version::
+
+   sudo rm -f /etc/apt/sources.list.d/dashmate-testing.sources \
+     /etc/apt/keyrings/dashmate-testing-archive-keyring.gpg \
+     /etc/apt/preferences.d/dashmate-testing.pref
+   sudo apt update
+
+If earlier instructions led you to edit ``dashmate.sources``, restore its ``Suites: stable``
+line. When purging dashmate, remove the extra source as above so apt does not look for its
+deleted keyring.
 
 .. _dashmate-install-deb:
 
 Debian package
 ^^^^^^^^^^^^^^
 
-Download the newest dashmate installation package for your architecture from the `GitHub releases
-page <https://github.com/dashpay/platform/releases/latest>`__::
+As an alternative to setting up apt first, download a package from GitHub. Run the download
+and install steps in the same shell. Packages from 5.1.0-rc.2 onward add the apt repository
+for :ref:`future updates <dashmate-node-update>`. This block selects the latest final release for your
+architecture, downloads it into a private directory and verifies it against that release's
+``SHA256SUMS``::
 
-   wget https://github.com/dashpay/platform/releases/download/v5.0.3/dashmate_5.0.3.5e9aff1c48-1_amd64.deb
+   DASHMATE_DEB=""
+   DASHMATE_DEB_URL="$(curl -fsSL https://api.github.com/repos/dashpay/platform/releases/latest \
+     | grep -o "https://[^\"]*_$(dpkg --print-architecture)\.deb" \
+     | head -n 1)"
+   DASHMATE_DEB_DIR="$(mktemp -d)"
+   if [ -n "$DASHMATE_DEB_URL" ] && [ -n "$DASHMATE_DEB_DIR" ] && [ -d "$DASHMATE_DEB_DIR" ] \
+     && curl -fL -o "$DASHMATE_DEB_DIR/$(basename "$DASHMATE_DEB_URL")" "$DASHMATE_DEB_URL" \
+     && curl -fL -o "$DASHMATE_DEB_DIR/SHA256SUMS" "$(dirname "$DASHMATE_DEB_URL")/SHA256SUMS" \
+     && (cd "$DASHMATE_DEB_DIR" && awk -v f="$(basename "$DASHMATE_DEB_URL")" '$2 == f' SHA256SUMS | sha256sum -c -); then
+     DASHMATE_DEB="$DASHMATE_DEB_DIR/$(basename "$DASHMATE_DEB_URL")"
+     echo "Downloaded $DASHMATE_DEB"
+   else
+     echo "Could not download and verify the dashmate package. Try again later." >&2
+   fi
 
-Install dashmate using apt::
+.. _dashmate-install-deb-prerelease:
 
-   sudo apt update
-   sudo apt install ./dashmate_5.0.3.5e9aff1c48-1_amd64.deb
+Downloading a prerelease package
+"""""""""""""""""""""""""""""""""
 
-.. note:: At the end of the installation process, ``apt`` may display an error due to installing a downloaded package. You can ignore this error message:
-   
-   ``N: Download is performed unsandboxed as root as file '/home/ubuntu/dashmate_5.0.3.5e9aff1c48-1_amd64.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)``
+For a specific prerelease, copy the link to the ``.deb`` for your architecture from its
+`GitHub release <https://github.com/dashpay/platform/releases>`__.
+Run ``dpkg --print-architecture`` to check the architecture. Replace the example URL below
+with the link you copied. Releases before 5.1.0-rc.1 do not provide ``SHA256SUMS``::
+
+   DASHMATE_DEB=""
+   DASHMATE_DEB_URL="https://github.com/dashpay/platform/releases/download/v5.1.0-rc.2/dashmate_5.1.0.rc.2-1_amd64.deb"
+   DASHMATE_DEB_DIR="$(mktemp -d)"
+   if [ -n "$DASHMATE_DEB_DIR" ] && [ -d "$DASHMATE_DEB_DIR" ] \
+     && curl -fL -o "$DASHMATE_DEB_DIR/$(basename "$DASHMATE_DEB_URL")" "$DASHMATE_DEB_URL" \
+     && curl -fL -o "$DASHMATE_DEB_DIR/SHA256SUMS" "$(dirname "$DASHMATE_DEB_URL")/SHA256SUMS" \
+     && (cd "$DASHMATE_DEB_DIR" && awk -v f="$(basename "$DASHMATE_DEB_URL")" '$2 == f' SHA256SUMS | sha256sum -c -); then
+     DASHMATE_DEB="$DASHMATE_DEB_DIR/$(basename "$DASHMATE_DEB_URL")"
+     echo "Downloaded $DASHMATE_DEB"
+   else
+     echo "Could not download and verify the dashmate package. Check the link and try again." >&2
+   fi
+
+.. _dashmate-install-deb-file:
+
+Installing the downloaded package
+"""""""""""""""""""""""""""""""""
+
+After the download prints ``Downloaded``, install the verified file by path::
+
+   if [ -n "$DASHMATE_DEB" ] && [ -f "$DASHMATE_DEB" ]; then
+     sudo apt install "$DASHMATE_DEB"
+   else
+     echo "No downloaded dashmate package found, so nothing was installed. Run the download step again in this shell." >&2
+   fi
+
+.. note:: apt may report ``N: Download is performed unsandboxed as root`` because the
+   ``_apt`` user cannot read the private directory. This notice alone does not indicate an
+   installation failure.
+
+.. _dashmate-install-npm:
 
 Node package
 ^^^^^^^^^^^^
 
-.. warning:: This installation option is not recommended for mainnet masternodes. Please install
-            packages from the `GitHub releases page <https://github.com/dashpay/platform/releases/latest>`__.
+.. warning:: This installation option is not recommended for mainnet masternodes. On Debian and Ubuntu, use the
+   :ref:`Dash apt repository <dashmate-install-apt>`.
 
 .. dropdown:: Node.js dashmate install
 
@@ -77,7 +217,7 @@ Node package
 
      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
      source ~/.bashrc
-     nvm install 20
+     nvm install 24
 
    Once NodeJS has been installed, use npm to install dashmate::
 
@@ -348,24 +488,159 @@ status`` commands as follows::
 
    Dashmate displaying a range of status output
 
+.. _dashmate-node-update:
+
 Node update
 -----------
 
-To update dashmate, it is necessary to download and install the new version of dashmate. First, stop
-dashmate if it is running::
+The dashmate package provides the CLI. The ``dashmate update`` command updates the node's
+container images. Use the procedure for the way you installed the CLI.
 
-  dashmate stop
+Debian and Ubuntu
+^^^^^^^^^^^^^^^^^
 
-Next, install the new version of dashmate following the instructions in the :ref:`dashmate install
-section <dashmate-install>`.
+**Upgrading a 5.0.x host or another version older than 5.1.0-rc.2?** If
+``/etc/apt/sources.list.d/dashmate.sources`` is missing, :ref:`add the repository
+<dashmate-install-apt>` once. Run only the block that adds the source and refreshes apt.
+Leave the node running and continue below. Alternatively, :ref:`download and verify a
+GitHub package <dashmate-install-deb>` before stopping the node, then :ref:`install that
+file <dashmate-install-deb-file>` after stopping. After installation, continue with
+:ref:`dashmate-update-start`. Packages from 5.1.0-rc.2 onward set up the repository for
+future updates.
 
-Once the new version of dashmate is installed, update dash service docker images::
+.. _dashmate-update-deb-prerelease:
 
-  dashmate update
+To include prerelease candidates, :ref:`enable the testing suite <dashmate-install-testing>`
+before checking for a new version.
 
-Finally, restart dashmate::
-   
-  dashmate start
+Run each step in the **same shell** and stop at the first failure. Keep the node running
+while apt refreshes its indexes and downloads the candidate package. The option
+``--error-on=any`` stops the update if any configured repository fails to refresh. Fix or
+disable the failing repository and retry. A general ``sudo apt upgrade`` can install the
+package while the node is running. Use this download step instead::
+
+   DASHMATE_VERSION=""
+   if sudo apt update --error-on=any; then
+     DASHMATE_INSTALLED="$(dpkg-query -W -f='${Version}' dashmate)"
+     DASHMATE_CANDIDATE="$(LC_ALL=C apt-cache policy dashmate | awk '$1 == "Candidate:" { print $2 }')"
+     if [ -n "$DASHMATE_INSTALLED" ] && [ -n "$DASHMATE_CANDIDATE" ] \
+       && dpkg --compare-versions "$DASHMATE_CANDIDATE" gt "$DASHMATE_INSTALLED"; then
+       if sudo apt install --only-upgrade --download-only "dashmate=$DASHMATE_CANDIDATE"; then
+         DASHMATE_VERSION="$DASHMATE_CANDIDATE"
+         echo "Downloaded dashmate $DASHMATE_VERSION"
+       else
+         echo "Could not download dashmate $DASHMATE_CANDIDATE. Leave the node running and try again later." >&2
+       fi
+     else
+       echo "No new dashmate package: apt offers none newer than ${DASHMATE_INSTALLED:-the installed one}. Leave the node running and skip the install step."
+     fi
+   else
+     echo "apt update failed. Leave the node running, fix the error and try again." >&2
+   fi
+
+* **No new dashmate package** — leave the node running and run ``dashmate update``.
+  Check the result for every service. If the command fails or a service reports ``error``,
+  leave the node running, fix the error and retry. Once the command succeeds with no
+  errors, run ``dashmate restart`` if any service reported ``updated`` on this or an
+  earlier attempt. If every service was already ``up to date``, the update is complete.
+* **Download or refresh failed** — leave the node running, fix the error and retry the
+  download.
+* **Downloaded** — stop the node with ``dashmate stop``. If stopping fails, restore the
+  node with ``dashmate start`` and investigate before installing. After a successful
+  stop, install the exact version apt cached::
+
+   if [ -n "$DASHMATE_VERSION" ]; then
+     sudo apt install --only-upgrade --no-download "dashmate=$DASHMATE_VERSION"
+   else
+     echo "No downloaded dashmate version found, so nothing was installed. Run the download step again in this shell." >&2
+   fi
+
+Continue with :ref:`dashmate-update-start`.
+
+Node package (npm)
+^^^^^^^^^^^^^^^^^^
+
+In the shell you use to manage the running node, record the Node.js version, the path
+to the working CLI and the dashmate package version shown by npm::
+
+   node --version
+   command -v dashmate
+   npm prefix -g
+   npm ls -g --depth=0 dashmate
+   dashmate --version
+
+Check that the CLI is at ``$(npm prefix -g)/bin/dashmate`` and reports the release shown
+by npm. Keep this shell open for stopping the node and for recovery.
+
+Dashmate 5.1.1 requires Node.js 24 or later. If your current runtime meets the target
+release's requirements, use the current shell for installation. To move from an older
+runtime (such as Node.js 20 from an earlier guide), open a **second shell** as the same
+user while the node is running. In the second shell, run ``command -v nvm``. If it prints
+nothing, follow the :ref:`nvm installation and shell-loading steps <dashmate-install-npm>`
+in that shell. Once ``command -v nvm`` prints ``nvm``, run ``nvm install 24`` there. nvm
+selects the installed runtime and its global npm directory in that shell. Use the second
+shell for installation and keep the original shell on its working runtime.
+
+In the **installation shell**, confirm the runtime and check the release and its Node.js
+requirement before stopping the node. Run the commands one at a time and stop on error::
+
+   node --version
+   DASHMATE_TARGET=$(npm view dashmate@latest version)
+   npm view "dashmate@$DASHMATE_TARGET" version engines.node
+
+Once the runtime meets that requirement, run ``dashmate stop`` in the **original shell**.
+If stopping fails, use the working CLI in that shell to restore the node with
+``dashmate start`` and investigate. After a successful stop, install the selected release
+in the **installation shell**::
+
+   npm install -g "dashmate@$DASHMATE_TARGET"
+   command -v dashmate
+   npm prefix -g
+   dashmate --version
+
+Check that the selected executable is ``bin/dashmate`` under that npm prefix and reports
+``$DASHMATE_TARGET``. Continue with :ref:`dashmate-update-start` in this shell. When
+the node is running on the new release, use the same runtime in future shells. On a
+dedicated node upgraded with nvm, run ``nvm alias default "$(nvm current)"`` in the
+installation shell to make that exact version the default for the user. If other tools
+need the old default, run ``nvm use`` with the exact installation runtime in each new
+shell before running dashmate.
+
+If installation or verification fails, return to the **original shell**. Check
+``node --version``, ``command -v dashmate`` and ``dashmate --version`` against the
+values you recorded. If the previous CLI still works and matches, run ``dashmate start``
+there to restore service before retrying. If it is missing, broken or reports a different
+release, fix the npm error and reinstall the recorded package version under the original
+runtime with ``npm install -g dashmate@VERSION`` (replace ``VERSION`` with the version
+from ``npm ls``). Verify the CLI path and version again before running ``dashmate start``.
+
+.. _dashmate-update-start:
+
+Verify the version and start the node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If apt failed, check the Debian package state and version::
+
+   dpkg-query -W -f='${Status} ${Version}\n' dashmate
+
+If the status is ``install ok installed`` and the previous version is still installed,
+check that ``dashmate --version`` shows that release. Run ``dashmate start`` to restore
+the node, fix the installation error and retry the upgrade. If the package is partly
+installed, fix the error reported by apt. For an unpacked package awaiting configuration,
+run ``sudo dpkg --configure dashmate``. If reinstallation is needed, repeat the install
+from the cached version or the verified local file. Confirm that dpkg reports
+``install ok installed`` before starting the node.
+
+After a successful installation, run ``dashmate --version`` and check that it shows the
+expected release. If it differs, check which executable ``command -v dashmate`` selects
+before updating the images.
+
+Run ``dashmate update`` to pull the node's images and check the result for every service.
+When it succeeds with no ``error`` rows, run ``dashmate start``. If the command fails
+or any service reports ``error`` after a successful package installation, run
+``dashmate start`` to bring the node back up, then fix the error and retry the image update.
+After a successful retry, run ``dashmate restart`` if new images were pulled while the
+node was running.
 
 Troubleshooting
 ===============

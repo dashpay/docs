@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2023-05-04 16:28+0000\n"
 "Last-Translator: Yujin Joe <chichimakko@gmail.com>, 2023\n"
 "Language-Team: Korean (https://app.transifex.com/dash/teams/37570/ko/)\n"
@@ -89,41 +89,20 @@ msgid ""
 msgstr ""
 
 #: ../../docs/user/developers/sporks.rst:47
-msgid "SPORK_3_INSTANTSEND_BLOCK_FILTERING"
+msgid "SPORK_17_QUORUM_DKG_ENABLED"
 msgstr ""
 
 #: ../../docs/user/developers/sporks.rst:48
 msgid ""
-"If enabled, masternodes will reject blocks containing transactions in "
-"conflict with locked but unconfirmed InstantSend transactions."
+"Enables the `DKG process to create LLMQ quorums "
+"<https://github.com/dashpay/dips/blob/master/dip-0006.md>`_."
 msgstr ""
 
 #: ../../docs/user/developers/sporks.rst:51
-msgid "SPORK_9_SUPERBLOCKS_ENABLED"
-msgstr ""
-
-#: ../../docs/user/developers/sporks.rst:52
-msgid ""
-"If enabled, superblocks are verified and issued to pay proposal winners."
-msgstr ""
-
-#: ../../docs/user/developers/sporks.rst:55
-msgid "SPORK_17_QUORUM_DKG_ENABLED"
-msgstr ""
-
-#: ../../docs/user/developers/sporks.rst:56
-msgid ""
-"Enables the `DKG process to create LLMQ quorums "
-"<https://github.com/dashpay/dips/blob/master/dip-0006.md>`_. This spork will"
-" be turned on once 80% masternodes are upgraded to v0.14, which will enable "
-"DKG and DKG-based PoSe."
-msgstr ""
-
-#: ../../docs/user/developers/sporks.rst:61
 msgid "SPORK_19_CHAINLOCKS_ENABLED"
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:62
+#: ../../docs/user/developers/sporks.rst:52
 msgid ""
 "Enables :ref:`ChainLocks <chainlocks>`, a mechanism of preventing the risk "
 "to payments introduced by blockchain reorganization events. ChainLocks are "
@@ -131,45 +110,37 @@ msgid ""
 "<https://github.com/dashpay/dips/blob/master/dip-0008.md>`__."
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:66
+#: ../../docs/user/developers/sporks.rst:56
 msgid "SPORK_21_QUORUM_ALL_CONNECTED"
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:67
+#: ../../docs/user/developers/sporks.rst:57
 msgid ""
 "Enables connections between all masternodes in a quorum to optimize the "
 "signature recovery process."
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:70
+#: ../../docs/user/developers/sporks.rst:60
 msgid "SPORK_23_QUORUM_POSE"
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:71
+#: ../../docs/user/developers/sporks.rst:61
 msgid ""
 "Enforces Proof of Service requirements for masternodes to support a minimum "
 "protocol version and maintain open ports."
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:74
-msgid "SPORK_24_TEST_EHF"
-msgstr ""
-
-#: ../../docs/user/developers/sporks.rst:75
-msgid "Supports enhanced hard fork (EHF) testing."
-msgstr ""
-
-#: ../../docs/user/developers/sporks.rst:78
+#: ../../docs/user/developers/sporks.rst:65
 msgid "Viewing spork status"
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:80
+#: ../../docs/user/developers/sporks.rst:67
 msgid ""
 "The ``spork show`` and ``spork active`` commands issued in the debug window "
 "(or from ``dash-cli`` on a masternode) allow you to interact with sporks. "
 "You can open the debug window by selecting **Window > Console**."
 msgstr ""
 
-#: ../../docs/user/developers/sporks.rst:87
+#: ../../docs/user/developers/sporks.rst:76
 msgid "spork show and spork active output in the Dash Core debug console"
 msgstr ""

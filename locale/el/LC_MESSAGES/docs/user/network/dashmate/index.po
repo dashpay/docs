@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2023-05-04 16:28+0000\n"
 "Last-Translator: John Theman <Grdash@mail.com>, 2023\n"
 "Language-Team: Greek (https://app.transifex.com/dash/teams/37570/el/)\n"
@@ -70,71 +70,161 @@ msgstr ""
 
 #: ../../docs/user/network/dashmate/index.rst:44
 msgid ""
-"There are several methods available for installing dashmate. Installing the "
-"Linux, MacOS, or Windows packages from the `GitHub releases page "
-"<https://github.com/dashpay/platform/releases/latest>`__ is recommended for "
-"mainnet masternodes."
+"On Debian and Ubuntu, use Dash's signed apt repository for mainnet "
+"masternodes. Linux, macOS and Windows packages are also available on the "
+"`GitHub releases page "
+"<https://github.com/dashpay/platform/releases/latest>`__."
 msgstr ""
 
 #: ../../docs/user/network/dashmate/index.rst:51
-msgid "Debian package"
+msgid "Dash apt repository"
 msgstr ""
 
 #: ../../docs/user/network/dashmate/index.rst:53
 msgid ""
-"Download the newest dashmate installation package for your architecture from"
-" the `GitHub releases page "
-"<https://github.com/dashpay/platform/releases/latest>`__::"
+"The ``stable`` suite provides final releases for amd64 and arm64. Add the "
+"repository once. This block checks the signing key's SHA-256 before "
+"installing it and stops on error::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:58
-msgid "Install dashmate using apt::"
-msgstr ""
-
-#: ../../docs/user/network/dashmate/index.rst:63
+#: ../../docs/user/network/dashmate/index.rst:75
 msgid ""
-"At the end of the installation process, ``apt`` may display an error due to "
-"installing a downloaded package. You can ignore this error message:"
+"To check the primary key fingerprint, run ``gpg --show-keys "
+"/etc/apt/keyrings/dashmate-archive-keyring.gpg`` (from the ``gnupg`` "
+"package). The fingerprint is ``A5F9 0926 475E F253 46DC E268 36EF 5BF8 53D1 "
+"00FE``."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:65
+#: ../../docs/user/network/dashmate/index.rst:78
+msgid "On a **new host**, install dashmate::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:82
 msgid ""
-"``N: Download is performed unsandboxed as root as file "
-"'/home/ubuntu/dashmate_3.0.1.0a60b4dd1-1_amd64.deb' couldn't be accessed by "
-"user '_apt'. - pkgAcquire::Run (13: Permission denied)``"
+"Check the installed version with ``dashmate --version``. For a running node,"
+" follow :ref:`dashmate-node-update` so the new package is downloaded before "
+"you stop the node."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:68
+#: ../../docs/user/network/dashmate/index.rst:85
+msgid ""
+"From 5.1.0-rc.2 onward, the Debian package ships the source file and keyring"
+" shown above. It also installs ``/etc/apt/preferences.d/dashmate.pref``, "
+"which limits apt's package selection from this repository to dashmate. Keep "
+"the source file as shown so dpkg can take it over without prompting. "
+"Removing the package leaves these files in place. Purging it removes them."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:94
+msgid "Following prereleases"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:96
+msgid ""
+"To follow betas and release candidates as well as final releases, add the "
+"``testing`` suite in its own source file. For development builds, use "
+"``Suites: dev`` in the block below. Both sources use the package's keyring, "
+"so a key renewal applies to both::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:122
+msgid ""
+"On a new host, install dashmate with ``sudo apt install dashmate``. The "
+"package adds the ``stable`` source automatically. With both suites enabled, "
+"apt selects the highest version either offers. On a running node, continue "
+"with :ref:`dashmate-node-update`."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:126
+msgid ""
+"To stop following prereleases, remove the extra source and any key or pin "
+"left by earlier instructions. Keep the shared keyring for ``stable``. The "
+"installed version stays in place until ``stable`` offers a newer version::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:135
+msgid ""
+"If earlier instructions led you to edit ``dashmate.sources``, restore its "
+"``Suites: stable`` line. When purging dashmate, remove the extra source as "
+"above so apt does not look for its deleted keyring."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:142
+msgid "Debian package"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:144
+msgid ""
+"As an alternative to setting up apt first, download a package from GitHub. "
+"Run the download and install steps in the same shell. Packages from "
+"5.1.0-rc.2 onward add the apt repository for :ref:`future updates <dashmate-"
+"node-update>`. This block selects the latest final release for your "
+"architecture, downloads it into a private directory and verifies it against "
+"that release's ``SHA256SUMS``::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:168
+msgid "Downloading a prerelease package"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:170
+msgid ""
+"For a specific prerelease, copy the link to the ``.deb`` for your "
+"architecture from its `GitHub release "
+"<https://github.com/dashpay/platform/releases>`__. Run ``dpkg --print-"
+"architecture`` to check the architecture. Replace the example URL below with"
+" the link you copied. Releases before 5.1.0-rc.1 do not provide "
+"``SHA256SUMS``::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:191
+msgid "Installing the downloaded package"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:193
+msgid ""
+"After the download prints ``Downloaded``, install the verified file by "
+"path::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:201
+msgid ""
+"apt may report ``N: Download is performed unsandboxed as root`` because the "
+"``_apt`` user cannot read the private directory. This notice alone does not "
+"indicate an installation failure."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:208
 msgid "Node package"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:70
+#: ../../docs/user/network/dashmate/index.rst:210
 msgid ""
-"This installation option is not recommended for mainnet masternodes. Please "
-"install packages from the `GitHub releases page "
-"<https://github.com/dashpay/platform/releases/latest>`__."
+"This installation option is not recommended for mainnet masternodes. On "
+"Debian and Ubuntu, use the :ref:`Dash apt repository <dashmate-install-"
+"apt>`."
 msgstr ""
 
 #: ../../docs/user/network/dashmate/index.rst:0
 msgid "Node.js dashmate install"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:75
+#: ../../docs/user/network/dashmate/index.rst:215
 msgid ""
 "To install the NodeJS package, it is necessary to install NodeJS first. We "
 "recommend installing it using `nvm <https://github.com/nvm-"
 "sh/nvm#readme>`__::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:82
+#: ../../docs/user/network/dashmate/index.rst:222
 msgid "Once NodeJS has been installed, use npm to install dashmate::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:89
+#: ../../docs/user/network/dashmate/index.rst:229
 msgid "Masternode setup"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:91
+#: ../../docs/user/network/dashmate/index.rst:231
 msgid ""
 "Dashmate is primarily recommended for setting up Evolution masternodes "
 "(evonodes). With the exception of a few minor extra steps for evonodes, the "
@@ -143,104 +233,104 @@ msgid ""
 "step-by-step tutorial."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:102
+#: ../../docs/user/network/dashmate/index.rst:242
 msgid ""
 "To begin masternode setup, run ``dashmate setup`` to start the interactive "
 "wizard::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:107
+#: ../../docs/user/network/dashmate/index.rst:247
 msgid "Set Network and Node type"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:113
+#: ../../docs/user/network/dashmate/index.rst:253
 msgid "Select the testnet network preset"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:119
+#: ../../docs/user/network/dashmate/index.rst:259
 msgid "Create an Evolution masternode"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:121
+#: ../../docs/user/network/dashmate/index.rst:261
 msgid ""
 "Select **No** to register a new masternode or **Yes** to import information "
 "about an existing masternode."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:128
+#: ../../docs/user/network/dashmate/index.rst:268
 msgid "Set up a new masternode"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:130
+#: ../../docs/user/network/dashmate/index.rst:270
 msgid ""
 "If registering a new masternode, jump to the :ref:`defining keys and "
 "addresses <dashmate-define-keys-addresses>` section next."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:134
+#: ../../docs/user/network/dashmate/index.rst:274
 msgid "Import existing Core data"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:136
+#: ../../docs/user/network/dashmate/index.rst:276
 msgid ""
 "The following step only applies when migrating an existing masternode into "
 "dashmate."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:138
+#: ../../docs/user/network/dashmate/index.rst:278
 msgid ""
 "If you chose to import an existing masternode in the previous step, you will"
 " be prompted for the location of your existing installation."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:145
+#: ../../docs/user/network/dashmate/index.rst:285
 msgid "Import existing data"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:151
+#: ../../docs/user/network/dashmate/index.rst:291
 msgid "Enter existing Core data directory"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:157
+#: ../../docs/user/network/dashmate/index.rst:297
 msgid "Core data import complete"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:159
+#: ../../docs/user/network/dashmate/index.rst:299
 msgid ""
 "Once the Core data has been imported, jump to the :ref:`configure "
 "communication <dashmate-configure-communication>` section."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:165
+#: ../../docs/user/network/dashmate/index.rst:305
 msgid "Define Keys and Addresses"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:171
+#: ../../docs/user/network/dashmate/index.rst:311
 msgid "Store masternode keys in Dash Core"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:173
+#: ../../docs/user/network/dashmate/index.rst:313
 msgid ""
 "Enter the requested information from your :hoverxref:`collateral funding "
 "transaction <evonode-send-collateral>`. You can find these values using Dash"
 " Core's :hoverxref:`masternode outputs <evonode-mn-outputs>` command."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:181
+#: ../../docs/user/network/dashmate/index.rst:321
 msgid "Enter collateral transaction information"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:183
+#: ../../docs/user/network/dashmate/index.rst:323
 msgid ""
 "Enter the owner, voting, and payout addresses you :hoverxref:`generated "
 "using Dash Core <evonode-get-addresses>` or your selected wallet."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:190
+#: ../../docs/user/network/dashmate/index.rst:330
 msgid "Enter masternode addresses"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:192
+#: ../../docs/user/network/dashmate/index.rst:332
 msgid ""
 "Enter an operator BLS private key. You can enter one you have created (e.g. "
 ":hoverxref:`using Dash Core <evonode-bls-generation>`) or received from a "
@@ -248,39 +338,39 @@ msgid ""
 "dashmate."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:196
+#: ../../docs/user/network/dashmate/index.rst:336
 msgid ""
 "If a portion of the masternode rewards are intended to go to the operator "
 "directly, set the reward share percentage also."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:203
+#: ../../docs/user/network/dashmate/index.rst:343
 msgid "Enter operator information"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:205
+#: ../../docs/user/network/dashmate/index.rst:345
 msgid ""
 "The following step only applies to Evolution masternodes. Regular "
 "masternodes do not require a Platform node key since they do not host "
 "Platform services."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:208
+#: ../../docs/user/network/dashmate/index.rst:348
 msgid ""
 "Enter a Platform node key. You can enter one :hoverxref:`you have created "
 "<evonode-generate-platform-node-id>` or received from a hosting provider. "
 "Optionally, use the one automatically generated by dashmate."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:216
+#: ../../docs/user/network/dashmate/index.rst:356
 msgid "Enter the Platform node key"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:221
+#: ../../docs/user/network/dashmate/index.rst:361
 msgid "Configure communication"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:223
+#: ../../docs/user/network/dashmate/index.rst:363
 msgid ""
 "Dashmate will automatically detect the external IP address and select the "
 "default ports for the network you are setting up. You can modify these "
@@ -288,15 +378,15 @@ msgid ""
 " be used."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:231
+#: ../../docs/user/network/dashmate/index.rst:371
 msgid "Enter connection information"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:234
+#: ../../docs/user/network/dashmate/index.rst:374
 msgid "Register the masternode"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:236
+#: ../../docs/user/network/dashmate/index.rst:376
 msgid ""
 "Copy the provided protx command and run it using dash-cli or the Dash Core "
 "console. Do note that your payout address must have a balance for the "
@@ -304,70 +394,70 @@ msgid ""
 " address before you begin registration."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:241
+#: ../../docs/user/network/dashmate/index.rst:381
 msgid ""
 "Select **Yes** after the command has been run successfully. If you receive "
 "an error, select **No** to go back through the previous steps and review "
 "details."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:249
+#: ../../docs/user/network/dashmate/index.rst:389
 msgid "Run the registration command"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:254
+#: ../../docs/user/network/dashmate/index.rst:394
 msgid "Enable SSL"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:256
+#: ../../docs/user/network/dashmate/index.rst:396
 msgid ""
 "The following step only applies to evonodes. Regular masternodes do not "
 "require an SSL certificate since they do not host Platform services."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:259
+#: ../../docs/user/network/dashmate/index.rst:399
 msgid ""
 "Dash Platform requires SSL for communication. Dashmate provides several "
 "options for obtaining the required SSL certificate."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:262
+#: ../../docs/user/network/dashmate/index.rst:402
 msgid ""
 "Self-signed certificates cannot be used on mainnet. When setting up a "
 "mainnet evonode, **ZeroSSL** and **File on disk** are the only options "
 "available."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:269
+#: ../../docs/user/network/dashmate/index.rst:409
 msgid "Configure SSL"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:271
+#: ../../docs/user/network/dashmate/index.rst:411
 msgid ""
 "Once the configuration is complete, a summary showing the network and type "
 "of node configured is displayed. This summary includes important parameters "
 "and information on how to proceed."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:277
+#: ../../docs/user/network/dashmate/index.rst:417
 msgid ""
 "The BLS operator private key and Platform Node key must be backed up and "
 "kept secure."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:283
+#: ../../docs/user/network/dashmate/index.rst:423
 msgid "Configuration complete! 🎉"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:286
+#: ../../docs/user/network/dashmate/index.rst:426
 msgid "Start the node"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:288
+#: ../../docs/user/network/dashmate/index.rst:428
 msgid "Start your node as follows::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:294
+#: ../../docs/user/network/dashmate/index.rst:434
 msgid ""
 "When starting a node for the first time, dashmate will download the Docker "
 "images required for each service. The time required for this one-time "
@@ -375,110 +465,264 @@ msgid ""
 "complete within a few minutes."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:302
+#: ../../docs/user/network/dashmate/index.rst:442
 msgid "Dashmate node operation"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:304
+#: ../../docs/user/network/dashmate/index.rst:444
 msgid ""
 "You can manage your masternode status, configuration, and running state "
 "entirely from within dashmate. Use the built-in help system to learn more:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:307
+#: ../../docs/user/network/dashmate/index.rst:447
 msgid "``dashmate --help``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:308
+#: ../../docs/user/network/dashmate/index.rst:448
 msgid "``dashmate <command> --help``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:313
+#: ../../docs/user/network/dashmate/index.rst:453
 msgid "Dashmate displaying top-level help output"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:316
+#: ../../docs/user/network/dashmate/index.rst:456
 msgid "Start or restart node"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:318
+#: ../../docs/user/network/dashmate/index.rst:458
 msgid "To start your dashmate node, run::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:322
+#: ../../docs/user/network/dashmate/index.rst:462
 msgid "To restart your dashmate node, run::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:327
+#: ../../docs/user/network/dashmate/index.rst:467
 msgid "Stop node"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:329
+#: ../../docs/user/network/dashmate/index.rst:469
 msgid "To stop your dashmate node, run::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:334
+#: ../../docs/user/network/dashmate/index.rst:474
 msgid "Node status"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:336
+#: ../../docs/user/network/dashmate/index.rst:476
 msgid ""
 "You can check the status of your masternode using the various ``dashmate "
 "status`` commands as follows::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:349
+#: ../../docs/user/network/dashmate/index.rst:489
 msgid "Dashmate displaying a range of status output"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:352
+#: ../../docs/user/network/dashmate/index.rst:494
 msgid "Node update"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:354
+#: ../../docs/user/network/dashmate/index.rst:496
 msgid ""
-"To update dashmate, it is necessary to download and install the new version "
-"of dashmate. First, stop dashmate if it is running::"
+"The dashmate package provides the CLI. The ``dashmate update`` command "
+"updates the node's container images. Use the procedure for the way you "
+"installed the CLI."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:359
+#: ../../docs/user/network/dashmate/index.rst:500
+msgid "Debian and Ubuntu"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:502
 msgid ""
-"Next, install the new version of dashmate following the instructions in the "
-":ref:`dashmate install section <dashmate-install>`."
+"**Upgrading a 5.0.x host or another version older than 5.1.0-rc.2?** If "
+"``/etc/apt/sources.list.d/dashmate.sources`` is missing, :ref:`add the "
+"repository <dashmate-install-apt>` once. Run only the block that adds the "
+"source and refreshes apt. Leave the node running and continue below. "
+"Alternatively, :ref:`download and verify a GitHub package <dashmate-install-"
+"deb>` before stopping the node, then :ref:`install that file <dashmate-"
+"install-deb-file>` after stopping. After installation, continue with "
+":ref:`dashmate-update-start`. Packages from 5.1.0-rc.2 onward set up the "
+"repository for future updates."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:362
+#: ../../docs/user/network/dashmate/index.rst:513
 msgid ""
-"Once the new version of dashmate is installed, update dash service docker "
-"images::"
+"To include prerelease candidates, :ref:`enable the testing suite <dashmate-"
+"install-testing>` before checking for a new version."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:366
-msgid "Finally, restart dashmate::"
+#: ../../docs/user/network/dashmate/index.rst:516
+msgid ""
+"Run each step in the **same shell** and stop at the first failure. Keep the "
+"node running while apt refreshes its indexes and downloads the candidate "
+"package. The option ``--error-on=any`` stops the update if any configured "
+"repository fails to refresh. Fix or disable the failing repository and "
+"retry. A general ``sudo apt upgrade`` can install the package while the node"
+" is running. Use this download step instead::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:371
+#: ../../docs/user/network/dashmate/index.rst:541
+msgid ""
+"**No new dashmate package** — leave the node running and run ``dashmate "
+"update``. Check the result for every service. If the command fails or a "
+"service reports ``error``, leave the node running, fix the error and retry. "
+"Once the command succeeds with no errors, run ``dashmate restart`` if any "
+"service reported ``updated`` on this or an earlier attempt. If every service"
+" was already ``up to date``, the update is complete."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:546
+msgid ""
+"**Download or refresh failed** — leave the node running, fix the error and "
+"retry the download."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:548
+msgid ""
+"**Downloaded** — stop the node with ``dashmate stop``. If stopping fails, "
+"restore the node with ``dashmate start`` and investigate before installing. "
+"After a successful stop, install the exact version apt cached::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:558
+msgid "Continue with :ref:`dashmate-update-start`."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:561
+msgid "Node package (npm)"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:563
+msgid ""
+"In the shell you use to manage the running node, record the Node.js version,"
+" the path to the working CLI and the dashmate package version shown by npm::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:572
+msgid ""
+"Check that the CLI is at ``$(npm prefix -g)/bin/dashmate`` and reports the "
+"release shown by npm. Keep this shell open for stopping the node and for "
+"recovery."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:575
+msgid ""
+"Dashmate 5.1.1 requires Node.js 24 or later. If your current runtime meets "
+"the target release's requirements, use the current shell for installation. "
+"To move from an older runtime (such as Node.js 20 from an earlier guide), "
+"open a **second shell** as the same user while the node is running. In the "
+"second shell, run ``command -v nvm``. If it prints nothing, follow the "
+":ref:`nvm installation and shell-loading steps <dashmate-install-npm>` in "
+"that shell. Once ``command -v nvm`` prints ``nvm``, run ``nvm install 24`` "
+"there. nvm selects the installed runtime and its global npm directory in "
+"that shell. Use the second shell for installation and keep the original "
+"shell on its working runtime."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:584
+msgid ""
+"In the **installation shell**, confirm the runtime and check the release and"
+" its Node.js requirement before stopping the node. Run the commands one at a"
+" time and stop on error::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:591
+msgid ""
+"Once the runtime meets that requirement, run ``dashmate stop`` in the "
+"**original shell**. If stopping fails, use the working CLI in that shell to "
+"restore the node with ``dashmate start`` and investigate. After a successful"
+" stop, install the selected release in the **installation shell**::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:601
+msgid ""
+"Check that the selected executable is ``bin/dashmate`` under that npm prefix"
+" and reports ``$DASHMATE_TARGET``. Continue with :ref:`dashmate-update-"
+"start` in this shell. When the node is running on the new release, use the "
+"same runtime in future shells. On a dedicated node upgraded with nvm, run "
+"``nvm alias default \"$(nvm current)\"`` in the installation shell to make "
+"that exact version the default for the user. If other tools need the old "
+"default, run ``nvm use`` with the exact installation runtime in each new "
+"shell before running dashmate."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:609
+msgid ""
+"If installation or verification fails, return to the **original shell**. "
+"Check ``node --version``, ``command -v dashmate`` and ``dashmate --version``"
+" against the values you recorded. If the previous CLI still works and "
+"matches, run ``dashmate start`` there to restore service before retrying. If"
+" it is missing, broken or reports a different release, fix the npm error and"
+" reinstall the recorded package version under the original runtime with "
+"``npm install -g dashmate@VERSION`` (replace ``VERSION`` with the version "
+"from ``npm ls``). Verify the CLI path and version again before running "
+"``dashmate start``."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:620
+msgid "Verify the version and start the node"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:622
+msgid "If apt failed, check the Debian package state and version::"
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:626
+msgid ""
+"If the status is ``install ok installed`` and the previous version is still "
+"installed, check that ``dashmate --version`` shows that release. Run "
+"``dashmate start`` to restore the node, fix the installation error and retry"
+" the upgrade. If the package is partly installed, fix the error reported by "
+"apt. For an unpacked package awaiting configuration, run ``sudo dpkg "
+"--configure dashmate``. If reinstallation is needed, repeat the install from"
+" the cached version or the verified local file. Confirm that dpkg reports "
+"``install ok installed`` before starting the node."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:634
+msgid ""
+"After a successful installation, run ``dashmate --version`` and check that "
+"it shows the expected release. If it differs, check which executable "
+"``command -v dashmate`` selects before updating the images."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:638
+msgid ""
+"Run ``dashmate update`` to pull the node's images and check the result for "
+"every service. When it succeeds with no ``error`` rows, run ``dashmate "
+"start``. If the command fails or any service reports ``error`` after a "
+"successful package installation, run ``dashmate start`` to bring the node "
+"back up, then fix the error and retry the image update. After a successful "
+"retry, run ``dashmate restart`` if new images were pulled while the node was"
+" running."
+msgstr ""
+
+#: ../../docs/user/network/dashmate/index.rst:646
 msgid "Troubleshooting"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:375
+#: ../../docs/user/network/dashmate/index.rst:650
 msgid ""
 "Only enable logs if you have :ref:`configured log rotation <dashmate-log-"
 "rotation>` to avoid running out of disk space."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:378
+#: ../../docs/user/network/dashmate/index.rst:653
 msgid ""
 "The following sections describe how to enable log rotation, set up file "
 "logging for Core and Platform, adjust log levels, and collect the logs for "
 "analysis."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:382
+#: ../../docs/user/network/dashmate/index.rst:657
 msgid "Dashmate log overview"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:384
+#: ../../docs/user/network/dashmate/index.rst:659
 msgid ""
 "Dashmate logs for each service are stored within its Docker container. "
 "Although this is typically sufficient, more advanced options are sometimes "
@@ -486,25 +730,25 @@ msgid ""
 " include when you need to:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:388
+#: ../../docs/user/network/dashmate/index.rst:663
 msgid "Modify the level of detail provided in the logs (e.g., debug vs info)"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:389
+#: ../../docs/user/network/dashmate/index.rst:664
 msgid ""
 "Provide data to a log server (e.g., `Elasticsearch "
 "<https://www.elastic.co/elasticsearch>`_)"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:390
+#: ../../docs/user/network/dashmate/index.rst:665
 msgid "Store persistent file logs external to the Docker containers"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:391
+#: ../../docs/user/network/dashmate/index.rst:666
 msgid "Use log monitoring tools to track service health"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:393
+#: ../../docs/user/network/dashmate/index.rst:668
 msgid ""
 "For example, since the default dashmate logs are only stored in the Docker "
 "containers, they are lost if the container is removed for some reason (new "
@@ -513,11 +757,11 @@ msgid ""
 " to ensure valuable log data cannot be lost."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:401
+#: ../../docs/user/network/dashmate/index.rst:676
 msgid "Set up log rotation"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:403
+#: ../../docs/user/network/dashmate/index.rst:678
 msgid ""
 "By default, dashmate logs are not written to the docker host file system. At"
 " times you may want to write them to the host file system. Before enabling "
@@ -525,11 +769,11 @@ msgid ""
 "disk space."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:407
+#: ../../docs/user/network/dashmate/index.rst:682
 msgid "Create a new logrotate configuration file for dashmate logs:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:413
+#: ../../docs/user/network/dashmate/index.rst:688
 msgid ""
 "Paste in the following configuration and replace the example path one that "
 "matches your system. This example configuration rotates logs daily and "
@@ -537,13 +781,13 @@ msgid ""
 "each limited to 1GB."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:430
+#: ../../docs/user/network/dashmate/index.rst:705
 msgid ""
 "Press **Ctrl + X** to close the editor and **Y** and **Enter** save the "
 "file."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:434
+#: ../../docs/user/network/dashmate/index.rst:709
 msgid ""
 "For additional log rotation details, see `this configuration tutorial "
 "<https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-"
@@ -551,26 +795,26 @@ msgid ""
 "<https://manpages.ubuntu.com/manpages/jammy/man8/logrotate.8.html>`_."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:442
+#: ../../docs/user/network/dashmate/index.rst:717
 msgid "Configure Core logs"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:445
+#: ../../docs/user/network/dashmate/index.rst:720
 msgid "Enable logging to file"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:447
+#: ../../docs/user/network/dashmate/index.rst:722
 msgid ""
 "Use ``dashmate config set`` to configure a location for storing Core logs on"
 " the host file system. Replace the example path with one that matches your "
 "system:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:457
+#: ../../docs/user/network/dashmate/index.rst:732
 msgid "Toggle debug logs"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:459
+#: ../../docs/user/network/dashmate/index.rst:734
 msgid ""
 "To enable debug logging for additional details, run the following command. "
 "Debug logs can be turned off by setting the value back to ``false``:"
@@ -580,7 +824,7 @@ msgstr ""
 msgid "Advanced debug logging"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:468
+#: ../../docs/user/network/dashmate/index.rst:743
 msgid ""
 "Dashmate supports some advanced debug log options provided by Dash Core. The"
 " following boolean ``core.log.debug`` settings correspond directly to the "
@@ -590,111 +834,111 @@ msgid ""
 "``sourceLocations``, ``threadNames``, and ``timeMicros``."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:474
+#: ../../docs/user/network/dashmate/index.rst:749
 msgid "**Dashmate Debug Log Options**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:477
+#: ../../docs/user/network/dashmate/index.rst:752
 msgid "**Setting**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:477
-#: ../../docs/user/network/dashmate/index.rst:489
+#: ../../docs/user/network/dashmate/index.rst:752
+#: ../../docs/user/network/dashmate/index.rst:764
 msgid "**Description**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:479
+#: ../../docs/user/network/dashmate/index.rst:754
 msgid "``ips``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:479
+#: ../../docs/user/network/dashmate/index.rst:754
 msgid "Logs the IP addresses of incoming and outgoing connections"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:481
+#: ../../docs/user/network/dashmate/index.rst:756
 msgid "``sourceLocations``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:481
+#: ../../docs/user/network/dashmate/index.rst:756
 msgid ""
 "Logs the source locations (file and line number) for debugging information"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:484
+#: ../../docs/user/network/dashmate/index.rst:759
 msgid "``threadNames``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:484
+#: ../../docs/user/network/dashmate/index.rst:759
 msgid "Logs the names of the threads used for various operations"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:486
+#: ../../docs/user/network/dashmate/index.rst:761
 msgid "``timeMicros``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:486
+#: ../../docs/user/network/dashmate/index.rst:761
 msgid ""
 "Logs timestamps with microsecond precision for detailed performance analysis"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:489
+#: ../../docs/user/network/dashmate/index.rst:764
 msgid "**Filter Option**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:491
+#: ../../docs/user/network/dashmate/index.rst:766
 msgid "``includeOnly``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:491
+#: ../../docs/user/network/dashmate/index.rst:766
 msgid ""
 "Log only the specified categories (e.g., ``[\"net\", \"rpc\"]``). If empty, "
 "all categories will be logged"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:494
+#: ../../docs/user/network/dashmate/index.rst:769
 msgid "``exclude``"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:494
+#: ../../docs/user/network/dashmate/index.rst:769
 msgid ""
 "Excludes specified categories from logging (e.g., ``[\"rpc\", "
 "\"instantsend\"]``)"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:505
+#: ../../docs/user/network/dashmate/index.rst:780
 msgid "View current log settings"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:507
+#: ../../docs/user/network/dashmate/index.rst:782
 msgid "To view the current Core log settings, run:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:514
+#: ../../docs/user/network/dashmate/index.rst:789
 msgid "Disable logging to file"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:516
+#: ../../docs/user/network/dashmate/index.rst:791
 msgid ""
 "To disable logging to a file outside the container, reset the log path to "
 "``null``:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:525
+#: ../../docs/user/network/dashmate/index.rst:800
 msgid "Configure Platform logs"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:527
+#: ../../docs/user/network/dashmate/index.rst:802
 msgid ""
 "For troubleshooting flexibility, dashmate provides independent log "
 "configuration for the Platform Gateway, Drive ABCI, and Tenderdash. Each "
 "service can be configured with the most helpful log level and output format."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:534
+#: ../../docs/user/network/dashmate/index.rst:809
 msgid "Gateway logs"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:536
+#: ../../docs/user/network/dashmate/index.rst:811
 msgid ""
 "The Platform gateway has two types of logs: service logs and access logs. "
 "Service logs are directed to stdout, while access logs can be configured to "
@@ -702,13 +946,13 @@ msgid ""
 "output will be a mixture of service and access data."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:540
-#: ../../docs/user/network/dashmate/index.rst:604
-#: ../../docs/user/network/dashmate/index.rst:671
+#: ../../docs/user/network/dashmate/index.rst:815
+#: ../../docs/user/network/dashmate/index.rst:879
+#: ../../docs/user/network/dashmate/index.rst:946
 msgid "**Enable file logging**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:542
+#: ../../docs/user/network/dashmate/index.rst:817
 msgid ""
 "Use ``dashmate config set`` to configure a location for storing Platform "
 "gateway access logs on the host file system. The example below adds file "
@@ -716,25 +960,25 @@ msgid ""
 "path with one that matches your system:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:562
-#: ../../docs/user/network/dashmate/index.rst:626
-#: ../../docs/user/network/dashmate/index.rst:680
+#: ../../docs/user/network/dashmate/index.rst:837
+#: ../../docs/user/network/dashmate/index.rst:901
+#: ../../docs/user/network/dashmate/index.rst:955
 msgid "**Disable file logging**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:564
+#: ../../docs/user/network/dashmate/index.rst:839
 msgid ""
 "To disable logging to a file, remove the file config from the accessLogs "
 "setting:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:576
-#: ../../docs/user/network/dashmate/index.rst:641
-#: ../../docs/user/network/dashmate/index.rst:688
+#: ../../docs/user/network/dashmate/index.rst:851
+#: ../../docs/user/network/dashmate/index.rst:916
+#: ../../docs/user/network/dashmate/index.rst:963
 msgid "**Change log level**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:578
+#: ../../docs/user/network/dashmate/index.rst:853
 msgid ""
 "Platform gateway service logs support several levels of detail. In "
 "increasing order of detail they are: ``critical``, ``error``, ``warn``, "
@@ -742,41 +986,41 @@ msgid ""
 "the log level to ``off``."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:582
+#: ../../docs/user/network/dashmate/index.rst:857
 msgid ""
 "The log level can be changed by using ``dashmate config set`` to update the "
 "``platform.gateway.log.level`` value. For example, run these commands to "
 "change the gateway service log level to debug on your dashmate node:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:591
-#: ../../docs/user/network/dashmate/index.rst:658
-#: ../../docs/user/network/dashmate/index.rst:704
+#: ../../docs/user/network/dashmate/index.rst:866
+#: ../../docs/user/network/dashmate/index.rst:933
+#: ../../docs/user/network/dashmate/index.rst:979
 msgid "**View log settings**"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:593
-#: ../../docs/user/network/dashmate/index.rst:660
+#: ../../docs/user/network/dashmate/index.rst:868
+#: ../../docs/user/network/dashmate/index.rst:935
 msgid "To view the current Platform gateway log settings, run:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:602
+#: ../../docs/user/network/dashmate/index.rst:877
 msgid "Drive ABCI logs"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:606
+#: ../../docs/user/network/dashmate/index.rst:881
 msgid ""
 "Use ``dashmate config set`` to configure a location for storing Platform "
 "ABCI logs on the host file system. Replace the example path with one that "
 "matches your system:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:628
+#: ../../docs/user/network/dashmate/index.rst:903
 msgid ""
 "To disable logging to a file, remove the file config from the logs setting:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:643
+#: ../../docs/user/network/dashmate/index.rst:918
 msgid ""
 "Drive ABCI logs support several levels of detail. In increasing order of "
 "detail they are: ``error``, ``warn``, ``info`` (default), ``debug``, and "
@@ -785,7 +1029,7 @@ msgid ""
 "level to ``silent``."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:648
+#: ../../docs/user/network/dashmate/index.rst:923
 msgid ""
 "The log level can be changed by using ``dashmate config set`` to update the "
 "``platform.drive.abci.logs.*.level`` value. For example, run these commands "
@@ -793,22 +1037,22 @@ msgid ""
 "your dashmate node:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:669
+#: ../../docs/user/network/dashmate/index.rst:944
 msgid "Tenderdash logs"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:673
+#: ../../docs/user/network/dashmate/index.rst:948
 msgid ""
 "Use ``dashmate config set`` to configure a location for storing Tenderdash "
 "logs on the host file system. Replace the example path with one that matches"
 " your system:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:682
+#: ../../docs/user/network/dashmate/index.rst:957
 msgid "To disable logging to a file, set the path back to ``null``:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:690
+#: ../../docs/user/network/dashmate/index.rst:965
 msgid ""
 "Tenderdash logs support several levels of detail. In increasing order of "
 "detail they are: ``error``, ``warn``, ``info`` (default), ``debug``, and "
@@ -817,22 +1061,22 @@ msgid ""
 "level to ``silent``."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:695
+#: ../../docs/user/network/dashmate/index.rst:970
 msgid ""
 "The log level can be changed by using ``dashmate config set`` to update the "
 "``platform.drive.abci.logs.*.level`` value. For example, run these commands "
 "to change the log level to debug on your dashmate node:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:706
+#: ../../docs/user/network/dashmate/index.rst:981
 msgid "To view the current Tenderdash log settings, run:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:715
+#: ../../docs/user/network/dashmate/index.rst:990
 msgid "Collect logs"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:717
+#: ../../docs/user/network/dashmate/index.rst:992
 msgid ""
 "Dashmate includes the doctor command to make troubleshooting and log "
 "reporting easier. The dashmate doctor command collects important debugging "
@@ -840,83 +1084,83 @@ msgid ""
 "sent to the support team if necessary. This report includes:"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:721
+#: ../../docs/user/network/dashmate/index.rst:996
 msgid ""
 "**Operating System**: Details about the architecture, CPU, memory, and swap"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:722
+#: ../../docs/user/network/dashmate/index.rst:997
 msgid ""
 "**Docker**: Status and logs (exit codes, stdout, stderr) for each service"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:723
+#: ../../docs/user/network/dashmate/index.rst:998
 msgid ""
 "**Core RPC**: Essential details like the best ChainLock, quorums, blockchain"
 " information, peers, and masternode status"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:724
+#: ../../docs/user/network/dashmate/index.rst:999
 msgid ""
 "**Tenderdash RPC**: Status, genesis, network information, ABCI details, and "
 "a consensus state dump"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:725
+#: ../../docs/user/network/dashmate/index.rst:1000
 msgid ""
 "**Metrics**: Tenderdash and Drive metrics (if enabled in the configuration)"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:727
+#: ../../docs/user/network/dashmate/index.rst:1002
 msgid "To create a report, run ``dashmate doctor`` and select **Yes**::"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:735
+#: ../../docs/user/network/dashmate/index.rst:1010
 msgid "Run the doctor command"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:737
+#: ../../docs/user/network/dashmate/index.rst:1012
 msgid ""
 "Upon successful completion, the full path to the report archive is "
 "displayed."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:743
+#: ../../docs/user/network/dashmate/index.rst:1018
 msgid "Doctor output"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:748
+#: ../../docs/user/network/dashmate/index.rst:1023
 msgid "Metrics"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:750
+#: ../../docs/user/network/dashmate/index.rst:1025
 msgid ""
 "To provide better network visibility to DCG developers for troubleshooting, "
 "volunteers can contribute metrics to the DCG metrics server."
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:753
+#: ../../docs/user/network/dashmate/index.rst:1028
 msgid "Enable metrics on your dashmate node"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:780
+#: ../../docs/user/network/dashmate/index.rst:1055
 msgid ""
 "Grant access to metrics from the DCG metrics server (34.219.3.238) by "
 "updating your network configuration (i.e., your firewall, AWS security "
 "groups, etc.)"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:783
+#: ../../docs/user/network/dashmate/index.rst:1058
 msgid ""
 "Provide DCG with your IP address and port so it can be added to the DCG "
 "Prometheus server"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:786
+#: ../../docs/user/network/dashmate/index.rst:1061
 msgid "Additional Information"
 msgstr ""
 
-#: ../../docs/user/network/dashmate/index.rst:788
+#: ../../docs/user/network/dashmate/index.rst:1063
 msgid ""
 "For further documentation see the `dashmate repository "
 "<https://github.com/dashpay/platform/blob/master/packages/dashmate/README.md>`__."

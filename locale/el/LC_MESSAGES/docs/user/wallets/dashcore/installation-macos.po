@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:57+0000\n"
 "Language-Team: Greek (https://app.transifex.com/dash/teams/37570/el/)\n"
 "MIME-Version: 1.0\n"
@@ -32,38 +32,37 @@ msgstr ""
 #: ../../docs/user/wallets/dashcore/installation-macos.rst:10
 msgid ""
 "This guide describes how to download, install and encrypt the Dash Core "
-"wallet for macOS. The guide is written for macOS Sierra, but the steps "
-"should be similar for other versions."
+"wallet for macOS. Dash Core requires macOS 14 (Sonoma) or later."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:15
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:14
 msgid "Downloading the Dash Core wallet"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:17
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:16
 msgid ""
-"Visit https://www.dash.org/downloads/ to download the latest Dash Core "
+"Visit https://www.dash.org/download/ to download the latest Dash Core "
 "wallet. In most cases, the website will properly detect which version you "
 "need. Click **Download Installer** to download the installer directly."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:25
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:24
 msgid "The website properly detects the wallet appropriate for your system"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:27
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:26
 msgid ""
 "If detection does not work, you will need to manually choose your operating "
-"system. Go to https://www.dash.org/downloads/ and select the **macOS** tab, "
+"system. Go to https://www.dash.org/download/ and select the **macOS** tab, "
 "then click **Download Installer**. Save the file you downloaded to your "
 "Downloads folder."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:33
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:32
 msgid "Verifying Dash Core"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:35
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:34
 msgid ""
 "This step is optional, but recommended to verify the authenticity of the "
 "file you downloaded. This is done by checking its detached signature against"
@@ -74,68 +73,68 @@ msgid ""
 "via https://gpgtools.org/."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:43
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:42
 msgid ""
 "All releases of Dash since 0.16.0 are signed using GPG with the following "
 "key:"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:45
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:44
 msgid ""
 "Pasta (pasta) with the key ``5252 7BED ABE8 7984``, `verifiable on Keybase "
 "<https://keybase.io/pasta>`__ (`download "
 "<https://keybase.io/pasta/pgp_keys.asc>`__)"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:48
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:47
 msgid ""
 "Open a terminal, import the keys and verify the authenticity of your "
 "download as follows::"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:58
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:57
 msgid "Downloading the PGP key and verifying the signed binary"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:60
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:59
 msgid ""
 "If you see the message ``Good signature from ...``, then you have an "
 "authentic copy of Dash Core for macOS."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:65
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:64
 msgid ""
 "If you have your own key configured, you can eliminate warnings from the "
 "verification output by signing the imported key before verifying::"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:72
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:89
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:71
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:88
 msgid "Installing Dash Core"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:74
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:73
 msgid ""
 "Open Finder and browse to your Downloads folder. Then double-click on the "
 ".dmg file you downloaded to decompress it. A window appears showing the "
 "contents of the file."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:81
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:80
 msgid "Opening the Dash Core .dmg file"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:83
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:82
 msgid ""
 "Drag the Dash Core application file into your Applications folder to install"
 " Dash Core."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:92
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:91
 msgid "Running Dash Core for the first time"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:94
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:93
 msgid ""
 "To run Dash Core for the first time, either open Launchpad or browse to your"
 " **Applications** folder in Finder. Double-click **Dash Core** or **Dash-"
@@ -144,11 +143,11 @@ msgid ""
 "the application."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:103
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:102
 msgid "Unblocking macOS from running Dash Core"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:105
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:104
 msgid ""
 "The first time the program is launched, you will be offered a choice of "
 "where you want to store your blockchain and wallet data. Choose a location "
@@ -156,37 +155,37 @@ msgid ""
 "recommended to use the default data folder if possible."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:113
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:112
 msgid "Choosing the Dash Core data folder"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:115
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:114
 msgid ""
 "Dash Core will then start up. This will take a little longer than usual the "
 "first time you run it, since Dash Core needs to generate cryptographic data "
 "to secure your wallet."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:122
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:121
 msgid "Starting Dash Core"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:125
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:124
 msgid "Synchronizing Dash Core to the Dash network"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:127
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:126
 msgid ""
 "Once Dash Core is successfully installed and started, you will see the "
 "wallet overview screen. The status bar at the bottom of the window will show"
 " the synchronization progress."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:134
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:133
 msgid "Dash Core begins synchronizing with the Dash network"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:136
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:135
 msgid ""
 "During this process, Dash Core will download a full copy of the Dash "
 "blockchain from other nodes to your device. Depending on your internet "
@@ -195,32 +194,28 @@ msgid ""
 "complete, you will see a small blue tick in the lower right corner."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:145
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:144
 msgid "Dash Core synchronization is complete"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:147
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:146
 msgid "You can now create a wallet to send and receive funds."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:152
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:151
 msgid "Creating your Dash Wallet"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:156
-msgid "HD wallets are now created by default."
-msgstr ""
-
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:158
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:153
 msgid ""
 "If no wallet files are loaded, you will get this prompt in the Overview tab."
 " To create a wallet, click the **Create a new wallet** button or click "
-"**File** -> **Create Wallet**. HD wallets are created by default. See the "
-":hoverxref:`advanced topics section <dashcore-hd>` for information about HD "
-"wallets."
+"**File** -> **Create Wallet**. New wallets are HD descriptor wallets. See "
+"the :hoverxref:`advanced topics section <dashcore-hd>` for information about"
+" HD wallets."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:167
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:162
 msgid ""
 "You will be prompted to create a new wallet with a custom wallet name. By "
 "default, your wallet will be encrypted. You may choose to uncheck the box "
@@ -228,42 +223,51 @@ msgid ""
 "encrypt your wallet in the following section."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:176
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:167
+msgid ""
+"Click **Show Advanced Options** to see the wallet type. The **Descriptor "
+"Wallet** box is checked by default. Unchecking it creates a legacy wallet, "
+"which is only needed for commands that do not support descriptor wallets. "
+"Dash Core does not create automatic backups of descriptor wallets, so make "
+"your own :ref:`backup <dashcore-backup>` and keep your recovery phrase safe."
+msgstr ""
+
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:181
 msgid "Setting your password"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:178
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:183
 msgid ""
 "If you do choose to encrypt now, you will be asked to enter and verify a "
 "password."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:183
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:254
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:188
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:260
 msgid "Enter a password"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:185
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:190
 msgid "Following that, you will get a standard warning."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:190
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:259
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:195
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:265
 msgid "Confirm you want to encrypt your wallet"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:193
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:198
 msgid "Backing up your mnemonic"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:195
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:200
 msgid ""
 "Dash Core will display your mnemonic phrase (also called a recovery phrase) "
 "for all wallets (encrypted or not). This phrase can be used to restore your "
 "wallet if you lose access to your device."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:201
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:206
 msgid ""
 "**CRITICAL**: If you lose your mnemonic seed phrase, you will permanently "
 "lose access to your wallet and all funds. Write it down on paper (not "
@@ -271,69 +275,69 @@ msgid ""
 "mnemonic with anyone."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:208
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:213
 msgid "Mnemonic phrase backup prompt"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:210
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:215
 msgid ""
 "Click the **Show** button to reveal your mnemonic phrase. Then, write down "
 "all the words in order and check the \"I have written down my mnemonic\" "
 "checkbox to continue."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:216
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:221
 msgid "Revealing the mnemonic phrase"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:218
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:223
 msgid ""
 "Dash Core will then ask you to verify that you correctly saved the phrase by"
 " entering specific words from your mnemonic. Enter the requested words to "
 "confirm you have properly saved your mnemonic phrase."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:222
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:227
 msgid ""
 "As you enter each word correctly, a green checkmark will appear beside it. "
 "Once you have successfully verified your mnemonic, click **Continue** to "
 "complete the wallet creation process."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:229
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:234
 msgid "Mnemonic verification"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:233
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:238
 msgid ""
-"For more information about HD wallets and how to view or restore your "
-"mnemonic phrase later, see the :hoverxref:`advanced topics section "
-"<dashcore-hd>`."
+"To view your mnemonic phrase later, click **Settings > Show Recovery "
+"Phrase…**. For more information about HD wallets and how to restore your "
+"mnemonic phrase, see the :hoverxref:`advanced topics section <dashcore-hd>`."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:236
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:242
 msgid ""
 "The following section will detail the steps you need to follow if you choose"
 " to encrypt your Dash wallet later."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:240
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:246
 msgid "Encrypting your Dash wallet"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:242
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:248
 msgid "To encrypt your wallet, click **Settings** > **Encrypt Wallet**."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:247
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:253
 msgid "Encrypting the Dash wallet with a password"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:249
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:255
 msgid "You will be asked to enter and verify a password."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:261
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:267
 msgid ""
 "When the encryption process is complete, you will see a warning that past "
 "backups of your wallet will no longer be usable, and be asked to shut down "
@@ -341,10 +345,10 @@ msgid ""
 " lower right corner."
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:269
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:275
 msgid "Fully encrypted and synchronized Dash Core wallet"
 msgstr ""
 
-#: ../../docs/user/wallets/dashcore/installation-macos.rst:271
+#: ../../docs/user/wallets/dashcore/installation-macos.rst:277
 msgid "You can now begin to use your wallet to safely send and receive funds."
 msgstr ""

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dash latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 12:58-0500\n"
+"POT-Creation-Date: 2026-12-02 12:59-0500\n"
 "PO-Revision-Date: 2022-12-27 18:55+0000\n"
 "Last-Translator: VONCAN, 2024\n"
 "Language-Team: Russian (https://app.transifex.com/dash/teams/37570/ru/)\n"
@@ -370,36 +370,17 @@ msgid ""
 "the blockchain. A fee of 1 DASH is associated with this action to prevent "
 "spam and ensure only serious proposals make it to this stage. Several tools "
 "exist to allow masternode operators to comfortably review and vote on "
-"proposals. The net total of yes votes must exceed 10% of the total "
-"masternode count at the time votes are tallied in order to pass. If there "
-"are more passing proposals than the available block subsidy can provide for,"
-" the proposals with the most yes votes will pass first, creating a cut-off "
-"point for less popular proposals. The same process is then repeated every "
-"month, and the total amount of Dash available for proposals decreases by "
+"proposals. The weighted net total of yes votes minus no votes must meet or "
+"exceed the threshold described under :hoverxref:`budget allocation <budget-"
+"allocation>` in order to pass. If there are more passing proposals than the "
+"available block subsidy can provide for, the proposals with the most "
+"weighted yes votes minus no votes will pass first, creating a cut-off point "
+"for less popular proposals. The same process is then repeated every month, "
+"and the total amount of Dash available for proposals decreases by "
 "approximately 7.14% per year, together with the overall block subsidy."
 msgstr ""
-"Исполнителями блокчейна могут быть разработчики, маркетологи-профессионалы, "
-"руководители команд, адвокаты или даже люди, назначенные для выполнения "
-"конкретных задач. Предложения обычно начинаются с публикации `постов с "
-"предварительными предложениямии <https://www.dash.org/forum/topic/pre-"
-"budget-proposal-discussions.93/>`_ на форуме Dash, на котором можно прочесть"
-" отзывы и предложения от основного сообщества. Как только владелец "
-"предложения решает, что у него есть хорошие шансы для публикации свого "
-"предложения, оно создаётся как объект управления на блокчейне. Плата в "
-"размере 1 DASH, связанная с этим действием, предусмотрена для предотвращения"
-" спама и обеспечивает выход на этот этап только серьёзных предложений. "
-"Существует несколько инструментов, позволяющих операторам мастернод "
-"комфортно просматривать и голосовать по предложениям. Чтобы предложение "
-"прошло - общее количество голосов \"за\" должно превышать 10% от общего "
-"количества существующих мастернод во время подсчёта голосов. Если "
-"предложений, прошедших голосование  больше, чем может обеспечить доступный "
-"блочный бюджет, то сначала пройдут предложения с большим количеством голосов"
-" “за”, создав таким образом точку отсечения для менее популярных "
-"предложений. Тот же процесс повторяется каждый месяц, а общая сумма DASH, "
-"доступная для предложений, уменьшается примерно на 7,14% в год вместе с "
-"общей премией за блок."
 
-#: ../../docs/user/governance/understanding.rst:175
+#: ../../docs/user/governance/understanding.rst:176
 msgid ""
 "The following video by Tao of Satoshi includes advice for proposal owners "
 "entering proposals during periods of high competition for the available "
@@ -409,36 +390,28 @@ msgstr ""
 "предложений, которые вносят предложения в периоды высокой конкуренции за "
 "имеющиеся бюджетные средства:"
 
-#: ../../docs/user/governance/understanding.rst:186
+#: ../../docs/user/governance/understanding.rst:187
 msgid "Proposal websites"
 msgstr "Сайты с предложениями"
 
-#: ../../docs/user/governance/understanding.rst:188
+#: ../../docs/user/governance/understanding.rst:189
 msgid ""
 "The community has gathered around `DashCentral "
 "<https://www.dashcentral.org>`__ as a website to facilitate discussion and "
 "voting on proposals formally entered on the Dash blockchain. Other websites "
-"like `Dash Ninja <https://www.dashninja.pl>`__ are available to monitor "
+"like `govhub <https://gov.dashhq.org>`__ and the `MNOwatch proposal "
+"leaderboard <https://mnowatch.org/leaderboard/>`__ are available to monitor "
 "progress over time and gather more detailed statistics. `Dash Masternode "
 "Tool <https://github.com/Bertrand256/dash-masternode-tool/releases>`__ also "
 "allows for voting without the need to share masternode private keys with a "
 "third party service."
 msgstr ""
-"Сообщество собирается на веб-сайте `DashCentral "
-"<https://www.dashcentral.org>`__, этот сайт был выбран для проведения "
-"обсуждений и голосования по предложениям, официально введённым в блокчейн "
-"Dash. Другие веб-сайты, такие как `Dash Ninja <https://www.dashninja.pl>`__ "
-"и доступны для мониторинга прогресса с течением времени и сбора более "
-"подробной статистики. `Dash Masternode Tool "
-"<https://github.com/Bertrand256/dash-masternode-tool/releases>`__ также "
-"позволяет голосовать без необходимости делиться секретными ключами мастернод"
-" с помощью стороннего сервиса."
 
-#: ../../docs/user/governance/understanding.rst:200
+#: ../../docs/user/governance/understanding.rst:203
 msgid "A typical view of proposal discussion and voting on Dash Central"
 msgstr "Типичный обзор обсуждения предложений и голосования на Dash Central"
 
-#: ../../docs/user/governance/understanding.rst:202
+#: ../../docs/user/governance/understanding.rst:205
 msgid ""
 "Each proposal includes a description of the proposal goals, details of what "
 "work will be done and a breakdown of the requested budget. Many proposals "
@@ -447,33 +420,19 @@ msgid ""
 "Discussion on Dash Central occurs below this information, and masternode "
 "owners have the option to verify their ownership of a masternode and ability"
 " to cast a vote by signing a message from the masternode collateral address."
-" Masternodes can vote at any time, and also change their vote at any time "
+" Masternodes can vote at any time, and also change their vote once per hour "
 "until the cutoff block is mined and voting stops. This occurs 1662 blocks "
 "prior to the superblock. After voting stops, the blockchain executes a "
 "decentralized tally and validates all votes. Once consensus is reached, the "
 "results are broadcast and the budget is allocated soon after in a "
 "superblock."
 msgstr ""
-"Каждое предложение включает описание целей заявки, подробную информацию о "
-"том, как будет выполняться работа и как будет разбит запрашиваемый бюджет. "
-"Многие предложения также ссылаются на собственный веб-сайт или на "
-"предварительную дискуссию или добавляют видео для подтверждения личности и "
-"честности владельца заявки. Дискуссия о Dash Central расположена за этой "
-"информацией ниже, а владельцы мастернод имеют возможность проверить факт "
-"владения мастернодой и возможность голосования, подписав сообщение с "
-"залогового адреса мастерноды. Мастерноды могут голосовать в любое время, а "
-"также менять свой голос в любое время, пока не будет добыт “отсекающий” блок"
-" и голосование не прекратится. Такой блок добывается за 1662 блока до "
-"генерации суперблока. После остановки голосования блокчейн выполняет "
-"децентрализованный подсчёт и проверяет все голоса. После достижения "
-"консенсуса результаты транслируются в сеть, а вскоре после генерации "
-"суперблока выделяется бюджет."
 
-#: ../../docs/user/governance/understanding.rst:219
+#: ../../docs/user/governance/understanding.rst:222
 msgid "Proposal details and voting buttons on Dash Central"
 msgstr "Детали предложений и кнопки голосования на Dash Central"
 
-#: ../../docs/user/governance/understanding.rst:221
+#: ../../docs/user/governance/understanding.rst:224
 msgid ""
 "Once passed, proposals are able to report back to the network on the `Dash "
 "Forum <https://www.dash.org/forum/topic/approved-proposals- updates-"
@@ -497,7 +456,7 @@ msgstr ""
 "постепенное улучшение с течением времени приводит к тесной взаимосвязи между"
 " сетью и теми, кто работает в ней на вспомогательных ролях."
 
-#: ../../docs/user/governance/understanding.rst:233
+#: ../../docs/user/governance/understanding.rst:236
 msgid ""
 "Voting on proposals is updated in real time via P2P messages and stored by "
 "Dash in cache files, so current winning proposals and the total allocation "
@@ -512,71 +471,31 @@ msgstr ""
 "прогресс голосования по предложениям является `Dash Central "
 "<https://www.dashcentral.org/budget/>`__. "
 
-#: ../../docs/user/governance/understanding.rst:242
+#: ../../docs/user/governance/understanding.rst:245
 msgid "Monitoring budget allocation on Dash Central"
 msgstr "Мониторинг распределения бюджета на Dash Central"
 
-#: ../../docs/user/governance/understanding.rst:244
-msgid ""
-"Finally, `Dash Watch <https://dashwatch.org>`__ (which was itself funded "
-"through a budget proposal) exists to monitor the ability of blockchain "
-"contractors to deliver on their promises with respect to delivery dates and "
-"the total amounts of budget allocated over multiple voting periods. A team "
-"of dedicated staff routinely interact with proposal owners to track progress"
-" of the various projects and provide reports to voting masternodes in a "
-"single location. While providing data on the performance of your proposal to"
-" Dash Watch is optional, many masternode owners take advantage of the data "
-"they make available to make their voting decisions. The Dash Watch team may "
-"be contacted at team@dashwatch.org email address or through their `website "
-"<https://dashwatch.org>`__."
-msgstr ""
-"Наконец, для мониторинга способности блокчейн-подрядчиков выполнять свои "
-"обещания в отношении сроков поставки и общей суммы бюджета, выделенной на "
-"несколько периодов голосования, существует программа `Dash Watch "
-"<https://dashwatch.org>`__ (которая сама финансировалась за счет бюджетного "
-"предложения). Команда специальных сотрудников регулярно взаимодействует с "
-"владельцами предложений, отслеживая ход выполнения различных проектов и "
-"предоставляя отчеты голосующим мастернодам в едином месте. Хотя "
-"предоставление данных о результатах работы вашего предложения в Dash Watch "
-"не является обязательным, многие владельцы мастернод используют полученные "
-"данные для принятия решений о голосовании. С командой Dash Watch можно "
-"связаться по адресу электронной почты team@dashwatch.org или через их веб-"
-"сайт <https://dashwatch.org>`__."
-
-#: ../../docs/user/governance/understanding.rst:260
-msgid "Proposal monitoring on Dash Watch"
-msgstr "Мониторинг предложений на Dash Watch"
-
-#: ../../docs/user/governance/understanding.rst:263
+#: ../../docs/user/governance/understanding.rst:250
 msgid "Budget allocation"
 msgstr "Распределение бюджета"
 
-#: ../../docs/user/governance/understanding.rst:265
+#: ../../docs/user/governance/understanding.rst:252
 msgid ""
 "The total budget of the network can be calculated by taking 20% of the block"
 " subsidy over the period of time between two superblocks, which occur every "
 "16616 blocks or approximately 30.29 days. A voting cutoff occurs 1662 blocks"
 " before the superblock, and the final votes are tallied at this point. A "
-"proposal must satisfy the condition ``(YES votes - NO votes) > (Total Number"
-" of Masternodes / 10)`` in order to be considered passing. Then, in the "
-"superblock, the winning proposals are awarded in the order of the margin by "
-"which they are passing until either the entire budget is allocated or no "
-"more passing proposals exist. This allows for completely trustless and "
-"decentralized allocation of the budget."
+"proposal passes when ``(YES votes - NO votes)`` is at least 10% of the total"
+" eligible votes, with a minimum of 10 votes on mainnet. Only enabled "
+"masternodes count toward these totals. A regular masternode's vote counts as"
+" one vote; an evonode's vote counts as four. Then, in the superblock, the "
+"winning proposals are awarded in the order of the margin by which they are "
+"passing until either the entire budget is allocated or no more passing "
+"proposals exist. This allows for completely trustless and decentralized "
+"allocation of the budget."
 msgstr ""
-"Общий бюджет сети можно рассчитать, взяв 20% вознаграждения за период "
-"времени между двумя суперблоками, которые генерируются каждые 16616 блоков "
-"или приблизительно каждые 30,29 дней. Голосование прекращается за 1662 блока"
-" перед суперблоком, и в этот момент подсчитываются окончательные голоса. "
-"Предложение должно удовлетворять условию ``(Голоса ЗА - Голоса Против) > "
-"(Общее количество мастернод / 10)``, тогда оно считается прошедшим "
-"голосование. Затем, в суперблоке лидирующим предложениям в порядке величины "
-"разницы присуждается финансирование, оно присуждается такому количеству "
-"предложений, на которое хватает суммы общего выделенного бюджета или, если "
-"хватает, то всем предложениям, прошедшим голосование. Это создаёт полностью "
-"доверительный и децентрализованный характер выделения бюджета."
 
-#: ../../docs/user/governance/understanding.rst:277
+#: ../../docs/user/governance/understanding.rst:266
 msgid ""
 "If a proposal has passed the voting threshold but insufficient funds remain "
 "to pay the full amount requested, it will not receive partial funding. "
@@ -600,7 +519,7 @@ msgstr ""
 "средств, как описано выше. Любой нераспределённый бюджет просто никогда не "
 "будет создан в суперблоке, что снижает ненужную инфляцию."
 
-#: ../../docs/user/governance/understanding.rst:288
+#: ../../docs/user/governance/understanding.rst:277
 msgid ""
 "Due to the decentralized nature of the masternode system, it is sometimes "
 "necessary to form funded organisations, such as committees or companies, to "
@@ -639,11 +558,11 @@ msgstr ""
 "частью регулярного ежемесячного цикла предложений. В результате получаем "
 "своего рода систему самоконтроля."
 
-#: ../../docs/user/governance/understanding.rst:306
+#: ../../docs/user/governance/understanding.rst:295
 msgid "Scaling and future uses"
 msgstr "Масштабирование сети и её использование в будущем"
 
-#: ../../docs/user/governance/understanding.rst:308
+#: ../../docs/user/governance/understanding.rst:297
 msgid ""
 "As the number of blockchain contractors increases, a point is reached where "
 "masternode operators cannot be realistically expected to evaluate the volume"
@@ -659,7 +578,7 @@ msgstr ""
 "децентрализованных проектах в соответствии с текущими потребностями. Одним "
 "из примеров такой организации является Dash Core Group, Inc."
 
-#: ../../docs/user/governance/understanding.rst:315
+#: ../../docs/user/governance/understanding.rst:304
 msgid ""
 "The existence of the decentralized budget system puts the power of "
 "determining where Dash goes in the future in the hands of the masternode "
@@ -683,11 +602,11 @@ msgstr ""
 "слаженно и предоставлять конечным пользователям дополнительные "
 "высокотехнологичные услуги на постоянной основе."
 
-#: ../../docs/user/governance/understanding.rst:327
+#: ../../docs/user/governance/understanding.rst:316
 msgid "Conclusion"
 msgstr "Вывод"
 
-#: ../../docs/user/governance/understanding.rst:329
+#: ../../docs/user/governance/understanding.rst:318
 msgid ""
 "Every masternode operator establishes a bond of trust and a social contract "
 "with the network in which she is bound to contribute to the development and "
@@ -716,7 +635,7 @@ msgstr ""
 "пользу других от своего права голоса, как это происходит например в случае с"
 " традиционными правительствами или кооперативными корпорациями."
 
-#: ../../docs/user/governance/understanding.rst:343
+#: ../../docs/user/governance/understanding.rst:332
 msgid ""
 "We envision a future in which this model of transparent, unbreakable and "
 "verifiable contribution to the common good, in combination with continuous "

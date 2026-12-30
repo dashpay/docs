@@ -23,7 +23,13 @@ If you start Dash Core using `dash-qt`, the RPC interface is disabled by default
 
 ### Basic Security
 
-The interface requires the user to provide a password for authenticating RPC requests. This password can be set either using the `rpcpassword` property in `dash.conf` or by supplying the `-rpcpassword` program argument. Optionally a username can be set using the `rpcuser` configuration value.
+RPC requests must be authenticated. If no password is set, Dash Core writes a random login cookie to a `.cookie` file in its data directory (in the network subdirectory, such as `testnet3/` or `regtest/`, on test networks) each time it starts. `dash-cli` reads that file to authenticate when it uses the same data directory. Set `rpccookiefile` to use a different location for the file.
+
+To use a fixed password instead, set the `rpcpassword` property in `dash.conf` or supply the `-rpcpassword` program argument. Optionally a username can be set using the `rpcuser` configuration value.
+
+:::{versionadded} 24.1.0
+The `rpccookieperms` option sets who can read the cookie file: `owner` (default), `group` or `all`.
+:::
 
 ### RPC-Auth Security
 
@@ -39,7 +45,7 @@ rpcauth=myuser:933fff1aaefa1fc5b3e981fd3ceacf03$f799757c0d36be8f1faa1dd3a01562b1
 The `rpcauth` option can be specified multiple times if multiple users are required.
 :::
 
-A canonical python script is included in Dash Core's repository under [share/rpcuser](https://github.com/dashpay/dash/tree/master/share/rpcauth) to generate the information required for the dash.conf file as well as the password required by clients using the rpcauth name.
+A canonical python script is included in Dash Core's repository under [share/rpcauth](https://github.com/dashpay/dash/tree/master/share/rpcauth) to generate the information required for the dash.conf file as well as the password required by clients using the rpcauth name.
 
 ``` text
 String to be appended to dash.conf:
@@ -53,7 +59,7 @@ Your password:
 The RPC whitelist system can limit certain RPC users to only have access to some RPC calls. The system is configured by specifying the following two parameters in the `dash.conf` file or by setting them as program arguments on the command line:
 
 * `rpcwhitelist`: set a whitelist to filter incoming RPC calls for a specific user. The field <whitelist> comes in the format: `<USERNAME>:<rpc 1>,<rpc 2>,...,<rpc n>`. If multiple whitelists are set for a given user, they are set-intersected. Default whitelist behavior is defined by `rpcwhitelistdefault`.
-* `rpcwhitelistdefault`: sets default behavior for RPC whitelisting.
+* `rpcwhitelistdefault`: sets default behavior for RPC whitelisting. The default is `1` if any `rpcwhitelist` is set, otherwise `0`.
   * If `rpcwhitelistdefault` is set to `0`, users with an `rpcwhitelist` entry are limited to their assigned RPCs. Other users can access any RPC.
   * If `rpcwhitelistdefault` is set to `1`, RPC access is denied to all users that do not have an `rpcwhitelist` entry.
 
@@ -71,6 +77,10 @@ rpcwhitelistdefault=0
 ```
 
 In this example, user1 can only call `getnetworkinfo`, user2 can only call `getnetworkinfo` or `getwalletinfo`, while user3 can still call all RPCs.
+
+:::{versionchanged} 24.0.0
+[Batch requests](#batch-requests) from users with an `rpcwhitelist` entry are now checked request by request. The whole batch is rejected with HTTP 403 if any of its methods is not whitelisted for the user, as a single call already was. Previously, depending on the whitelist, such batches either bypassed it or were always rejected.
+:::
 
 ### Restricted Access Users
 
@@ -114,11 +124,29 @@ In this example, requests from external_user_1 and external_user_2 will go to th
 
 ### Default Connection Info
 
-The Dash Core RPC service listens for HTTP `POST` requests on port 9998 in [mainnet](../resources/glossary.md#mainnet) mode, 19998 in [testnet](../resources/glossary.md#testnet), or 19898 in [regression test mode](../resources/glossary.md#regression-test-mode). The port number can be changed by setting `rpcport` in `dash.conf`. By default the RPC service binds to your server's [localhost](https://en.wikipedia.org/wiki/Localhost) loopback network interface so it's not accessible from other servers. Authentication is implemented using [HTTP basic authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). RPC HTTP requests must include a `Content-Type` header set to `text/plain` and a `Content-Length` header set to the size of the request body.
+The Dash Core RPC service listens for HTTP `POST` requests on port 9998 in [mainnet](../resources/glossary.md#mainnet) mode, 19998 in [testnet](../resources/glossary.md#testnet), or 19898 in [regression test mode](../resources/glossary.md#regression-test-mode). The port number can be changed by setting `rpcport` in `dash.conf`. By default the RPC service binds to your server's [localhost](https://en.wikipedia.org/wiki/Localhost) loopback network interface so it's not accessible from other servers. Authentication is implemented using [HTTP basic authentication](https://en.wikipedia.org/wiki/Basic_access_authentication). RPC HTTP requests must include a `Content-Length` header set to the size of the request body. The `Content-Type` header is not checked.
 
 ## Data Formats
 
-The format of the request body and response data is based on [version 1.0 of the JSON-RPC specification](http://json-rpc.org/wiki/specification).
+Dash Core supports two versions of the JSON-RPC protocol. Requests that contain `"jsonrpc": "2.0"` are handled according to [version 2.0 of the JSON-RPC specification](https://www.jsonrpc.org/specification). Requests with `"jsonrpc": "1.0"`, or without a `jsonrpc` field, use the legacy protocol (1.0/1.1).
+
+### JSON-RPC Versions
+
+:::{versionadded} 24.1.0
+Support for JSON-RPC 2.0. Previous versions always use the legacy protocol.
+:::
+
+The two protocols differ as follows:
+
+| | Legacy | 2.0 |
+|---|---|---|
+| Request marker | None, or `"jsonrpc": "1.0"` | `"jsonrpc": "2.0"` |
+| Response marker | None | `"jsonrpc": "2.0"` |
+| `result` and `error` in the response | Both present, one of them `null` | Only one present |
+| HTTP status if the RPC fails | 404 for an unknown method, 400 for an invalid request, 500 for other errors | 200, unless the request itself is invalid |
+| Request without an `id` | Normal response | Notification: the RPC runs, but the response is an empty HTTP 204 |
+
+With both protocols, requests that fail authentication return HTTP 401, and requests that the [RPC whitelist](#rpc-whitelist) blocks return HTTP 403.
 
 ### Request Format
 
@@ -127,8 +155,8 @@ Specifically, the HTTP `POST` data of a request must be a JSON object with the f
 | Name                 | Type            | Presence                    | Description
 |----------------------|-----------------|-----------------------------|----------------
 | Request              | object          | Required<br>(exactly 1)     | The JSON-RPC request object
-| → <br>`jsonrpc`      | number (real)   | Optional<br>(0 or 1)        | Version indicator for the JSON-RPC request. Currently ignored by Dash Core.
-| → <br>`id`           | string          | Optional<br>(0 or 1)        | An arbitrary string that will be returned with the response.  May be omitted or set to an empty string ("")
+| → <br>`jsonrpc`      | string          | Optional<br>(0 or 1)        | **Updated in Dash Core 24.1.0**<br>The [JSON-RPC version](#json-rpc-versions) of the request: `"1.0"` or `"2.0"`. Uses the legacy protocol if omitted.
+| → <br>`id`           | *any*           | Optional<br>(0 or 1)        | An arbitrary value, usually a string or number, that will be returned with the response. A JSON-RPC 2.0 request without an `id` gets no response data.
 | → <br>`method`       | string          | Required<br>(exactly 1)     | The RPC method name (e.g. `getblock`).  See the RPC section for a list of available methods.
 | → <br>`params`       | array           | Optional<br>(0 or 1)        | An array containing positional parameter values for the RPC.  May be an empty array or omitted for RPC calls that don't have any required parameters.
 | → <br>`params`       | object           | Optional<br>(0 or 1)        | Starting from Dash Core 0.12.3 / Bitcoin Core 0.14.0 (replaces the params array above) An object containing named parameter values for the RPC. May be an empty object or omitted for RPC calls that don’t have any required parameters.
@@ -146,6 +174,24 @@ In the table above and in other tables describing RPC input and output, we use t
 
 * "Presence" indicates whether or not a field must be present within its containing array or object. Note that an optional object may still have required children.
 
+:::{versionchanged} 24.1.0
+
+* The `jsonrpc` field is no longer ignored. It must be the string `"1.0"` or `"2.0"` if present. Any other value, including the number `2.0` and the string `"1.1"`, is rejected with an invalid request error (code -32600).
+* For RPCs that accept an `options` parameter (`query_options` for `listunspent`), the options can also be passed directly as named parameters. For example, `dash-cli -named listunspent coinType=1` is the same as `dash-cli -named listunspent query_options='{"coinType": 1}'`.
+:::
+
+:::{versionchanged} 24.0.0
+Argument types are checked more strictly:
+
+* Boolean arguments of the Dash-specific RPCs (`bls`, `coinjoinsalt`, `masternode`, `protx`, `quorum` and their subcommands) must be JSON `true` or `false`. Strings such as `"true"` or `"1"` are rejected. Starting Dash Core with `-deprecatedrpc=permissive_bool` restores the old behavior, but this option will be removed in a future version.
+* Numeric arguments of the `gobject`, `masternode`, `protx` and `quorum` RPCs and their subcommands must be JSON numbers. Strings containing a number are rejected with a type error (code -3), and there is no option to restore the old behavior. The exceptions are the `baseBlock` and `block` arguments of `protx diff` and `protx listdiff`, which take a block hash or a height, and the `operatorReward` and bare-port `platformP2PAddrs`/`platformHTTPSAddrs` arguments of the `protx register*` RPCs, which accept a number or a string.
+* The boolean arguments of `setban` and `addpeeraddress` accept only `true`, `false` or `null`. Other values, which were previously treated as `false`, now return a type error.
+
+These rules apply only to values that are passed. An optional boolean or numeric argument can still be set to JSON `null` to use its default, for example the `detailed` argument of `protx list` or the `fee` argument of `protx shared_dissolve`.
+
+`dash-cli` converts these arguments to the correct JSON type, so the change mainly affects clients that build JSON-RPC requests themselves.
+:::
+
 ### Response Format
 
 The HTTP response data for a RPC request is a JSON object with the following format:
@@ -153,11 +199,12 @@ The HTTP response data for a RPC request is a JSON object with the following for
 | Name                 | Type            | Presence                    | Description
 |----------------------|-----------------|-----------------------------|----------------
 | Response             | object          | Required<br>(exactly 1)     | The JSON-RPC response object.
-| → <br>`result`       | *any*           | Required<br>(exactly 1)     | The RPC output whose type varies by call.  Has value `null` if an error occurred.
-| → <br>`error`        | null/object     | Required<br>(exactly 1)     | An object describing the error if one occurred, otherwise `null`.
-| → → <br>`code`        | number (int)    | Required<br>(exactly 1)     | The error code returned by the RPC function call. See [rpcprotocol.h](https://github.com/dashpay/dash/blob/v0.15.x/src/rpc/protocol.h) for a full list of error codes and their meanings.
+| → <br>`jsonrpc`      | string          | Optional<br>(0 or 1)        | **Added in Dash Core 24.1.0**<br>Always `"2.0"`. Only present in JSON-RPC 2.0 responses.
+| → <br>`result`       | *any*           | Optional<br>(0 or 1)        | **Updated in Dash Core 24.1.0**<br>The RPC output whose type varies by call.  If an error occurred, has value `null` in legacy responses and is omitted in JSON-RPC 2.0 responses.
+| → <br>`error`        | null/object     | Optional<br>(0 or 1)        | **Updated in Dash Core 24.1.0**<br>An object describing the error if one occurred. Otherwise, has value `null` in legacy responses and is omitted in JSON-RPC 2.0 responses.
+| → → <br>`code`        | number (int)    | Required<br>(exactly 1)     | The error code returned by the RPC function call. See [protocol.h](https://github.com/dashpay/dash/blob/master/src/rpc/protocol.h) for a full list of error codes and their meanings.
 | → → <br>`message`     | string          | Required<br>(exactly 1)     | A text description of the error.  May be an empty string ("").
-| → <br>`id`           | string          | Required<br>(exactly 1)     | The value of `id` provided with the request. Has value `null` if the `id` field was omitted in the request.
+| → <br>`id`           | *any*           | Optional<br>(0 or 1)        | **Updated in Dash Core 24.1.0**<br>The value of `id` provided with the request. Omitted if the request had no `id`. Before Dash Core 24.1.0, it had value `null` in that case.
 
 ## Example
 
@@ -295,11 +342,24 @@ curl --user 'my_username:my_secret_password' --data-binary '''
 
 ### Error Handling
 
-If there's an error processing a request, Dash Core sets the `result` field to `null` and provides information about the error in the  `error` field. For example, a request for the block hash at block height -1 would be met with the following response (again, whitespace added for clarity):
+If there's an error processing a request, Dash Core provides information about the error in the `error` field. In legacy responses, the `result` field is set to `null` and the HTTP status is an error code. For example, a request for the block hash at block height -1 would be met with the following response (again, whitespace added for clarity):
 
 ```json
 {
     "result": null,
+    "error": {
+        "code": -8,
+        "message": "Block height out of range"
+    },
+    "id": "foo"
+}
+```
+
+If the same request contains `"jsonrpc": "2.0"`, the response has HTTP status 200 and no `result` field:
+
+```json
+{
+    "jsonrpc": "2.0",
     "error": {
         "code": -8,
         "message": "Block height out of range"
@@ -318,7 +378,7 @@ Block height out of range
 
 ### Batch Requests
 
-The RPC interface supports request batching as described in [version 2.0 of the JSON-RPC specification](http://www.jsonrpc.org/specification#batch). To initiate multiple RPC requests within a single HTTP request, a client can `POST` a JSON array filled with Request objects. The HTTP response data is then a JSON array filled with the corresponding Response objects. Depending on your usage pattern, request batching may provide significant performance gains. The `dash-cli` RPC client does not support batch requests.
+The RPC interface supports request batching as described in [version 2.0 of the JSON-RPC specification](http://www.jsonrpc.org/specification#batch). To initiate multiple RPC requests within a single HTTP request, a client can `POST` a JSON array filled with Request objects. The HTTP response data is then a JSON array filled with the corresponding Response objects. The HTTP status is 200 even if some of the requests fail. JSON-RPC 2.0 requests without an `id` are left out of the array, and a batch that contains only such requests returns an empty HTTP 204 response. Depending on your usage pattern, request batching may provide significant performance gains. The `dash-cli` RPC client does not support batch requests.
 
 ```shell
 curl --user 'my_username:my_secret_password' --data-binary '''
