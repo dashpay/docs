@@ -6,6 +6,7 @@ This directory contains tools that run Dash Core examples from the docs on a rea
 * `run-transaction-tutorials.sh` runs the [transaction tutorials](../../docs/core/examples/transaction-tutorial.md) end to end (see [Transaction Tutorials](#transaction-tutorials)).
 * `capture-multisig-example.sh` regenerates the multisig example in the [Dash Core advanced topics](../../docs/user/wallets/dashcore/advanced.rst) page (see [Multisig Example](#multisig-example)).
 * `run-wallet-recovery-checks.sh` checks that the wallet backup, restore, and recovery commands in the user docs still work (see [Wallet Recovery Checks](#wallet-recovery-checks)).
+* `capture-rpc-examples.sh` generates examples for the [RPC reference](../../docs/core/api/remote-procedure-calls.md) (see [RPC Examples](#rpc-examples)).
 
 ## Overview
 
@@ -147,3 +148,19 @@ DASH_BIN="$HOME/code/dash/src" ./run-wallet-recovery-checks.sh
 `DASH_BIN` must contain `dashd`, `dash-cli`, and `dash-wallet` built with Berkeley DB support, as the release binaries are. The script header describes the optional `OUT_DIR`, `DATADIR`, `P2P_PORT` (default `26701`), and `RPC_PORT` (default `26702`) variables.
 
 The script never deletes anything. Each run creates a new, private temp directory (about 30 MB), and a given `OUT_DIR` or `DATADIR` must not exist. In that directory, `checks.txt` lists each check as `PASS` or `FAIL`, the numbered files hold each command and its output, and `datadir/` keeps the wallets for inspection.
+
+## RPC Examples
+
+`capture-rpc-examples.sh` generates the output of new and refreshed examples on the `docs/core/api/remote-procedure-calls-*.md` pages. It starts a fresh, isolated regtest node, mines a small chain with a few transactions from and to a descriptor wallet, and runs each RPC. For `loadtxoutset` and `getchainstates` it starts a second node, which loads the first node's UTXO snapshot (authorized with `-assumeutxodata`) while it is still syncing.
+
+```bash
+DASH_BIN="$HOME/dashcore-24.1.0/bin" OUT_DIR=/tmp/rpc-examples ./capture-rpc-examples.sh
+```
+
+It takes the same `DASH_BIN`, `OUT_DIR`, `DATADIR`, `KEEP_DATADIR`, `P2P_PORT` (default `26711`), and `RPC_PORT` (default `26721`) variables as `capture-rest-examples.sh`. The second node uses the next port of each. Dash Core 24.1.0 or later is required.
+
+Each example goes to `<rpc>.md`, with the command and its result formatted the way the pages show them. The temporary data directory is shown as `/home/username/.dashcore`. To add an example, call `example <rpc> [args...]` at the end of the section it belongs to, so that the output of the other examples doesn't change.
+
+**Rule:** Example output that comes from this script is not edited by hand. Trimming long output (for example, a raw transaction) is fine if the page says so.
+
+Running the script twice with the same Dash Core build produces identical output: the node runs on mocktime, the keys are fixed (public, never use them on mainnet or testnet), and transactions are raw transactions with deterministic (RFC 6979) signatures. The cache sizes in `getchainstates`, `usage` in `getmempoolinfo`, and `disk_size` in `gettxoutsetinfo` may differ between platforms or builds.
