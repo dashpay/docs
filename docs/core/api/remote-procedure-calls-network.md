@@ -258,6 +258,32 @@ Result (real hostname and IP address replaced with [RFC5737](http://tools.ietf.o
 * [AddNode](../api/remote-procedure-calls-network.md#addnode): attempts to add or remove a node from the addnode list, or to try a connection to a node once.
 * [GetPeerInfo](../api/remote-procedure-calls-network.md#getpeerinfo): returns data about each connected network node.
 
+## GetAddrManInfo
+
+:::{versionadded} 24.1.0
+:::
+
+The [`getaddrmaninfo` RPC](../api/remote-procedure-calls-network.md#getaddrmaninfo) provides information about the node's address manager by returning the number of addresses in the `new` and `tried` tables and their sum for all networks.
+
+*Parameters: none*
+
+*Result---number of addresses by network*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | JSON object with network type as keys |
+| →<br>Network | object | Required<br>(1 or more) | The network (`ipv4`, `ipv6`, `onion`, `i2p`, `cjdns`, `all_networks`) |
+| → →<br>`new` | number (int) | Required<br>(exactly 1) | Number of addresses in the new table, which represent potential peers the node has discovered but hasn't yet successfully connected to. |
+| → →<br>`tried` | number (int) | Required<br>(exactly 1) | Number of addresses in the tried table, which represent peers the node has successfully connected to in the past. |
+| → →<br>`total` | number (int) | Required<br>(exactly 1) | Total number of addresses in both new/tried tables |
+
+% EXAMPLE getaddrmaninfo
+
+*See also*
+
+* [AddPeerAddress](../api/remote-procedure-calls-network.md#addpeeraddress): adds the address of a potential peer to the address manager.
+* [GetNodeAddresses](../api/remote-procedure-calls-network.md#getnodeaddresses): returns the known addresses which can potentially be used to find new nodes in the network.
+
 ## GetConnectionCount
 
 The [`getconnectioncount` RPC](../api/remote-procedure-calls-network.md#getconnectioncount) returns the number of connections to other nodes.
@@ -421,14 +447,17 @@ The [`getnetworkinfo` RPC](../api/remote-procedure-calls-network.md#getnetworkin
 | → → →<br>`reachable`                   | bool          | Required<br>(exactly 1) | Set to `true` if connections can be made to or from this network.  Otherwise set to `false`                                                                                                                                                       |
 | → → →<br>`proxy`                       | string        | Required<br>(exactly 1) | The hostname and port of any proxy being used for this network.  If a proxy is not in use, an empty string                                                                                                                                        |
 | → → →<br>`proxy_randomize_credentials` | bool          | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>Set to `true` if randomized credentials are set for this proxy. Otherwise set to `false`                                                                                                                    |
-| →<br>`relayfee`                        | number (DASH) | Required<br>(exactly 1) | The minimum relay fee per kilobyte for transactions in order for this node to accept it into its memory pool                                                                                                                                      |
+| →<br>`relayfee` | number (DASH) | Required<br>(exactly 1) | Minimum relay fee for transactions in DASH/kB, before the coin age discount |
+| →<br>`agedcoinrelayfee` | number (DASH) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Lowest relay fee coin age discounts `relayfee` to, in DASH/kB |
 | →<br>`incrementalfee`                  | number (DASH) | Required<br>(exactly 1) | *Added in Dash Core 0.12.3*<br><br>The minimum fee increment for mempool limiting or BIP 125 replacement in DASH/kB                                                                                                                               |
 | →<br>`localaddresses`                  | array         | Required<br>(exactly 1) | An array of objects each describing the local addresses this node believes it listens on                                                                                                                                                          |
 | → →<br>Address                         | object        | Optional<br>(0 or more) | An object describing a particular address this node believes it listens on                                                                                                                                                                        |
 | → → →<br>`address`                     | string        | Required<br>(exactly 1) | An IP address or .onion address this node believes it listens on.  This may be manually configured, auto detected, or based on [`version` messages](../reference/p2p-network-control-messages.md#version) this node received from its peers              |
 | → → →<br>`port`                        | number (int)  | Required<br>(exactly 1) | The port number this node believes it listens on for the associated `address`.  This may be manually configured, auto detected, or based on [`version` messages](../reference/p2p-network-control-messages.md#version) this node received from its peers |
 | → → →<br>`score`                       | number (int)  | Required<br>(exactly 1) | The number of incoming connections during the uptime of this node that have used this `address` in their [`version` message](../reference/p2p-network-control-messages.md#version)                                                                       |
-| →<br>`warnings`                        | string        | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>A plain-text description of any network warnings. If there are no warnings, an empty string will be returned.                                                                                               |
+| →<br>`warnings`                        | string        | Required<br>(exactly 1) | **Deprecated in Dash Core 24.1.0**, run with `-nodeprecatedrpc` to return an array of all active warnings<br>*Added in Bitcoin Core 0.11.0*<br><br>A plain-text description of any network warnings. If there are no warnings, an empty string will be returned. |
+
+% EXAMPLE getnetworkinfo
 
 *Example from Dash Core 21.0.0*
 
@@ -569,7 +598,7 @@ The [`getpeerinfo` RPC](../api/remote-procedure-calls-network.md#getpeerinfo) re
 | → → →<br>Message Type | number (int) | Required<br>(1 or more) | Total sent bytes aggregated by message type. One field for every used message type |
 | → →<br>`bytesrecv_per_msg` | string : <br>object | Required<br>(exactly 1) | *Added in Bitcoin Core 0.13.0*<br><br>Information about total received bytes aggregated by message type |
 | → → →<br>Message Type | number (int) | Required<br>(1 or more) | Total received bytes aggregated by message type. One field for every used message type |
-| → →<br>`connection_type` | string | Required<br>(exactly 1) | **Added in Dash Core 20.1.0**<br>Type of connection:<br>outbound-full-relay, block-relay-only, inbound, manual, addr-fetch, feeler.<br>Describes how the connection was established.<br>**Note: This output is subject to change in future releases as connection behaviors are refined.** |
+| → →<br>`connection_type` | string | Required<br>(exactly 1) | **Updated in Dash Core 24.1.0**<br>Type of connection:<br>• `outbound-full-relay` (default automatic connections)<br>• `block-relay-only` (does not relay transactions or addresses)<br>• `inbound` (initiated by the peer)<br>• `manual` (added via `addnode` RPC or `-addnode`/`-connect` configuration options)<br>• `addr-fetch` (short-lived automatic connection for soliciting addresses)<br>• `feeler` (short-lived automatic connection for testing addresses)<br>• `private-broadcast` (short-lived automatic connection for broadcasting privacy-sensitive transactions)<br>Please note this output is unlikely to be stable in upcoming releases as we iterate to best capture connection behaviors. |
 | → →<br>`transport_protocol_type` | string | Required<br>(exactly 1) | **Added in Dash Core 22.0.0**<br>The transport protocol type:<br>`detecting` - peer could be v1 or v2<br>`v1` - plaintext transport protocol<br>`v2` - BIP324 encrypted transport protocol |
 | → →<br>`session_id` | string | Required<br>(exactly 1) | **Added in Dash Core 22.0.0**<br>The session ID for this connection, or "" if there is none ("v2" transport protocol only). |
 
