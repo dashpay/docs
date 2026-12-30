@@ -197,7 +197,7 @@ Name | Type | Presence | Description
 →<br>`networkhashps` | number (int) | Required<br>(exactly 1) | An estimate of the number of hashes per second the network is generating to maintain the current difficulty.  See the [`getnetworkhashps` RPC](../api/remote-procedure-calls-mining.md#getnetworkhashps) for configurable access to this data
 →<br>`pooledtx` | number (int) | Required<br>(exactly 1) | The number of transactions in the memory pool
 →<br>`chain` | string | Required<br>(exactly 1) | Set to `main` for mainnet, `test` for testnet, and `regtest` for regtest
-→<br>`warnings` | string | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Any network or blockchain warnings
+→<br>`warnings` | string or array | Required<br>(exactly 1) | **Deprecated in Dash Core 24.1.0**, run with `-nodeprecatedrpc` to return an array of all active warnings<br>*Added in Dash Core 0.16.0*<br><br>Any network or blockchain warnings
 →<br>`errors` | string | Optional<br>(0 or 1) | **Removed in Dash Core 0.17.0**<br><br>Only shown when dashd is started with `-deprecatedrpc=getmininginfo`
 
 *Example from Dash Core 18.0.0*
@@ -267,6 +267,47 @@ Result:
 * [GetDifficulty](../api/remote-procedure-calls-blockchain.md#getdifficulty): returns the proof-of-work difficulty as a multiple of the minimum difficulty.
 * [GetBlock](../api/remote-procedure-calls-blockchain.md#getblock): gets a block with a particular header hash from the local block database either as a JSON object or as a serialized block.
 
+## GetPrioritisedTransactions
+
+:::{versionadded} 24.1.0
+:::
+
+The [`getprioritisedtransactions` RPC](../api/remote-procedure-calls-mining.md#getprioritisedtransactions) returns a map of all user-created (see [`prioritisetransaction`](../api/remote-procedure-calls-mining.md#prioritisetransaction)) fee deltas by txid, and whether the tx is present in mempool.
+
+*Parameters: none*
+
+*Result---JSON object with fee deltas by txid*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | Prioritisation keyed by txid |
+| →<br>Transaction ID | object | Optional<br>(0 or more) | A prioritised transaction, keyed by its txid |
+| → →<br>`fee_delta` | number (int) | Required<br>(exactly 1) | Transaction fee delta in duffs |
+| → →<br>`in_mempool` | bool | Required<br>(exactly 1) | Whether this transaction is currently in mempool |
+| → →<br>`modified_fee` | number (int) | Optional<br>(0 or 1) | Modified fee in duffs. Only returned if `in_mempool`=`true` |
+
+*Example from Dash Core 24.1.0*
+
+```bash
+dash-cli -regtest getprioritisedtransactions
+```
+
+Result:
+
+```json
+{
+  "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d": {
+    "fee_delta": 10000,
+    "in_mempool": true,
+    "modified_fee": 11000
+  }
+}
+```
+
+*See also*
+
+* [PrioritiseTransaction](../api/remote-procedure-calls-mining.md#prioritisetransaction): adds virtual priority or fee to a transaction, allowing it to be accepted into blocks mined by this node (or miners which use this node) with a lower priority or fee. (It can also remove virtual priority or fee, requiring the transaction have a higher priority or fee to be accepted into a locally-mined block.)
+
 ## PrioritiseTransaction
 
 The [`prioritisetransaction` RPC](../api/remote-procedure-calls-mining.md#prioritisetransaction) adds virtual priority or fee to a transaction, allowing it to be accepted into blocks mined by this node (or miners which use this node) with a lower priority or fee. (It can also remove virtual priority or fee, requiring the transaction have a higher priority or fee to be accepted into a locally-mined block.)
@@ -305,6 +346,7 @@ true
 
 *See also*
 
+* [GetPrioritisedTransactions](../api/remote-procedure-calls-mining.md#getprioritisedtransactions): returns a map of all user-created (see `prioritisetransaction`) fee deltas by txid, and whether the tx is present in mempool.
 * [GetRawMemPool](../api/remote-procedure-calls-blockchain.md#getrawmempool): returns all transaction identifiers (TXIDs) in the memory pool as a JSON array, or detailed information about each transaction in the memory pool as a JSON object.
 * [GetBlockTemplate](../api/remote-procedure-calls-mining.md#getblocktemplate): gets a block template or proposal for use with mining software.
 

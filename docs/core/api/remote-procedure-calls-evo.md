@@ -2562,7 +2562,7 @@ Once the registration confirms, every participant should create a zero-penalty s
 
 | Name             | Type   | Presence                | Description |
 | ---------------- | ------ | ----------------------- | ----------- |
-| `operatorReward` | string | Required<br>(exactly 1) | The fraction in % to share with the operator.<br>The value must be between `0.00` and `100.00` |
+| `operatorReward` | string | Required<br>(exactly 1) | The fraction in % to share with the operator (`0.00` to `100.00`). |
 
 *Parameter #7---early period*
 
@@ -2940,9 +2940,12 @@ The `quorum info` RPC returns information about a specific quorum.
 | → → → →<br>`platform_https`           | array        | Optional<br>(0 or 1)    | Array of platform HTTPS address strings in `ADDR:PORT` format (evonodes only) |
 | → → →<br>`pubKeyOperator`             | string (hex) | Required<br>(exactly 1) | *Added in Dash Core 0.15.0*<br>The masternode's Operator public key                                                                                                                    |
 | → → →<br>`valid`                      | bool         | Required<br>(exactly 1) | Indicates if the member is valid                                                                                                                                                       |
+| → → →<br>`signed` | bool | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>True if member signed the mined final commitment |
 | → → →<br>`pubKeyShare`                | string       | Optional<br>(0 or 1)    | Member public key share                                                                                                                                                                |
 | →<br>`quorumPublicKey`                | string       | Required<br>(exactly 1) | Quorum public key                                                                                                                                                                      |
 | →<br>`secretKeyShare`                 | string       | Optional<br>(exactly 1) | Quorum secret key share                                                                                                                                                                |
+
+% TODO: Refresh this example for Dash Core 24.1.0. `members[].signed` was added.
 
 *Example from Dash Core 23.0.0*
 
@@ -3025,14 +3028,14 @@ The `quorum dkginfo` RPC returns information about active and upcoming DKG sessi
 
 | Name        | Type         | Presence             | Description |
 | ----------- | ------------ | -------------------- | ----------- |
-| `proTxHash` | string (hex) | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>The proTxHash of the masternode to report upcoming DKG participation for. Empty string is treated as the default.<br>Default: the local active masternode proTxHash, if any |
+| `proTxHash` | string (hex) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The proTxHash of the masternode to report current and upcoming DKG participation for. Empty string is treated as the default.<br>Default: the local active masternode proTxHash, if any |
 
 *Result---information about DKG*
 
 | Name                                  | Type         | Presence                | Description |
 | ------------------------------------- | ------------ | ----------------------- | ----------- |
 | `result`                              | object       | Required<br>(exactly 1) | Quorum info |
-| →<br>`active_dkgs` | number | Required<br>(exactly 1) | Total number of active DKG sessions this node is participating in currently |
+| →<br>`active_dkgs` | number | Required<br>(exactly 1) | **Updated in Dash Core 24.1.0**<br>Number of DKG sessions between their start block and the end of their Commit phase that the masternode is a member of. Sessions whose membership cannot be determined are counted. `0` if there is no proTxHash |
 | →<br>`next_dkg`    | number | Required<br>(exactly 1) | The number of blocks until the next potential DKG session |
 | →<br>`proTxHash` | string (hex) | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Hash of the masternode's initial ProRegTx |
 | →<br>`upcoming_dkgs` | array | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Upcoming DKG sessions for the given proTxHash whose work block is already mined. For rotated quorums all indices in a cycle share the cycle base work block |
@@ -3077,8 +3080,8 @@ The `quorum dkgstatus` RPC displays the status of the current DKG process.
 | Name                                      | Type             | Presence                | Description                                                                                                                                                                      |
 | ----------------------------------------- | ---------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `result`                                  | object           | Required<br>(exactly 1) | An object describing the status of the current DKG process |
-| →<br>`time`                               | number           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>The adjusted time of the last update, as a Unix epoch time                                                                                                                                                              |
-| →<br>`timeStr`                            | string           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>The adjusted time of the last update, as a UTC time string                                                                                                                                                         |
+| →<br>`time`                               | number           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>Local time for the last update, as a Unix epoch time |
+| →<br>`timeStr`                            | string           | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>Local time for the last update, as a UTC time string |
 | →<br>`session`                            | array of objects | Optional<br>(0 or 1)    | *Updated in Dash Core 23.1.0*<br>Only present on an active masternode or a node started with `-watchquorums`<br><br>Array of objects containing DKG Session information                                                                                                                              |
 | → →<br>Session                            | object           | Optional<br>(0 or more) | DKG session object                                                                                                                                                               |
 | → → →<br>`llmqType`                       | string           | Required<br>(exactly 1) | *Added in Dash Core 18.0.0*<br>[Quorum type name](https://github.com/dashpay/dips/blob/master/dip-0006/llmq-types.md)                                                          |
@@ -4079,6 +4082,9 @@ The [`quorum memberOf` RPC](../api/remote-procedure-calls-evo.md#quorum-memberof
 | → →<br>`quorumPublicKey` | string (hex)     | Required<br>(exactly 1) | Quorum public key                                                                            |
 | → →<br>`isValidMember`   | bool             | Required<br>(exactly 1) | Indicates if the member is valid                                                             |
 | → →<br>`memberIndex`     | number           | Required<br>(exactly 1) | Index of the member within the quorum                                                        |
+| → →<br>`isSigner` | bool | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Whether the masternode signed the mined final commitment |
+
+% TODO: Refresh this example for Dash Core 24.1.0. `isSigner` was added.
 
 *Example from Dash Core 0.15.0*
 

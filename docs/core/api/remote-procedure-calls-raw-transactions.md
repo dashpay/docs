@@ -29,7 +29,7 @@ _Result:_
 | →→→→`hex`                    | string  | Required<br>(0 or more)  | Public key ID, hash160 of the public key, of a public key whose BIP 32 derivation path is missing.                       |
 | →→→`signatures`              | array   | Optional (0 or 1)        | Array containing public key data                                                                                         |
 | →→→→`hex`                    | string  | Required<br>(0 or more)  | Public key ID, hash160 of the public key, of a public key whose signature is missing.                                    |
-| →→→ `"redeemscript" : "hex"` | string  | Optional<br>(0 or 1)     | Hash160 of the redeemScript that is missing.                                                                             |
+| →→→ `"redeemscript" : "hex"` | string  | Optional<br>(0 or 1)     | Hash160 of the redeem script that is missing. |
 | →→ `"next" : "str"`          | string  | Optional<br>(0 or 1)     | Role of the next person that this input needs to go to                                                                   |
 | → `estimated_vsize`          | numeric | Optional (0 or 1)        | Estimated vsize of the final signed transaction                                                                          |
 | → `estimated_feerate`        | numeric | Optional (0 or 1)        | Estimated feerate of the final signed transaction in DASH/kB. Shown only if all UTXO slots in the PSBT have been filled. |
@@ -722,6 +722,77 @@ _See also:_
 
 * [CreateMultiSig](../api/remote-procedure-calls-util.md#createmultisig): creates a P2SH multi-signature address.
 
+## DescriptorProcessPSBT
+
+:::{versionadded} 24.1.0
+:::
+
+The [`descriptorprocesspsbt` RPC](../api/remote-procedure-calls-raw-transactions.md#descriptorprocesspsbt) updates all inputs in a PSBT with information from output descriptors, the UTXO set or the mempool. Then, it signs the inputs we are able to with information from the output descriptors.
+
+_Parameter #1---PSBT_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `psbt` | string (base64) | Required<br>(exactly 1) | The transaction base64 string |
+
+_Parameter #2---descriptors_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `descriptors` | array | Required<br>(exactly 1) | An array of either strings or objects |
+| →<br>Descriptor | string | Optional<br>(0 or more) | An output descriptor |
+| →<br>Descriptor object | object | Optional<br>(0 or more) | An object with an output descriptor and extra information |
+| → →<br>`desc` | string | Required<br>(exactly 1) | An output descriptor |
+| → →<br>`range` | number or array | Optional<br>(0 or 1) | Up to what index HD chains should be explored (either end or `[begin,end]`). Default: `1000` |
+
+_Parameter #3---signature hash type_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `sighashtype` | string | Optional<br>(0 or 1) | The signature hash type to sign with if not specified by the PSBT. Must be one of:<br>`ALL`<br>`NONE`<br>`SINGLE`<br>`ALL\|ANYONECANPAY`<br>`NONE\|ANYONECANPAY`<br>`SINGLE\|ANYONECANPAY`<br>Default: `ALL` |
+
+_Parameter #4---BIP 32 derivation paths_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `bip32derivs` | bool | Optional<br>(0 or 1) | Include BIP 32 derivation paths for public keys if we know them. Default: `true` |
+
+_Parameter #5---finalize_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `finalize` | bool | Optional<br>(0 or 1) | Also finalize inputs if possible. Default: `true` |
+
+_Result---the processed PSBT_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | The processed PSBT |
+| →<br>`psbt` | string (base64) | Required<br>(exactly 1) | The base64-encoded partially signed transaction |
+| →<br>`complete` | bool | Required<br>(exactly 1) | If the transaction has a complete set of signatures |
+| →<br>`hex` | string (hex) | Optional<br>(0 or 1) | The hex-encoded network transaction if complete |
+
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest descriptorprocesspsbt cHNidP8BAFUCAAAAAeISi7j9RFJaNt4U+M6c1Bql1TMFU9vt6gxJei2u/WM9AAAAAAD/////ARhwO6QLAAAAGXapFDotQUWk8JhSOz6BJ/Hah8/FW455iKwAAAAAAAAA '["pkh(cMvdAragzPXRBtuZ1bLqYP3gSMmYddKyXPA24hxjRSChpd7hk9JV)"]'
+```
+
+Result:
+
+```json
+{
+  "psbt": "cHNidP8BAFUCAAAAAeISi7j9RFJaNt4U+M6c1Bql1TMFU9vt6gxJei2u/WM9AAAAAAD/////ARhwO6QLAAAAGXapFDotQUWk8JhSOz6BJ/Hah8/FW455iKwAAAAAAAEAVwIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AlMA/////wEAdDukCwAAABl2qRQyrplnnqhDCfgDc2kc8rt7DamuFoisAAAAAAEHakcwRAIgYXqogo0slDh75mF6I4GC8UbEZJsWDJpn3GYK+KqhaB4CIBo5+TPrjo8W7GI4qdIqy9S+RI1SiIr7jszjSk22u4k3ASECzeiKi2f4WqCN+vDBBxTVr0MbiQnqWi2kVRWE41M7YhsAAA==",
+  "complete": true,
+  "hex": "0200000001e2128bb8fd44525a36de14f8ce9cd41aa5d5330553dbedea0c497a2daefd633d000000006a4730440220617aa8828d2c94387be6617a238182f146c4649b160c9a67dc660af8aaa1681e02201a39f933eb8e8f16ec6238a9d22acbd4be448d52888afb8ecce34a4db6bb8937012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff0118703ba40b0000001976a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac00000000"
+}
+```
+
+_See also:_
+
+* [UTXOUpdatePSBT](../api/remote-procedure-calls-raw-transactions.md#utxoupdatepsbt): updates a PSBT with data from output descriptors, the UTXO set, txindex, or the mempool.
+* [WalletProcessPSBT](../api/remote-procedure-calls-wallet.md#walletprocesspsbt): updates a PSBT with input information from a wallet and then allows the signing of inputs.
+
 ## FinalizePSBT
 
 The [`finalizepsbt` RPC](../api/remote-procedure-calls-raw-transactions.md#finalizepsbt) finalizes the inputs of a PSBT. The PSBT produces a network serialized transaction if the transaction is fully signed. This can broadcast with `sendrawtransaction`. Otherwise, a PSBT will be created which has the `final_scriptSig` fields filled for inputs that are complete.  
@@ -795,7 +866,7 @@ Note: For backwards compatibility, passing in a `true` instead of an object will
 
 | Name                           | Type               | Presence                | Description|
 | ------------------------------ | ------------------ | ----------------------- | ---------- |
-| Options                        | Object             | Optional<br>(0 or 1)    | Additional options. For backward compatibility: passing in a true instead of an object will result in {"includeWatching":true} |
+| Options                        | Object             | Optional<br>(0 or 1)    | **Updated in Dash Core 24.1.0**<br>Options object that can be used to pass named arguments, listed below. For backward compatibility: passing in a true instead of an object will result in {"includeWatching":true} |
 | → <br>`add_inputs`             | bool               | Optional<br>(0 or 1)    | If inputs are specified, automatically include more if they are not enough. Defaults to `true`. |
 | → <br>`include_unsafe`         | bool               | Optional<br>(0 or 1)    | Include inputs that are not safe to spend (unconfirmed transactions from outside keys and unconfirmed replacement transactions). Defaults to `false`.<br>Warning: the resulting transaction may become invalid if one of the unsafe inputs disappears. If that happens, you will need to fund the transaction with different inputs and republish it. |
 | → <br>`minconf`                | numeric (int)      | Optional<br>(0 or 1)    | **Added in Dash Core 24.0.0**<br>If `add_inputs` is specified, require inputs with at least this many confirmations. Defaults to `0`. |
@@ -1084,7 +1155,7 @@ Same output as verbosity = `1`, plus the following fields. If block undo data is
 | →<br>`fee`                    | number (Dash) | Optional<br>(0 or 1)    | Transaction fee in DASH, omitted if block undo data is not available |
 | →<br>`vin`                    | array         | Required<br>(exactly 1) | An array of objects with each object being an input vector (vin) for this transaction |
 | → →<br>Input                  | object        | Required<br>(1 or more) | Same output as verbosity = `1`, plus `prevout` |
-| → → →<br>`prevout`            | object        | Optional<br>(0 or 1)    | The output being spent. Only if undo information is available |
+| → → →<br>`prevout`            | object        | Optional<br>(0 or 1)    | The previous output, omitted if block undo data is not available |
 | → → → →<br>`generated`        | bool          | Required<br>(exactly 1) | Coinbase or not |
 | → → → →<br>`height`           | number (int)  | Required<br>(exactly 1) | The height of the prevout |
 | → → → →<br>`value`            | number (Dash) | Required<br>(exactly 1) | The value in DASH |
@@ -1510,6 +1581,12 @@ _Parameter #4--whether to bypass policy limits_
 | ------------- | ---- | -------------------- | -------------------------------- |
 | Bypass Limits | bool | Optional<br>(0 or 1) | Bypass transaction policy limits |
 
+_Parameter #5---the maximum burn amount_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `maxburnamount` | number or string | Optional<br>(0 or 1) | **Added in Dash Core 24.1.0**<br>Reject transactions with provably unspendable outputs (e.g. 'datacarrier' outputs that use the OP_RETURN opcode) greater than the specified value, expressed in DASH. If burning funds through unspendable outputs is desired, increase this value. This check is based on heuristics and does not guarantee spendability of outputs. Asset lock transactions are exempt from this check. Default: `0.00` |
+
 _Result---a TXID or error message_
 
 | Name     | Type              | Presence                | Description                                                                                                                                                                                                                                                                                                                          |
@@ -1569,7 +1646,7 @@ _Parameter #3---unspent transaction output details_
 | →<br>Output           | object       | Optional<br>(0 or more) | An output being spent                                                                                  |
 | → →<br>`txid`         | string (hex) | Required<br>(exactly 1) | The TXID of the transaction the output appeared in.  The TXID must be encoded in hex in RPC byte order |
 | → →<br>`vout`         | number (int) | Required<br>(exactly 1) | The index number of the output (vout) as it appeared in its transaction, with the first output being 0 |
-| → →<br>`scriptPubKey` | string (hex) | Required<br>(exactly 1) | The output's pubkey script encoded as hex                                                              |
+| → →<br>`scriptPubKey` | string (hex) | Required<br>(exactly 1) | The output script |
 | → →<br>`redeemScript` | string (hex) | Optional<br>(0 or 1)    | If the pubkey script was a script hash, this must be the corresponding redeem script                   |
 | → →<br>`amount`       | numeric      | Optional<br>(0 or 1)    | The amount of Dash spent                                                                               |
 
@@ -1620,6 +1697,83 @@ _See also:_
 * [CreateRawTransaction](../api/remote-procedure-calls-raw-transactions.md#createrawtransaction): creates an unsigned serialized transaction that spends a previous output to a new output with a P2PKH or P2SH address. The transaction is not stored in the wallet or transmitted to the network.
 * [DecodeRawTransaction](../api/remote-procedure-calls-raw-transactions.md#decoderawtransaction): decodes a serialized transaction hex string into a JSON object describing the transaction.
 * [SendRawTransaction](../api/remote-procedure-calls-raw-transactions.md#sendrawtransaction): validates a transaction and broadcasts it to the peer-to-peer network.
+
+## SubmitPackage
+
+:::{versionadded} 24.1.0
+:::
+
+:::{attention}
+This RPC is experimental and the interface may be unstable. Refer to [doc/policy/packages.md](https://github.com/dashpay/dash/blob/master/doc/policy/packages.md) for documentation on package policies.
+:::
+
+The [`submitpackage` RPC](../api/remote-procedure-calls-raw-transactions.md#submitpackage) submits a package of raw transactions (serialized, hex-encoded) to local node. The package will be validated according to consensus and mempool policy rules. If all transactions pass, they will be accepted to mempool. If the RPC returns an error, some of the transactions may still have been accepted to the mempool.
+
+Warning: successful submission does not mean the transactions will propagate throughout the network.
+
+_Parameter #1---package_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `package` | array | Required<br>(exactly 1) | An array of raw transactions.<br>The package must solely consist of a child and its parents. None of the parents may depend on each other.<br>The package must be topologically sorted, with the child being the last element in the array. |
+| →<br>`rawtx` | string (hex) | Required<br>(2 to 25) | A raw transaction |
+
+_Result---transaction results_
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | The transaction results |
+| →<br>`tx-results` | object | Required<br>(exactly 1) | Transaction results keyed by txid |
+| → →<br>Transaction | object | Optional<br>(0 or more) | The result of one transaction. The key is the transaction txid |
+| → → →<br>`txid` | string (hex) | Required<br>(exactly 1) | The transaction hash in hex |
+| → → →<br>`size` | number (int) | Optional<br>(0 or 1) | Size of transaction in bytes |
+| → → →<br>`fees` | object | Optional<br>(0 or 1) | Transaction fees |
+| → → → →<br>`base` | number (Dash) | Required<br>(exactly 1) | Transaction fee in DASH |
+| → → → →<br>`effective-feerate` | number (Dash) | Optional<br>(0 or 1) | If the transaction was not already in the mempool, the effective feerate in DASH per KvB. For example, the package feerate and/or feerate with modified fees from [`prioritisetransaction`](../api/remote-procedure-calls-mining.md#prioritisetransaction). |
+| → → → →<br>`effective-includes` | array | Optional<br>(0 or 1) | If `effective-feerate` is provided, the txids of the transactions whose fees and vsizes are included in `effective-feerate`. |
+| → → → → →<br>TXID | string (hex) | Optional<br>(0 or more) | Transaction txid in hex |
+
+_Example from Dash Core 24.1.0_
+
+```bash
+dash-cli -regtest submitpackage '["0200000001412fd0bfbc0e089ce58dadb70486f9b9a9cd84a0f7d00d776c0303f51cec7e0000000000694630430220585f14596f838497b61fcc652ba764558389ec0cefe41b2d571fa9325409f6af021f530d10748e95a5eb424bbb32de55bb001ea0484d9705942141124dc3aeaeb6012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff020065cd1d000000001976a9143a2d4145a4f098523b3e8127f1da87cfc55b8e7988ac180b6e860b0000001976a91432ae99679ea84309f80373691cf2bb7b0da9ae1688ac00000000","02000000016dfbfd71746b93c24f2a67928dbeb0eb446a6d746775f666617376abea59332a010000006a473044022013c6be7c683c1fddb29c6b99fe3bf0922fb48e3d07c3d729d7dfe6d51ea40f2d0220413d9cb1a74805281a951de730f8e00769b84d5db60a3fcc94a7e59227fa72ab012102cde88a8b67f85aa08dfaf0c10714d5af431b8909ea5a2da4551584e3533b621bffffffff0130076e860b0000001976a91432ae99679ea84309f80373691cf2bb7b0da9ae1688ac00000000"]'
+```
+
+Result:
+
+```json
+{
+  "tx-results": {
+    "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d": {
+      "txid": "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d",
+      "size": 224,
+      "fees": {
+        "base": 0.00001000,
+        "effective-feerate": 0.00004464,
+        "effective-includes": [
+          "2a3359eaab76736166f67567746d6a44ebb0be8d92672a4fc2936b7471fdfb6d"
+        ]
+      }
+    },
+    "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285": {
+      "txid": "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285",
+      "size": 191,
+      "fees": {
+        "base": 0.00001000,
+        "effective-feerate": 0.00005235,
+        "effective-includes": [
+          "6165405992b5d353e2a7a9120f37ab2d11864061588a8f3e6826f3a390824285"
+        ]
+      }
+    }
+  }
+}
+```
+
+_See also:_
+
+* [SendRawTransaction](../api/remote-procedure-calls-raw-transactions.md#sendrawtransaction): validates a transaction and broadcasts it to the peer-to-peer network.
+* [TestMempoolAccept](../api/remote-procedure-calls-raw-transactions.md#testmempoolaccept): returns the results of mempool acceptance tests indicating if raw transaction (serialized, hex-encoded) would be accepted by mempool.
 
 ## TestMemPoolAccept
 

@@ -8,6 +8,10 @@
 
 ## Debug
 
+:::{versionchanged} 24.1.0
+The `privatebroadcast` and `txpackages` categories were added.
+:::
+
 The [`debug` RPC](../api/remote-procedure-calls-control.md#debug) changes the debug category from the console.
 
 *Parameter #1---debug category*
@@ -21,7 +25,7 @@ Debug category | string | Required<br>(1 or more) | The debug category to activa
 | Type | Category |
 | - | - |
 | Special | • `0` or `none` - Disables all categories <br>• `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
-| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
+| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `privatebroadcast`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txpackages`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
 | Dash | `chainlocks`, `coinjoin`, `creditpool`, `ehf`, `gobject`, `instantsend`, `llmq`, `llmq-dkg`, `llmq-sigs`, `mnpayments`, `mnsync`, `spork` |
 
 Note: `libevent` logging is configured on startup and cannot be modified by this RPC during runtime.
@@ -190,6 +194,10 @@ Result:
 
 ## Logging
 
+:::{versionchanged} 24.1.0
+The `privatebroadcast` and `txpackages` categories were added. `0` is no longer accepted as a category.
+:::
+
 The [`logging` RPC](../api/remote-procedure-calls-control.md#logging) gets and sets the logging configuration. When called without an argument, returns the list of categories with status that are currently being debug logged or not. When called with arguments, adds or removes categories from debug logging and return the lists above. The arguments are evaluated in order "include", "exclude". If an item is both included and excluded, it will thus end up being excluded.
 
 *Parameter #1---include categories*
@@ -208,9 +216,11 @@ The categories are:
 
 | Type | Category |
 | - | - |
-| Special | • `0` or `none` - Disables all categories <br>• `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
-| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
+| Special | • `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
+| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `privatebroadcast`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txpackages`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
 | Dash | `chainlocks`, `coinjoin`, `creditpool`, `ehf`, `gobject`, `instantsend`, `llmq`, `llmq-dkg`, `llmq-sigs`, `mnpayments`, `mnsync`, `spork` |
+
+To deactivate all categories at once you can specify "all" in `exclude`.
 
 Note: The `lock` category is only available in builds compiled with `DEBUG_LOCKCONTENTION`.
 
@@ -220,12 +230,12 @@ Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | A JSON object show a list of the logging categories that are active
 
-*Example from Dash Core 21.1.0*
+*Examples from Dash Core 24.1.0*
 
 Include a category in logging
 
 ```bash
-dash-cli -testnet logging '["llmq", "chainlocks"]'
+dash-cli -regtest logging '["llmq", "chainlocks"]'
 ```
 
 Result:
@@ -234,6 +244,7 @@ Result:
 {
   "addrman": false,
   "bench": false,
+  "blockstorage": false,
   "chainlocks": true,
   "cmpctblock": false,
   "coindb": false,
@@ -245,27 +256,31 @@ Result:
   "http": false,
   "i2p": false,
   "instantsend": false,
+  "ipc": false,
   "leveldb": false,
   "libevent": false,
   "llmq": true,
   "llmq-dkg": false,
   "llmq-sigs": false,
-  "lock": false,
   "mempool": false,
   "mempoolrej": false,
   "mnpayments": false,
   "mnsync": false,
   "net": false,
   "netconn": false,
+  "privatebroadcast": false,
   "proxy": false,
   "prune": false,
   "qt": false,
   "rand": false,
   "reindex": false,
   "rpc": false,
+  "scan": false,
   "selectcoins": false,
   "spork": false,
   "tor": false,
+  "txpackages": false,
+  "txreconciliation": false,
   "validation": false,
   "walletdb": false,
   "zmq": false
@@ -275,7 +290,7 @@ Result:
 Excluding a previously included category (without including any new ones):
 
 ```bash
-dash-cli -testnet logging '[]' '["chainlocks"]'
+dash-cli -regtest logging '[]' '["chainlocks"]'
 ```
 
 Result:
@@ -284,6 +299,7 @@ Result:
 {
   "addrman": false,
   "bench": false,
+  "blockstorage": false,
   "chainlocks": false,
   "cmpctblock": false,
   "coindb": false,
@@ -295,27 +311,31 @@ Result:
   "http": false,
   "i2p": false,
   "instantsend": false,
+  "ipc": false,
   "leveldb": false,
   "libevent": false,
   "llmq": true,
   "llmq-dkg": false,
   "llmq-sigs": false,
-  "lock": false,
   "mempool": false,
   "mempoolrej": false,
   "mnpayments": false,
   "mnsync": false,
   "net": false,
   "netconn": false,
+  "privatebroadcast": false,
   "proxy": false,
   "prune": false,
   "qt": false,
   "rand": false,
   "reindex": false,
   "rpc": false,
+  "scan": false,
   "selectcoins": false,
   "spork": false,
   "tor": false,
+  "txpackages": false,
+  "txreconciliation": false,
   "validation": false,
   "walletdb": false,
   "zmq": false

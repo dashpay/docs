@@ -7,6 +7,7 @@ This workflow doesn't cover the overview page, `remote-procedure-calls.md`. It h
 ## What goes on the pages
 
 * **The help supplies the content.** The pages give easy access to `help <rpc>`, in its own words. Copy descriptions; change only what Markdown and links need. An RPC's first sentence becomes "The `name` RPC returns ...".
+* **Don't drop correct details, such as formats or units, from existing text just because the help leaves them out.** Treat them as part of the help in every step below.
 * **Source code verifies.** Compare new and changed help text with the source at the release's tag, but only to find statements that the code contradicts. Report those as possible Dash Core fixes. Until the user answers, leave an existing item as the page has it, and give a new item the help's text.
 * **Something the help merely leaves out is not a disagreement.** Error cases, limits, internals and advice that the help doesn't mention go neither on the page nor in the report.
 * **Nothing beyond the help goes on a page before the user approves the exact sentence.** An unanswered question is not approval. An approved note on changed behavior goes under the RPC's heading in a `:::{versionchanged} X.Y.Z` box.
