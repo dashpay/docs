@@ -151,7 +151,7 @@ The script never deletes anything. Each run creates a new, private temp director
 
 ## RPC Examples
 
-`capture-rpc-examples.sh` generates the output of new and refreshed examples on the `docs/core/api/remote-procedure-calls-*.md` pages. It starts a fresh, isolated regtest node, mines a small chain with a few transactions from and to a descriptor wallet, and runs each RPC. For `loadtxoutset` and `getchainstates` it starts a second node, which loads the first node's UTXO snapshot (authorized with `-assumeutxodata`) while it is still syncing.
+`capture-rpc-examples.sh` generates examples for the `docs/core/api/remote-procedure-calls-*.md` pages. It starts a fresh, isolated regtest node, mines a small chain with a few transactions from and to a descriptor wallet, and runs each RPC. For `loadtxoutset` and `getchainstates` it starts a second node, which loads the first node's UTXO snapshot (authorized with `-assumeutxodata`) while it is still syncing.
 
 ```bash
 DASH_BIN=/path/to/dash/bin OUT_DIR=/tmp/rpc-examples ./capture-rpc-examples.sh
@@ -159,8 +159,8 @@ DASH_BIN=/path/to/dash/bin OUT_DIR=/tmp/rpc-examples ./capture-rpc-examples.sh
 
 It takes the same `DASH_BIN`, `OUT_DIR`, `DATADIR`, `KEEP_DATADIR`, `P2P_PORT` (default `26711`), and `RPC_PORT` (default `26721`) variables as `capture-rest-examples.sh`. The second node uses the next port of each. Dash Core 24.1.0 or later is required.
 
-Each example goes to `<rpc>.md`, with the command and its result formatted the way the pages show them. The temporary data directory is shown as `/home/username/.dashcore`. To add an example, call `example <rpc> [args...]` at the end of the section it belongs to, so that the output of the other examples doesn't change.
+Each example goes to `<rpc>.md`, with the command and its result formatted the way the pages show them. The temporary data directory is shown as `/path/to/datadir`. To add an example, call `example <rpc> [args...]` at the end of the section it belongs to, so that the output of the other examples doesn't change. If an example needs a certain block height, use `mine_to <height>`.
 
 **Rule:** Example output that comes from this script is not edited by hand. Trimming long output (for example, a raw transaction) is fine if the page says so.
 
-Running the script twice with the same Dash Core build produces identical output: the node runs on mocktime, the keys are fixed (public, never use them on mainnet or testnet), and transactions are raw transactions with deterministic (RFC 6979) signatures. The cache sizes in `getchainstates`, `usage` in `getmempoolinfo`, and `disk_size` in `gettxoutsetinfo` may differ between platforms or builds.
+Running the script twice with the same Dash Core build produces identical output: the node runs on mocktime, the keys are fixed (public, never use them on mainnet or testnet), and transactions are raw transactions with deterministic (RFC 6979) signatures. Values that describe the node or the machine rather than the chain, such as version strings and memory or disk usage, may differ between platforms or builds.

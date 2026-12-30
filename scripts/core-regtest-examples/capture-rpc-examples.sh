@@ -48,7 +48,7 @@ TX_FEE=0.00001            # fee of each example transaction
 MINER_KEY="cMvdAragzPXRBtuZ1bLqYP3gSMmYddKyXPA24hxjRSChpd7hk9JV"
 MNEMONIC="abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
 # The examples show this in place of the temporary data directory
-SHOWN_DATADIR="/home/username/.dashcore"
+SHOWN_DATADIR="/path/to/datadir"
 # ------------------------------------------------------------------------------
 
 for bin in "$DASHD" "$CLI_BIN"; do
@@ -143,6 +143,26 @@ mine() {
   done
 }
 
+# mine_to <height> - mine blocks until the chain has that height
+mine_to() {
+  local height
+  height=$(cli getblockcount)
+  if ((height > $1)); then
+    echo "error: the chain is already at height $height, but an example needs $1" >&2
+    exit 1
+  fi
+  mine $(($1 - height))
+}
+
+# require <python-expression> <what> - stop if the expression over the last
+# example's JSON `d` is not true, because the example lacks what it should show
+require() {
+  if [[ "$(json_get "bool($1)" <<< "$RESULT")" != True ]]; then
+    echo "error: the example does not show $2" >&2
+    exit 1
+  fi
+}
+
 # subtract <amount>... - the first amount minus the others
 subtract() {
   python3 -c 'import sys; from decimal import Decimal as D; v = [D(a) for a in sys.argv[1:]]; print(f"{v[0] - sum(v[1:]):.8f}")' "$@"
@@ -235,10 +255,7 @@ coinbase 3
 PSBT=$(cli createpsbt "[{\"txid\":\"$TXID\",\"vout\":$VOUT}]" \
   "{\"$WALLET_ADDR\":$(subtract "$VALUE" "$TX_FEE")}")
 example descriptorprocesspsbt "$PSBT" "[\"$MINER_DESC\"]"
-if [[ "$(json_get 'd["complete"]' <<< "$RESULT")" != True ]]; then
-  echo "error: descriptorprocesspsbt did not complete the PSBT" >&2
-  exit 1
-fi
+require 'd["complete"]' "a complete PSBT"
 
 # ---- Mempool -----------------------------------------------------------------
 # A package: a parent, and a child that spends the parent's change
@@ -259,14 +276,16 @@ example importmempool "$DATADIR/main/mempool.dat"
 
 # ---- Deployments -------------------------------------------------------------
 # At height 150 the testdummy deployment is signalling, so its entry has statistics
-mine 32
+mine_to 150
 example getdeploymentinfo
+require 'any("statistics" in i.get("bip9", {}) for i in d["deployments"].values())' "a deployment that is signalling"
 
 # ---- UTXO snapshot -----------------------------------------------------------
 # The snapshot has quorum data only after DIP3 activates (432), and not every
 # height after that can be exported. 640 can.
-mine 490
+mine_to 640
 example dumptxoutset utxo.dat
+require 'any("rotation_cycles" in q for q in d["evo"]["quorums"])' "quorum data"
 BASE_HEIGHT=$(json_get 'd["base_height"]' <<< "$RESULT")
 ASSUMEUTXO=$(json_get '":".join(str(v) for v in (d["base_height"], d["txoutset_hash"], d["evo"]["hash"], d["nchaintx"], d["base_hash"]))' <<< "$RESULT")
 mine 10

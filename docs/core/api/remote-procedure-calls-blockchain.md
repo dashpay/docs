@@ -89,7 +89,7 @@ Result:
   "coins_written": 644,
   "base_hash": "08274a15e2d09a122f5d76ce9bf22f31aaecc81165ccf167b21feb2eab076498",
   "base_height": 640,
-  "path": "/home/username/.dashcore/regtest/utxo.dat",
+  "path": "/path/to/datadir/regtest/utxo.dat",
   "txoutset_hash": "feb61607da147512ed22f3c4db27862857a705762cdfe49ff5077d16d5676bd1",
   "nchaintx": 1037,
   "evo": {
@@ -2683,7 +2683,7 @@ Importing untrusted files is dangerous, especially if metadata from the file is 
 *Example from Dash Core 24.1.0*
 
 ```bash
-dash-cli -regtest importmempool /home/username/.dashcore/mempool.dat
+dash-cli -regtest importmempool /path/to/datadir/mempool.dat
 ```
 
 Result:
@@ -2739,7 +2739,7 @@ Result:
   "coins_loaded": 644,
   "tip_hash": "08274a15e2d09a122f5d76ce9bf22f31aaecc81165ccf167b21feb2eab076498",
   "base_height": 640,
-  "path": "/home/username/.dashcore/regtest/utxo.dat"
+  "path": "/path/to/datadir/regtest/utxo.dat"
 }
 ```
 
