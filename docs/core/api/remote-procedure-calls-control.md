@@ -8,13 +8,17 @@
 
 ## Debug
 
+:::{versionchanged} 24.1.0
+The `privatebroadcast` and `txpackages` categories were added.
+:::
+
 The [`debug` RPC](../api/remote-procedure-calls-control.md#debug) changes the debug category from the console.
 
 *Parameter #1---debug category*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-Debug category | string | Required<br>(1 or more) | **Updated in Dash Core 24.1.0**<br>The debug category to activate. Use a `+` to specify multiple categories. Categories are shown in the [table below](#debug-logging-categories).<br><br>Note: No error will be thrown even if the specified category doesn't match any of the above
+Debug category | string | Required<br>(1 or more) | The debug category to activate. Use a `+` to specify multiple categories. Categories are shown in the [table below](#debug-logging-categories).<br><br>Note: No error will be thrown even if the specified category doesn't match any of the above
 
 ### Debug logging categories
 
@@ -190,19 +194,23 @@ Result:
 
 ## Logging
 
+:::{versionchanged} 24.1.0
+The `privatebroadcast` and `txpackages` categories were added. `0` is no longer accepted as a category.
+:::
+
 The [`logging` RPC](../api/remote-procedure-calls-control.md#logging) gets and sets the logging configuration. When called without an argument, returns the list of categories with status that are currently being debug logged or not. When called with arguments, adds or removes categories from debug logging and return the lists above. The arguments are evaluated in order "include", "exclude". If an item is both included and excluded, it will thus end up being excluded.
 
 *Parameter #1---include categories*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-`include` | array of strings | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>Enable debugging for these categories
+`include` | array of strings | Optional<br>(0 or 1) | Enable debugging for these categories
 
 *Parameter #2---exclude categories*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-`exclude` | array of strings | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>Disable debugging for these categories
+`exclude` | array of strings | Optional<br>(0 or 1) | Disable debugging for these categories
 
 The categories are:
 
