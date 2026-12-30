@@ -381,7 +381,7 @@ Numeric arguments must be JSON numbers. See [Request Format](../api/remote-proce
 
 ### GObject Check
 
-The `gobject check` RPC validates governance object data (*proposals only*).
+The `gobject check` RPC validates governance object data (*proposals only*). This only checks the proposal data. It does not check the collateral or whether this node can submit the proposal.
 
 *Parameter #1---object data (hex)*
 
@@ -1526,7 +1526,20 @@ The `masternode status` RPC prints masternode status information.
 | → →<br>`operatorPayoutAddress` | string       | Optional<br>(0 or 1)    | The operator payout address                                                                                                                                                                       |
 | →<br>`state`                   | string       | Required<br>(exactly 1) | The masternode's state. Valid states are:<br>• `WAITING_FOR_PROTX`<br>• `POSE_BANNED`<br>• `REMOVED`<br>• `OPERATOR_KEY_CHANGED`<br>• `PROTX_IP_CHANGED`<br>• `READY`<br>• `ERROR`<br>• `UNKNOWN` |
 | →<br>`status`                  | string       | Required<br>(exactly 1) | The masternode's status (description based on current state)                                                                                                                                      |
-| →<br>`quorumParticipation`     | bool         | Required<br>(exactly 1) | **Added in Dash Core 24.0.0**<br>Whether DKG participation and quorum signing are enabled |
+| →<br>`signingHistory` | object | Optional<br>(0 or 1) | **Added in Dash Core 24.1.0**<br>Final commitments of recent quorums this masternode was a valid member of. An estimate: each DKG session gathers the history at its own block, and counts it since the registration or revival known at its quorum base block. Absent unless the masternode state is READY, e.g. while it is PoSe-banned, or if the history could not be gathered, e.g. during a reorg |
+| → →<br>`gatheringHeight` | int | Required<br>(exactly 1) | Height the history was gathered at |
+| → →<br>`window` | int | Required<br>(exactly 1) | Number of blocks before the gathering height the history covers |
+| → →<br>`countedSince` | int | Required<br>(exactly 1) | Only quorums based after this height count: the registration or last revival, as in the masternode list at the tip |
+| → →<br>`validCommitments` | int | Required<br>(exactly 1) | Commitments this masternode was a valid member of |
+| → →<br>`signedCommitments` | int | Required<br>(exactly 1) | Of those, the ones it signed |
+| → →<br>`recentUnsigned` | int | Required<br>(exactly 1) | Valid commitments of quorums based after the most recent signed one |
+| → →<br>`oneMissAway` | bool | Required<br>(exactly 1) | Whether one more unsigned commitment would get it voted bad, now or as the history leaves the window over the next day |
+| → →<br>`expiringSoon` | bool | Required<br>(exactly 1) | Whether the history leaving the window over the next day alone would get it voted bad |
+| → →<br>`atRisk` | bool | Required<br>(exactly 1) | Whether it is heading towards being voted bad for not signing. Several unsigned commitments mined within an hour can still get it voted bad without this being set first |
+| → →<br>`votedBad` | bool | Required<br>(exactly 1) | Whether this history is enough to be voted bad for not signing. A DKG session does not cast such votes when they would leave it with too few members |
+| →<br>`quorumParticipation`     | bool         | Required<br>(exactly 1) | **Removed in Dash Core 24.1.0** |
+
+% EXAMPLE masternode status
 
 *Example from Dash Core 19.2.0*
 
@@ -1999,6 +2012,10 @@ Result:
 * [Sporkupdate](#sporkupdate): updates the value of the provided spork.
 
 ## Sporkupdate
+
+:::{versionchanged} 24.1.0
+Not available on mainnet.
+:::
 
 The [`sporkupdate` RPC](#sporkupdate) updates the value of the provided spork.
 
