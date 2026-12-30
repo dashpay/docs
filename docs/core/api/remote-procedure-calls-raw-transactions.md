@@ -1585,7 +1585,7 @@ _Parameter #5---the maximum burn amount_
 
 | Name | Type | Presence | Description |
 | ---- | ---- | -------- | ----------- |
-| `maxburnamount` | number or string | Optional<br>(0 or 1) | **Added in Dash Core 24.1.0**<br>Reject transactions with provably unspendable outputs (e.g. 'datacarrier' outputs that use the OP_RETURN opcode) greater than the specified value, expressed in DASH. If burning funds through unspendable outputs is desired, increase this value. This check is based on heuristics and does not guarantee spendability of outputs. Default: `0.00` |
+| `maxburnamount` | number or string | Optional<br>(0 or 1) | **Added in Dash Core 24.1.0**<br>Reject transactions with provably unspendable outputs (e.g. 'datacarrier' outputs that use the OP_RETURN opcode) greater than the specified value, expressed in DASH. If burning funds through unspendable outputs is desired, increase this value. This check is based on heuristics and does not guarantee spendability of outputs. Asset lock transactions are exempt from this check. Default: `0.00` |
 
 _Result---a TXID or error message_
 
@@ -1707,7 +1707,7 @@ _See also:_
 This RPC is experimental and the interface may be unstable. Refer to [doc/policy/packages.md](https://github.com/dashpay/dash/blob/master/doc/policy/packages.md) for documentation on package policies.
 :::
 
-The [`submitpackage` RPC](../api/remote-procedure-calls-raw-transactions.md#submitpackage) submits a package of raw transactions (serialized, hex-encoded) to local node. The package will be validated according to consensus and mempool policy rules. If all transactions pass, they will be accepted to mempool.
+The [`submitpackage` RPC](../api/remote-procedure-calls-raw-transactions.md#submitpackage) submits a package of raw transactions (serialized, hex-encoded) to local node. The package will be validated according to consensus and mempool policy rules. If all transactions pass, they will be accepted to mempool. If the RPC returns an error, some of the transactions may still have been accepted to the mempool.
 
 Warning: successful submission does not mean the transactions will propagate throughout the network.
 
@@ -1716,7 +1716,7 @@ _Parameter #1---package_
 | Name | Type | Presence | Description |
 | ---- | ---- | -------- | ----------- |
 | `package` | array | Required<br>(exactly 1) | An array of raw transactions.<br>The package must solely consist of a child and its parents. None of the parents may depend on each other.<br>The package must be topologically sorted, with the child being the last element in the array. |
-| →<br>`rawtx` | string (hex) | Optional<br>(0 or more) | A raw transaction |
+| →<br>`rawtx` | string (hex) | Required<br>(2 to 25) | A raw transaction |
 
 _Result---transaction results_
 

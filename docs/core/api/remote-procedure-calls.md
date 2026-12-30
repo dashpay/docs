@@ -128,7 +128,7 @@ The Dash Core RPC service listens for HTTP `POST` requests on port 9998 in [main
 
 ## Data Formats
 
-Dash Core supports two versions of the JSON-RPC protocol. Requests that contain `"jsonrpc": "2.0"` are handled according to [version 2.0 of the JSON-RPC specification](https://www.jsonrpc.org/specification). All other requests use the legacy protocol (1.0/1.1).
+Dash Core supports two versions of the JSON-RPC protocol. Requests that contain `"jsonrpc": "2.0"` are handled according to [version 2.0 of the JSON-RPC specification](https://www.jsonrpc.org/specification). Requests with `"jsonrpc": "1.0"`, or without a `jsonrpc` field, use the legacy protocol (1.0/1.1).
 
 ### JSON-RPC Versions
 

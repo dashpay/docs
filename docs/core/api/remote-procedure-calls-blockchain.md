@@ -1371,7 +1371,7 @@ Name | Type | Presence | Description
 →<br>`window_final_block_height` | number (int) | Required<br>(exactly 1) | _Added in Dash Core 18.0.0_<br><br>Height of the final block in window
 →<br>`window_tx_count` | number (int) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The number of transactions in the window. Only returned if `window_block_count` is > 0 and if `txcount` exists for the start and end of the window.
 →<br>`window_interval` | number (int) | Optional<br>(0 or 1) | *Added in Dash Core 0.16.0*<br><br>The elapsed time in the window in seconds. Only returned if `window_block_count` is > 0
-→<br>`txrate` | number (int) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The average rate of transactions per second in the window. Only returned if `window_interval` is > 0 and if `window_tx_count` exists.
+→<br>`txrate` | number (real) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The average rate of transactions per second in the window. Only returned if `window_interval` is > 0 and if `window_tx_count` exists.
 
 *Example from Dash Core 18.0.0*
 

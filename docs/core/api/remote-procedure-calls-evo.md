@@ -802,7 +802,7 @@ Both blocks must be on the active chain; otherwise the RPC fails with `Block is 
 | → → →<br>`collateralHash`        | string (hex) | Required<br>(exactly 1) | Collateral transaction hash |
 | → → →<br>`collateralIndex`       | number (int) | Required<br>(exactly 1) | Collateral transaction output index |
 | → → →<br>`collateralAddress`     | string       | Optional<br>(0 or 1)    | Dash address used for collateral |
-| → → →<br>`operatorReward`        | number       | Required<br>(exactly 1) | Fraction in % of reward shared with the operator between `0` and `100` |
+| → → →<br>`operatorReward`        | number       | Required<br>(exactly 1) | The operator reward %, between `0.00` and `100.00` |
 | → → →<br>`state`                 | object       | Required<br>(exactly 1) | The masternode state |
 | → → → →<br>`version`             | number       | Required<br>(exactly 1) | Version of the masternode state |
 | → → → →<br>`service`             | string       | Optional<br>(0 or 1)    | **DEPRECATED in Dash Core 23.0.0** - Use `addresses['core_p2p'][0]` instead<br>The IP address/Port of the masternode. Returned only if config option `-deprecatedrpc=service` is passed since Dash Core 24.0.0. |
@@ -945,7 +945,7 @@ The `protx register` RPC creates a ProRegTx referencing an existing collateral a
 
 | Name             | Type   | Presence                | Description                                                                                                                                              |
 | ---------------- | ------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0.00` and `100.00`. |
 
 *Parameter #8---payout address*
 
@@ -1074,7 +1074,7 @@ The `protx register_legacy` RPC works similar to `protx register`, but parses th
 
 | Name             | Type   | Presence                | Description                                                                                      |
 | ---------------- | ------ | ----------------------- | ------------------------------------------------------------------------------------------------ |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. <br>The value must be between `0.00` and `100.00`. |
 
 *Parameter #8---payout address*
 
@@ -1188,7 +1188,7 @@ The `protx register_fund` RPC creates and funds a ProRegTx with the 1,000 DASH n
 
 | Name             | Type   | Presence                | Description                                                                                     |
 | ---------------- | ------ | ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator.<br>The value must be between `0.00` and `100.00`. |
 
 *Parameter #7---payout address*
 
@@ -1308,7 +1308,7 @@ The `protx register_fund_legacy` RPC creates, funds, and sends a ProTx to the ne
 
 | Name             | Type   | Presence                | Description                                                                                     |
 | ---------------- | ------ | ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator.<br>The value must be between `0.00` and `100.00`. |
 
 *Parameter #7---payout address*
 
@@ -1425,7 +1425,7 @@ The `protx register_prepare` RPC creates an unsigned ProTx and a message that mu
 
 | Name             | Type   | Presence                | Description                                                                                     |
 | ---------------- | ------ | ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator.<br>The value must be between `0.00` and `100.00`. |
 
 *Parameter #8---payout address*
 
@@ -1521,7 +1521,7 @@ The `protx register_prepare_legacy` RPC Creates an unsigned ProTx and a message 
 
 | Name             | Type   | Presence                | Description                                                                                     |
 | ---------------- | ------ | ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator.<br>The value must be between `0.00` and `100.00`. |
 
 *Parameter #8---payout address*
 
@@ -1608,7 +1608,7 @@ The `protx register_evo` RPC functions similar to `protx register_fund_evo`, but
 
 | Name             | Type   | Presence                | Description                                                                                                                                              |
 | ---------------- | ------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0.00` and `100.00`. |
 
 *Parameter #8---payout address*
 
@@ -1744,7 +1744,7 @@ The `protx register_fund_evo` RPC creates, funds, and sends a ProTx to the netwo
 
 | Name             | Type   | Presence                | Description                                                                                     |
 | ---------------- | ------ | ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator.<br>The value must be between `0.00` and `100.00`. |
 
 *Parameter #7---payout address register*
 
@@ -1883,7 +1883,7 @@ The `protx register_prepare_evo` RPC creates an unsigned ProTx and a message tha
 
 | Name             | Type   | Presence                | Description                                                                                     |
 | ---------------- | ------ | ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator. The value must be between `0` and `100`. |
+| `operatorReward` | number | Required<br>(exactly 1) | The fraction in % to share with the operator.<br>The value must be between `0.00` and `100.00`. |
 
 *Parameter #8---payout address register*
 
@@ -2616,7 +2616,7 @@ Once the registration confirms, every participant should create a zero-penalty s
 | → →<br>`earlyPeriodBlocks` | number (int) | Optional<br>(0 or 1) | Length in blocks of the early period during which unilateral dissolution is penalized |
 | → →<br>`earlyPenalty` | number (int) | Optional<br>(0 or 1) | Penalty in duffs for unilateral dissolution during the early period |
 | → →<br>`pubKeyOperator` | string (hex) | Required<br>(exactly 1) | BLS public key used for operator signing |
-| → →<br>`operatorReward` | number | Required<br>(exactly 1) | Fraction in % of reward shared with the operator between `0` and `100` |
+| → →<br>`operatorReward` | number | Required<br>(exactly 1) | The operator reward %, between `0.00` and `100.00` |
 | → →<br>`platformNodeID` | string (hex) | Optional<br>(0 or 1) | Node ID derived from P2P public key for Platform P2P (EvoNodes only) |
 | → →<br>`platformP2PPort` | number (int) | Optional<br>(0 or 1) | TCP port of Platform P2P. Deprecated, returned only if config option `-deprecatedrpc=service` is passed |
 | → →<br>`platformHTTPPort` | number (int) | Optional<br>(0 or 1) | TCP port of Platform HTTP API. Deprecated, returned only if config option `-deprecatedrpc=service` is passed |
