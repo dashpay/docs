@@ -820,7 +820,7 @@ Requires [wallet](../resources/glossary.md#wallet) support (**unavailable on mas
 
 The [`getnewoperatorkey` RPC](../api/remote-procedure-calls-wallet.md#getnewoperatorkey) issues the next masternode operator key of this wallet. Unlike [`bls generate`](../api/remote-procedure-calls-evo.md#bls-generate), the key is not random: it is derived from the wallet mnemonic and the wallet records that it was issued.
 
-Keys follow `m/9'/coin'/3'/3'/index` with the BLS HD scheme of the DashPay mobile wallets, so restoring the mnemonic anywhere reproduces the same keys in the same order. Indexes whose key is in the masternode list at the chain tip are skipped. A key that was assigned and rotated away is skipped only if a rescan has seen it.
+Keys follow `m/9'/coin'/3'/3'/index` with the BLS HD scheme of the DashPay mobile wallets, so restoring the mnemonic anywhere reproduces the same keys in the same order. If the mnemonic has a passphrase, the same passphrase is needed to reproduce the keys. Indexes whose key is in the masternode list at the chain tip are skipped. A key that was assigned and rotated away is skipped only if a rescan has seen it.
 
 If a recovery phrase was used before, complete a [`rescanblockchain`](../api/remote-procedure-calls-wallet.md#rescanblockchain) before the first `getnewoperatorkey` call; if that rescan fails or is aborted, run it again first. This is enough only if the phrase was restored into the wallet with a version that has `getnewoperatorkey`. In any other wallet, call `getnewoperatorkey` once and do not use the key it returns, because it may have been used before. Then complete the rescan and call `getnewoperatorkey` again.
 

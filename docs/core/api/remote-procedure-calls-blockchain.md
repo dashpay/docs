@@ -562,7 +562,7 @@ Name | Type | Presence | Description
 → → → →<br>`signalling` | string | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Indicates blocks that signalled with a `#` and blocks that did not with a `-`
 → → →<br>`height` | numeric | Optional | Height of the first block at which the rules are or will be enforced (only for "buried" type, or "bip9" type with "active" status)
 → → →<br>`active` | boolean | Required | True if the rules are enforced for the mempool and the next block
-→<br>`warnings` | string | Required<br>(exactly 1) | **Deprecated in Dash Core 24.1.0**, run with `-nodeprecatedrpc` to return an array of all active warnings<br>*Added in Dash Core 0.16.0*<br><br>Returns any network and blockchain warnings
+→<br>`warnings` | string or array | Required<br>(exactly 1) | **Deprecated in Dash Core 24.1.0**, run with `-nodeprecatedrpc` to return an array of all active warnings<br>*Added in Dash Core 0.16.0*<br><br>Returns any network and blockchain warnings
 
 *Example from Dash Core 21.0.0*
 
