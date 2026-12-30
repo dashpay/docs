@@ -37,7 +37,7 @@ Result:
 
 ## DumpTxOutset
 
-Write the serialized UTXO set to disk.
+The [`dumptxoutset` RPC](../api/remote-procedure-calls-blockchain.md#dumptxoutset) writes the serialized UTXO set to a file. This can be used in [`loadtxoutset`](../api/remote-procedure-calls-blockchain.md#loadtxoutset) afterwards if this snapshot height is supported in the chainparams as well.
 
 *Parameter #1---path to output file*
 
@@ -56,6 +56,27 @@ Name | Type | Presence | Description
 →<br>`path` | string | Required<br>(exactly 1) | the absolute path that the snapshot was written to
 →<br>`txoutset_hash` | string (hex) | Required<br>(exactly 1) | the hash of the UTXO set contents
 →<br>`nchaintx` | number (int) | Required<br>(exactly 1) | the number of transactions in the chain up to and including the base block
+→<br>`evo` | object | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>the Dash evo section appended after the coins
+→ →<br>`hash` | string (hex) | Required<br>(exactly 1) | the single SHA256 of the canonical evo section
+→ →<br>`version` | number (int) | Required<br>(exactly 1) | the evo section format version
+→ →<br>`mn_count` | number (int) | Required<br>(exactly 1) | the number of masternodes in the base list
+→ →<br>`quorums` | array | Required<br>(exactly 1) | the carried state of each quorum type
+→ → →<br>Quorum type | object | Optional<br>(0 or more) | The carried state of a quorum type
+→ → → →<br>`llmq_type` | number (int) | Required<br>(exactly 1) | the quorum type
+→ → → →<br>`rotation` | bool | Required<br>(exactly 1) | whether rotation is enabled for the type at the base
+→ → → →<br>`active_commitments` | number (int) | Required<br>(exactly 1) | the number of active commitments
+→ → → →<br>`safety_commitments` | number (int) | Required<br>(exactly 1) | the number of retained older commitments
+→ → → →<br>`rotation_cycles` | array | Optional<br>(0 or 1) | the heights of the cycles whose rotation quarters are carried, for a type with rotation
+→ → → → →<br>Height | number (int) | Optional<br>(0 or more) | height
+→ → → →<br>`bootstrap_work` | array | Required<br>(exactly 1) | the cycle heights of the bootstrap work entries
+→ → → → →<br>Height | number (int) | Optional<br>(0 or more) | height
+→ →<br>`historical_mn_lists` | number (int) | Required<br>(exactly 1) | the number of historical masternode lists
+→ →<br>`quorum_modifiers` | number (int) | Required<br>(exactly 1) | the number of quorum score modifiers
+→ →<br>`credit_history` | number (int) | Required<br>(exactly 1) | the number of credit-pool window entries
+→ →<br>`base_coinbase` | bool | Required<br>(exactly 1) | whether the header-proven base coinbase is carried
+→ →<br>`mnhf_signals` | number (int) | Required<br>(exactly 1) | the number of hard-fork signals
+
+% EXAMPLE dumptxoutset
 
 *Example from Dash Core 18.1.0*
 
@@ -71,6 +92,10 @@ Result:
   "path": "/Users/username/Library/Application Support/DashCore/a"
 }
 ```
+
+*See also*
+
+* [LoadTxOutset](../api/remote-procedure-calls-blockchain.md#loadtxoutset): loads the serialized UTXO set from a file.
 
 ## GetBestChainLock
 
@@ -440,7 +465,7 @@ The [`getblockchaininfo` RPC](../api/remote-procedure-calls-blockchain.md#getblo
 Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | Information about the current state of the local block chain
-→<br>`chain` | string | Required<br>(exactly 1) | The name of the block chain. Either `main` for mainnet, `test` for testnet, `regtest` for regtest, or `devnet-<name>` for devnets
+→<br>`chain` | string | Required<br>(exactly 1) | Current network name (`main`, `test`, `devnet`, `regtest`) and `devnet` or `devnet-<name>` for `-devnet` and `-devnet=<name>` respectively
 →<br>`blocks` | number (int) | Required<br>(exactly 1) | The number of validated blocks in the local best block chain.  For a new node with just the hardcoded genesis block, this will be 0
 →<br>`headers` | number (int) | Required<br>(exactly 1) | The number of validated headers in the local best headers chain.  For a new node with just the hardcoded genesis block, this will be zero.  This number may be higher than the number of *blocks*
 →<br>`bestblockhash` | string (hex) | Required<br>(exactly 1) | The hash of the header of the highest validated block in the best block chain, encoded as hex in RPC byte order.  This is identical to the string returned by the [`getbestblockhash` RPC](../api/remote-procedure-calls-blockchain.md#getbestblockhash)
@@ -478,7 +503,7 @@ Name | Type | Presence | Description
 → → → →<br>`signalling` | string | Optional<br>(0 or 1) | **Added in Dash Core 24.0.0**<br>Indicates blocks that signalled with a `#` and blocks that did not with a `-`
 → → →<br>`height` | numeric | Optional | Height of the first block at which the rules are or will be enforced (only for "buried" type, or "bip9" type with "active" status)
 → → →<br>`active` | boolean | Required | True if the rules are enforced for the mempool and the next block
-→<br>`warnings` | string | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Returns any network and blockchain warnings
+→<br>`warnings` | string | Required<br>(exactly 1) | **Deprecated in Dash Core 24.1.0**, run with `-nodeprecatedrpc` to return an array of all active warnings<br>*Added in Dash Core 0.16.0*<br><br>Returns any network and blockchain warnings
 
 *Example from Dash Core 21.0.0*
 
@@ -636,6 +661,8 @@ Result:
 The `getblockfrompeer` RPC attempts to fetch a specific block from a given peer. The node must
 already have the header for the block (e.g., by using the [`submitheader`
 RPC](./remote-procedure-calls-mining.md#submitheader)).
+
+The block will not have any undo data which can limit the usage of the block data in a context where the undo data is needed.
 
 Subsequent calls for the same block may cause the response from the previous peer to be ignored.
 Peers generally ignore requests for a stale block that they never fully verified, or one that is more
@@ -1135,6 +1162,39 @@ Result:
 
 *See also: none*
 
+## GetChainStates
+
+:::{versionadded} 24.1.0
+:::
+
+The [`getchainstates` RPC](../api/remote-procedure-calls-blockchain.md#getchainstates) returns information about chainstates.
+
+*Parameters: none*
+
+*Result---JSON object with information about chainstates*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | Information about chainstates |
+| →<br>`headers` | number (int) | Required<br>(exactly 1) | The number of headers seen so far |
+| →<br>`chainstates` | array | Required<br>(exactly 1) | List of the chainstates ordered by work, with the most-work (active) chainstate last |
+| → →<br>Chainstate | object | Optional<br>(0 or more) | A chainstate |
+| → → →<br>`blocks` | number (int) | Required<br>(exactly 1) | Number of blocks in this chainstate |
+| → → →<br>`bestblockhash` | string (hex) | Required<br>(exactly 1) | Blockhash of the tip |
+| → → →<br>`difficulty` | number (real) | Required<br>(exactly 1) | Difficulty of the tip |
+| → → →<br>`verificationprogress` | number (real) | Required<br>(exactly 1) | Progress towards the network tip |
+| → → →<br>`snapshot_blockhash` | string (hex) | Optional<br>(0 or 1) | The base block of the snapshot this chainstate is based on, if any |
+| → → →<br>`coins_db_cache_bytes` | number (int) | Required<br>(exactly 1) | Size of the coinsdb cache |
+| → → →<br>`coins_tip_cache_bytes` | number (int) | Required<br>(exactly 1) | Size of the coinstip cache |
+| → → →<br>`validated` | bool | Required<br>(exactly 1) | Whether the chainstate is fully validated. True if all blocks in the chainstate were validated, false if the chain is based on a snapshot and the snapshot has not yet been validated. |
+
+% EXAMPLE getchainstates
+
+*See also*
+
+* [GetBlockChainInfo](../api/remote-procedure-calls-blockchain.md#getblockchaininfo): provides information about the current state of the block chain.
+* [LoadTxOutset](../api/remote-procedure-calls-blockchain.md#loadtxoutset): loads the serialized UTXO set from a file.
+
 ## GetChainTips
 
 The [`getchaintips` RPC](../api/remote-procedure-calls-blockchain.md#getchaintips) returns information about the highest-height block (tip) of each local block chain.
@@ -1213,13 +1273,13 @@ Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | Object containing transaction statistics
 →<br>`time` | number (int) | Required<br>(exactly 1) | The timestamp for the statistics in UNIX format
-→<br>`txcount` | number (int) | Required<br>(exactly 1) | The total number of transactions in the chain up to that point
+→<br>`txcount` | number (int) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The total number of transactions in the chain up to that point, if known. It may be unknown when using assumeutxo.
 →<br>`window_final_block_hash` | string (hex) | Required<br>(exactly 1) | *Added in Dash Core 0.17.0*<br><br>The hash of the final block in the window
 →<br>`window_block_count` | number (int) | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Size of the window in number of blocks
 →<br>`window_final_block_height` | number (int) | Required<br>(exactly 1) | _Added in Dash Core 18.0.0_<br><br>Height of the final block in window
-→<br>`window_tx_count` | number (int) | Optional<br>(0 or 1) | *Added in Dash Core 0.16.0*<br><br>The number of transactions in the window. Only returned if `window_block_count` is > 0
+→<br>`window_tx_count` | number (int) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The number of transactions in the window. Only returned if `window_block_count` is > 0 and if `txcount` exists for the start and end of the window.
 →<br>`window_interval` | number (int) | Optional<br>(0 or 1) | *Added in Dash Core 0.16.0*<br><br>The elapsed time in the window in seconds. Only returned if `window_block_count` is > 0
-→<br>`txrate` | number (int) | Optional<br>(0 or 1) | The average rate of transactions per second in the window. Only returned if `window_interval` is > 0
+→<br>`txrate` | number (int) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The average rate of transactions per second in the window. Only returned if `window_interval` is > 0 and if `window_tx_count` exists.
 
 *Example from Dash Core 18.0.0*
 
@@ -1319,7 +1379,7 @@ The `status` field reflects the status of the requested block, not the next bloc
 
 | Name        | Type         | Presence             | Description |
 | ----------- | ------------ | -------------------- | ----------- |
-| `blockhash` | string (hex) | Optional<br>(0 or 1) | The block hash at which to query deployment state. Default: hash of the current chain tip |
+| `blockhash` | string (hex) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The block hash at which to query deployment state. Other than the genesis block, the block must have passed full validation and must not be marked invalid. Default: hash of the current chain tip |
 
 *Result---deployment information*
 
@@ -1762,17 +1822,22 @@ The [`getmempoolinfo` RPC](../api/remote-procedure-calls-blockchain.md#getmempoo
 Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | A object containing information about the memory pool
-→<br>`loaded` | boolean | Required<br>(exactly 1) | True if the mempool is fully loaded
+→<br>`loaded` | boolean | Required<br>(exactly 1) | True if the initial load attempt of the persisted mempool finished
 →<br>`size` | number (int) | Required<br>(exactly 1) | The number of transactions currently in the memory pool
 →<br>`bytes` | number (int) | Required<br>(exactly 1) | The total number of bytes in the transactions in the memory pool
 →<br>`usage` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.11.0*<br><br>Total memory usage for the mempool in bytes
 →<br>`total_fee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 20.1.0**<br><br>Total fees for the mempool in DASH, ignoring fees modified through prioritizetransaction
 →<br>`maxmempool` | number (int) | Required<br>(exactly 1) | *Added in Bitcoin Core 0.12.0*<br><br>Maximum memory usage for the mempool in bytes
-→<br>`mempoolminfee` | number | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Minimum fee rate in DASH/kB for tx to be accepted. Is the maximum of minrelaytxfee and minimum mempool fee
-→<br>`minrelaytxfee` | number (real) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current minimum relay fee for transactions
+→<br>`mempoolminfee` | number | Required<br>(exactly 1) | *Added in Dash Core 0.16.0*<br><br>Minimum fee rate in DASH/kB for tx to be accepted, before the coin age discount. Is the maximum of minrelaytxfee and minimum mempool fee
+→<br>`minrelaytxfee` | number (real) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current minimum relay fee for transactions, before the coin age discount
+→<br>`agedcoinrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Lowest relay fee coin age discounts `minrelaytxfee` to
+→<br>`incrementalrelayfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Minimum fee rate increment for mempool limiting in DASH/kB
+→<br>`instantsendminfee` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>Minimum fee rate in DASH/kB for a masternode with this mempool to sign an InstantSend lock for an unconfirmed tx. It rises as locked txs take up more of the mempool. While they take up more than half of the mempool, or 250 MB if that is less, no lock is signed until they are mined
 →<br>`instantsendlocks` | number (int) | Required<br>(exactly 1) | *Added in Dash Core 0.15.0*<br><br>Number of InstantSend locked transactions not yet in a block
 →<br>`unbroadcastcount` | number (int) | Required<br>(exactly 1) | *Added in Dash Core 20.0.0*<br><br>Current number of transactions that haven't passed initial broadcast yet
 →<br>`pendingassetunlocks` | number (real) | Required<br>(exactly 1) | **Added in Dash Core 24.0.0**<br>Sum of the withdrawal amounts (outputs plus fee) of the Asset Unlock transactions in the mempool in DASH
+
+% EXAMPLE getmempoolinfo
 
 *Example from Dash Core 24.0.0*
 
@@ -2347,19 +2412,19 @@ The [`gettxoutsetinfo` RPC](../api/remote-procedure-calls-blockchain.md#gettxout
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-hash_type | string | Optional<br>(0 or 1) | Which UTXO set hash should be calculated. Options: 'hash_serialized_2' (the legacy algorithm), 'muhash', 'none'. Default is `hash_serialized_2`
+hash_type | string | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>Which UTXO set hash should be calculated. Options: 'hash_serialized_3' (the legacy algorithm), 'muhash', 'none'. Default is `hash_serialized_3`
 
 *Parameter #2---block hash or height*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-hash_or_height | string or numeric | Optional<br>(0 or 1) | The block hash or height of the target height (only available with coinstatsindex). Default is the current best block.<br><br>Cannot be used with the `hash_serialized_2` hash type or with `use_index` set to `false`
+hash_or_height | string or numeric | Optional<br>(0 or 1) | The block hash or height of the target height (only available with coinstatsindex). Default is the current best block.<br><br>Cannot be used with the `hash_serialized_3` hash type or with `use_index` set to `false`
 
 *Parameter #3---use coinstatsindex*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-use_index | bool | Optional<br>(0 or 1) | Use coinstatsindex, if available. Default is `true`.<br><br>Only the `muhash` and `none` hash types use the index. The default `hash_serialized_2` hash type is always calculated from the UTXO set
+use_index | bool | Optional<br>(0 or 1) | Use coinstatsindex, if available. Default is `true`.<br><br>Only the `muhash` and `none` hash types use the index. The default `hash_serialized_3` hash type is always calculated from the UTXO set
 
 *Result---statistics about the UTXO set*
 
@@ -2370,7 +2435,7 @@ Name | Type | Presence | Description
 →<br>`bestblock` | string (hex) | Required<br>(exactly 1) | The hash of the block at which these statistics are calculated, encoded as hex in RPC byte order
 →<br>`txouts` | number (int) | Required<br>(exactly 1) | The number of unspent transaction outputs
 →<br>`bogosize` | number (int) | Required<br>(exactly 1) | Database-independent, meaningless metric indicating the UTXO set size
-→<br>`hash_serialized_2` | string (hex) | Optional<br>(0 or 1) | The serialized hash (only present if 'hash_serialized_2' hash_type is chosen)
+→<br>`hash_serialized_3` | string (hex) | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>The serialized hash (only present if 'hash_serialized_3' hash_type is chosen)
 →<br>`muhash` | string (hex) | Optional<br>(0 or 1) | The serialized hash (only present if 'muhash' hash_type is chosen)
 →<br>`transactions` | number (int) | Optional<br>(0 or 1) | The number of transactions with unspent outputs (not available when coinstatsindex is used)
 →<br>`disk_size` | number (int) | Optional<br>(0 or 1) | The estimated size of the chainstate on disk (not available when coinstatsindex is used)
@@ -2386,6 +2451,8 @@ Name | Type | Presence | Description
 → → →<br>`bip30` | number (Dash) | Optional<br>(0 or 1) | **Removed in Dash Core 24.0.0**<br>Transactions overridden by duplicates. Dash never had such transactions, so the value was always zero
 → → →<br>`scripts` | number (Dash) | Required<br>(exactly 1) | Amounts sent to scripts that are unspendable (for example OP_RETURN outputs)
 → → →<br>`unclaimed_rewards` | number (Dash) | Required<br>(exactly 1) | Fee rewards that miners did not claim in their coinbase transaction
+
+% EXAMPLE gettxoutsetinfo
 
 *Example from Dash Core 0.15.0*
 
@@ -2412,6 +2479,80 @@ Result:
 
 * [GetBlockChainInfo](../api/remote-procedure-calls-blockchain.md#getblockchaininfo): provides information about the current state of the block chain.
 * [GetMemPoolInfo](../api/remote-procedure-calls-blockchain.md#getmempoolinfo): returns information about the node's current transaction memory pool.
+
+## ImportMemPool
+
+:::{versionadded} 24.1.0
+:::
+
+The [`importmempool` RPC](../api/remote-procedure-calls-blockchain.md#importmempool) imports a mempool.dat file and attempts to add its contents to the mempool.
+
+:::{warning}
+Importing untrusted files is dangerous, especially if metadata from the file is taken over.
+:::
+
+*Parameter #1---mempool file*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `filepath` | string | Required<br>(exactly 1) | The mempool file |
+
+*Parameter #2---options*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `options` | object | Optional<br>(0 or 1) | Options object that can be used to pass named arguments, listed below. |
+| →<br>`use_current_time` | bool | Optional<br>(0 or 1) | Whether to use the current system time or use the entry time metadata from the mempool file.<br>Warning: Importing untrusted metadata may lead to unexpected issues and undesirable behavior. Default: `true` |
+| →<br>`apply_fee_delta_priority` | bool | Optional<br>(0 or 1) | Whether to apply the fee delta metadata from the mempool file.<br>It will be added to any existing fee deltas.<br>The fee delta can be set by the [`prioritisetransaction` RPC](../api/remote-procedure-calls-mining.md#prioritisetransaction).<br>Warning: Importing untrusted metadata may lead to unexpected issues and undesirable behavior.<br>Only set this bool if you understand what it does. Default: `false` |
+| →<br>`apply_unbroadcast_set` | bool | Optional<br>(0 or 1) | Whether to apply the unbroadcast set metadata from the mempool file.<br>Warning: Importing untrusted metadata may lead to unexpected issues and undesirable behavior. Default: `false` |
+
+*Result---empty JSON object*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | Empty JSON object |
+
+% EXAMPLE importmempool
+
+*See also*
+
+* [SaveMemPool](../api/remote-procedure-calls-blockchain.md#savemempool): dumps the mempool to disk.
+
+## LoadTxOutset
+
+:::{versionadded} 24.1.0
+:::
+
+The [`loadtxoutset` RPC](../api/remote-procedure-calls-blockchain.md#loadtxoutset) loads the serialized UTXO set from a file.
+
+Once this snapshot is loaded, its contents will be deserialized into a second chainstate data structure, which is then used to sync to the network's tip. Meanwhile, the original chainstate will complete the initial block download process in the background, eventually validating up to the block that the snapshot is based upon.
+
+The result is a usable dashd instance that is current with the network tip in a matter of minutes rather than hours. UTXO snapshot are typically obtained from third-party sources (HTTP, torrent, etc.) which is reasonable since their contents are always checked by hash.
+
+You can find more information on this process in the [`assumeutxo` design document](https://github.com/dashpay/dash/blob/develop/doc/design/assumeutxo.md).
+
+*Parameter #1---path to the snapshot file*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `path` | string | Required<br>(exactly 1) | Path to the snapshot file. If relative, will be prefixed by datadir. |
+
+*Result---JSON object with information about the loaded snapshot*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `result` | object | Required<br>(exactly 1) | Information about the loaded snapshot |
+| →<br>`coins_loaded` | number (int) | Required<br>(exactly 1) | The number of coins loaded from the snapshot |
+| →<br>`tip_hash` | string (hex) | Required<br>(exactly 1) | The hash of the base of the snapshot |
+| →<br>`base_height` | number (int) | Required<br>(exactly 1) | The height of the base of the snapshot |
+| →<br>`path` | string | Required<br>(exactly 1) | The absolute path that the snapshot was loaded from |
+
+% EXAMPLE loadtxoutset
+
+*See also*
+
+* [DumpTxOutset](../api/remote-procedure-calls-blockchain.md#dumptxoutset): writes the serialized UTXO set to a file.
+* [GetChainStates](../api/remote-procedure-calls-blockchain.md#getchainstates): returns information about chainstates.
 
 ## PreciousBlock
 
@@ -2505,14 +2646,16 @@ Result:
 }
 ```
 
-*See also: none*
+*See also*
+
+* [ImportMemPool](../api/remote-procedure-calls-blockchain.md#importmempool): imports a mempool.dat file and attempts to add its contents to the mempool.
 
 ## ScanBlocks
 
 :::{versionadded} 24.0.0
 :::
 
-The [`scanblocks` RPC](../api/remote-procedure-calls-blockchain.md#scanblocks) returns relevant block hashes for given descriptors. It uses [BIP157](https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki) block filters, so it requires the `-blockfilterindex` Dash Core command-line/configuration-file parameter to be enabled. Enabling the index is not enough: the scan does not wait for the index to sync, and it skips blocks the index does not have yet without returning an error. Use the [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo) to check that the block filter index is synced through the stop height before starting a scan. Only one scan can run at a time.
+The [`scanblocks` RPC](../api/remote-procedure-calls-blockchain.md#scanblocks) returns relevant block hashes for given descriptors (requires `blockfilterindex`). It uses [BIP157](https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki) block filters, so it requires the `-blockfilterindex` Dash Core command-line/configuration-file parameter to be enabled. Enabling the index is not enough: the scan does not wait for the index to sync, and it skips blocks the index does not have yet without returning an error. Use the [`getindexinfo` RPC](../api/remote-procedure-calls-util.md#getindexinfo) to check that the block filter index is synced through the stop height before starting a scan. Only one scan can run at a time.
 
 :::{note}
 This call may take several minutes. Make sure to use no RPC timeout (`dash-cli -rpcclienttimeout=0`).
@@ -2552,9 +2695,16 @@ This call may take several minutes. Make sure to use no RPC timeout (`dash-cli -
 | ------------ | ------ | -------------------- | ----------- |
 | `filtertype` | string | Optional<br>(0 or 1) | The type name of the filter. Default: `basic` |
 
+*Parameter #6---options*
+
+| Name | Type | Presence | Description |
+| ---- | ---- | -------- | ----------- |
+| `options` | object | Optional<br>(0 or 1) | **Added in Dash Core 24.1.0**<br>Options object that can be used to pass named arguments, listed below. |
+| →<br>`filter_false_positives` | bool | Optional<br>(0 or 1) | Filter false positives (slower and may fail on pruned nodes). Otherwise they may occur at a rate of 1/M. Default: `false` |
+
 *Result if `action` is `start`---relevant blocks*
 
-The RPC only returns after the scan completes or is aborted. An aborted scan returns the blocks found so far, with nothing in the result to show that it was aborted. Compare `to_height` with the requested stop height before treating the results as complete.
+The RPC only returns after the scan completes or is aborted. An aborted scan returns the blocks found so far.
 
 | Name | Type | Presence | Description |
 | ---- | ---- | -------- | ----------- |
@@ -2563,6 +2713,7 @@ The RPC only returns after the scan completes or is aborted. An aborted scan ret
 | →<br>`to_height` | number (int) | Required<br>(exactly 1) | The height the scan ended at |
 | →<br>`relevant_blocks` | array | Required<br>(exactly 1) | Blocks that may have matched a scan object. Block filters can produce false positives |
 | → →<br>Block hash | string (hex) | Optional<br>(0 or more) | A relevant block hash |
+| →<br>`completed` | bool | Required<br>(exactly 1) | **Added in Dash Core 24.1.0**<br>`true` if the scan process was not aborted |
 
 *Result if `action` is `status`---scan progress*
 

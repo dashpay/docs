@@ -14,14 +14,14 @@ The [`debug` RPC](../api/remote-procedure-calls-control.md#debug) changes the de
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-Debug category | string | Required<br>(1 or more) | The debug category to activate. Use a `+` to specify multiple categories. Categories are shown in the [table below](#debug-logging-categories).<br><br>Note: No error will be thrown even if the specified category doesn't match any of the above
+Debug category | string | Required<br>(1 or more) | **Updated in Dash Core 24.1.0**<br>The debug category to activate. Use a `+` to specify multiple categories. Categories are shown in the [table below](#debug-logging-categories).<br><br>Note: No error will be thrown even if the specified category doesn't match any of the above
 
 ### Debug logging categories
 
 | Type | Category |
 | - | - |
 | Special | • `0` or `none` - Disables all categories <br>• `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
-| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
+| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `privatebroadcast`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txpackages`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
 | Dash | `chainlocks`, `coinjoin`, `creditpool`, `ehf`, `gobject`, `instantsend`, `llmq`, `llmq-dkg`, `llmq-sigs`, `mnpayments`, `mnsync`, `spork` |
 
 Note: `libevent` logging is configured on startup and cannot be modified by this RPC during runtime.
@@ -196,21 +196,23 @@ The [`logging` RPC](../api/remote-procedure-calls-control.md#logging) gets and s
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-`include` | array of strings | Optional<br>(0 or 1) | Enable debugging for these categories
+`include` | array of strings | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>Enable debugging for these categories
 
 *Parameter #2---exclude categories*
 
 Name | Type | Presence | Description
 --- | --- | --- | ---
-`exclude` | array of strings | Optional<br>(0 or 1) | Disable debugging for these categories
+`exclude` | array of strings | Optional<br>(0 or 1) | **Updated in Dash Core 24.1.0**<br>Disable debugging for these categories
 
 The categories are:
 
 | Type | Category |
 | - | - |
-| Special | • `0` or `none` - Disables all categories <br>• `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
-| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
+| Special | • `1` or `all` - Enables all categories <br>• `dash` - Enables/disables all Dash categories |
+| Standard | `addrman`, `bench`, `blockstorage`, `cmpctblock`, `coindb`, `estimatefee`, `http`, `i2p`, `ipc`, `leveldb`, `libevent`, `mempool`, `mempoolrej`, `net`, `netconn`, `privatebroadcast`, `proxy`, `prune`, `qt`, `rand`, `reindex`, `rpc`, `scan`, `selectcoins`, `tor`, `txpackages`, `txreconciliation`, `validation`, `walletdb`, `zmq`|
 | Dash | `chainlocks`, `coinjoin`, `creditpool`, `ehf`, `gobject`, `instantsend`, `llmq`, `llmq-dkg`, `llmq-sigs`, `mnpayments`, `mnsync`, `spork` |
+
+To deactivate all categories at once you can specify "all" in `exclude`.
 
 Note: The `lock` category is only available in builds compiled with `DEBUG_LOCKCONTENTION`.
 
@@ -219,6 +221,8 @@ Note: The `lock` category is only available in builds compiled with `DEBUG_LOCKC
 Name | Type | Presence | Description
 --- | --- | --- | ---
 `result` | object | Required<br>(exactly 1) | A JSON object show a list of the logging categories that are active
+
+% EXAMPLE logging
 
 *Example from Dash Core 21.1.0*
 
