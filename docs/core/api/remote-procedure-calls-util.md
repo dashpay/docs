@@ -68,6 +68,10 @@ Result:
 
 *Added in Dash Core 18.0.0*
 
+:::{versionchanged} 24.1.0
+Descriptors for P2PK outputs, such as `pk()`, no longer return an address.
+:::
+
 The [`deriveaddresses` RPC](../api/remote-procedure-calls-util.md#deriveaddresses) derives one or more addresses corresponding to an output [descriptor](https://github.com/dashpay/dash/blob/master/doc/descriptors.md).
 
 Examples of output descriptors are:
