@@ -27,7 +27,7 @@ Unless the notes say otherwise, pages under `docs/core/reference/` and `docs/cor
 
 ### rpc
 
-This area has its own workflow: `scripts/core-rpc-tools/README.md`. Follow it in place of the three steps here. Its rule that the RPC help supplies the content replaces "Core's source is the only authority" for these pages. From this process, the base branch, the records folder, the checkpoints and the token record still apply.
+This area has its own workflow: `scripts/core-rpc-tools/README.md`. Follow it in place of the three steps here. Its rule that the RPC help supplies the content replaces "Core's source is the only authority" for these pages. From this process, the base branch, the Pull request and Judgment calls checkpoints and the token record still apply. The workflow's report (its step 6) takes the place of the Findings checkpoint, and its table and report are the area's record.
 
 ### api
 
@@ -35,7 +35,7 @@ This area has its own workflow: `scripts/core-rpc-tools/README.md`. Follow it in
 
 ### programs
 
-* The `dashd`, `dash-qt` and `dash-cli` pages are generated from the programs' help with `scripts/core-help-parsing.sh`. Regenerate them from the release's build instead of auditing them line by line, then review the diff.
+* The `dashd`, `dash-qt` and `dash-cli` pages are generated from the programs' help with `scripts/core-help-parsing.sh`. Regenerate them from the release's build in the update step instead of auditing them line by line. The review of the edits covers the diff.
 * The `dash-tx`, `dash-wallet` and configuration file pages are audited in the normal way.
 
 ### examples

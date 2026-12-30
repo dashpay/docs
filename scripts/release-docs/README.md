@@ -6,11 +6,13 @@ Everything the process needs is in this folder and in `AGENTS.md`. Don't rely on
 
 ## The process in short
 
-The docs are split into areas, listed in [areas.md](areas.md). Each area goes through three steps, each done by a different agent:
+The docs are split into areas, listed in [areas.md](areas.md). Each area goes through three steps:
 
 1. **Audit** ([audit.md](audit.md)): work out what changed in Core for the area and compare the pages with the source. Write findings. Edit nothing.
 2. **Verify** ([verify.md](verify.md)): recheck every finding and its proposed fix against the source.
-3. **Update** ([update.md](update.md)): make the smallest edits that resolve the verified findings, and open one pull request for the area.
+3. **Update** ([update.md](update.md)): make the smallest edits that resolve the verified findings, have them reviewed, and open one pull request for the area.
+
+The verifier must not be the agent that audited, and the reviewer of the edits must not be the agent that wrote them.
 
 Findings, verdicts and the summary use the formats in [records.md](records.md).
 
@@ -28,9 +30,9 @@ One pass does not find everything. After an area's pull request is merged, a fre
 ## Before you start
 
 1. **Version and tag.** Use the final release's tag, or the newest release candidate if the final isn't out. Write down the tag and its commit.
-2. **Base branch.** Work for a new, unreleased Core version is based on `develop` and its pull requests target `develop`. Updates for the version the docs already cover use the default branch. If the person or tool that started you names a different base for a new version, ask.
+2. **Base branch.** Work for a new Core version is based on `develop` and its pull requests target `develop`. A version is new until the docs' default branch is named for it, even after Core has released it. Updates for the version the default branch is named for use that branch. If the person or tool that started you names a different base for a new version, ask.
 3. **Core source and build.** You need a Dash Core git checkout that has the release's tags. For regtest tests you also need a build of the release; step 1 of `scripts/core-rpc-tools/README.md` says how to get one and how to run it safely.
-4. **Records folder.** Records go in `local/release-docs/<version>/` in the main checkout (the first path that `git worktree list` prints), not in your worktree's own `local/`. Git ignores `local/`. It is the one place in the main checkout you may write. [records.md](records.md) has the layout.
+4. **Records folder.** Records go in `local/release-docs/<version>/` in the main checkout, where `<version>` is the release without a candidate's suffix, such as `24.1.0`. The main checkout is the first path that `git worktree list` prints; don't use your worktree's own `local/`. Git ignores `local/`. It is the one place in the main checkout you may write. [records.md](records.md) has the layout.
 5. **What is already done.** Read the version's records folder and the open and merged pull requests for the version, so you don't repeat an area that someone has in hand.
 
 ## One area or the whole release
@@ -38,7 +40,7 @@ One pass does not find everything. After an area's pull request is merged, a fre
 * **One area:** run the three steps for it.
 * **The whole release:** you are the lead. Start each area in [areas.md](areas.md) through its three steps, with its own branch and pull request. Areas are independent, so they can run one after another or side by side. Keep `local/release-docs/<version>/status.md` up to date as described in [records.md](records.md).
 
-If your instructions tell you to put together a team, use it for the three steps: one agent audits, a different one verifies, and one writes. If your instructions tell you to proceed without approval, the checkpoints below still apply.
+If your instructions tell you to put together a team, use it for the steps: one agent audits, a different one verifies, one writes, and one that didn't write reviews the edits. If your instructions tell you to proceed without approval, the checkpoints below still apply.
 
 The verifier should run on a different model from the auditor when one is available. In the maintainers' setup Claude audits and writes, and Codex verifies.
 
@@ -56,7 +58,7 @@ Stop and report to the user at each checkpoint that is switched on:
 
 A checkpoint that is switched off is skipped: carry on and include what you would have shown in your final report. Only the user switches checkpoints off, by changing this table.
 
-At the Findings checkpoint the user may rule findings out. Record each ruling and its reason in the findings file, so later passes don't raise it again.
+At the Findings checkpoint the user may rule findings out. Whoever showed the summary records each ruling and its reason in the findings file, so later passes don't raise it again. A lead running several areas may show their summaries together.
 
 ## Release-note cross-check
 
@@ -71,7 +73,7 @@ Finish the open pull requests first. Then run another round:
 
 ## The final release
 
-Run a last round against the final tag, then do the one-off tasks:
+Run a last round against the final tag. The lead then does the one-off tasks, in a pull request of their own:
 
 * Finish the RPC workflow's final-release step (`scripts/core-rpc-tools/README.md`)
 * Run `scripts/core-regtest-examples/run-wallet-recovery-checks.sh`

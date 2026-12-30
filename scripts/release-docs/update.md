@@ -50,6 +50,16 @@ If the user redirects an edit, apply their direction and record it.
 2. Do the checks that `AGENTS.md` requires before finishing a change, including the clean rebuild with no new warnings.
 3. Run the area's own checks from [areas.md](areas.md), if it has any.
 
+## Review
+
+An agent that didn't write the edits reviews the diff with `findings.md` and `verdicts.md`. It answers only these questions:
+
+1. Does every change belong to a finding that was to be applied, and was every such finding applied or skipped with a reason?
+2. Does every name, value, limit, default, version and line number in the new text match the source at the tag?
+3. Does the new text say anything the finding and its source don't support?
+
+The reviewer doesn't suggest more content or better wording. Fix what it finds before going on.
+
 ## Record and hand over
 
 1. In `findings.md`, set each finding you handled to `done` with the commit or `skipped` with the reason. Change nothing else there.
