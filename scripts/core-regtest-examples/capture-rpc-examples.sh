@@ -15,7 +15,7 @@
 # output.
 #
 # Usage:
-#   DASH_BIN=/path/to/dash/src ./capture-rpc-examples.sh
+#   DASH_BIN=/path/to/dash/bin ./capture-rpc-examples.sh
 #
 # Overrides (environment variables):
 #   DASH_BIN   Directory containing dashd and dash-cli (required)

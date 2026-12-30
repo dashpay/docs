@@ -154,7 +154,7 @@ The script never deletes anything. Each run creates a new, private temp director
 `capture-rpc-examples.sh` generates the output of new and refreshed examples on the `docs/core/api/remote-procedure-calls-*.md` pages. It starts a fresh, isolated regtest node, mines a small chain with a few transactions from and to a descriptor wallet, and runs each RPC. For `loadtxoutset` and `getchainstates` it starts a second node, which loads the first node's UTXO snapshot (authorized with `-assumeutxodata`) while it is still syncing.
 
 ```bash
-DASH_BIN="$HOME/code/dash/src" OUT_DIR=/tmp/rpc-examples ./capture-rpc-examples.sh
+DASH_BIN=/path/to/dash/bin OUT_DIR=/tmp/rpc-examples ./capture-rpc-examples.sh
 ```
 
 It takes the same `DASH_BIN`, `OUT_DIR`, `DATADIR`, `KEEP_DATADIR`, `P2P_PORT` (default `26711`), and `RPC_PORT` (default `26721`) variables as `capture-rest-examples.sh`. The second node uses the next port of each. Dash Core 24.1.0 or later is required.
